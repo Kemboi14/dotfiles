@@ -1,6 +1,7 @@
 7zip
 adw-gtk-theme
 adwaita-icon-theme
+antigravity-ide
 awww
 balena-etcher
 base
@@ -10,12 +11,14 @@ bibata-cursor-theme-bin
 blueman
 bluez
 bluez-utils
+brave-origin-bin
 brightnessctl
 btop
 btrfs-progs
 candy-icons-git
 cava
 chaotic-keyring
+cliphist
 coin-or-mp
 colloid-icon-theme-git
 compsize
@@ -37,6 +40,7 @@ firewalld
 fish
 fluent-icon-theme-git
 freerdp
+fuzzel
 fwupd
 fzf
 ghidra
@@ -61,6 +65,7 @@ hypridle
 hyprland
 hyprland-protocols
 hyprlock
+hyprmod
 imagemagick
 intel-media-driver
 intel-ucode
@@ -89,7 +94,9 @@ loupe
 lsof
 mako
 mangohud
+matugen
 mcmojave-circle-icon-theme-git
+memtest86+-efi
 mkinitcpio
 mpv
 mythes-en
@@ -137,6 +144,7 @@ snapper
 snx-rs
 starship
 sudo
+swappy
 swaybg
 swayosd
 tela-icon-theme
@@ -162,9 +170,11 @@ uv
 uwsm
 vulkan-intel
 waybar
+waypaper-git
 wget
 whitesur-icon-theme
 wireplumber
+wl-clipboard
 wlr-randr
 xdg-desktop-portal-hyprland
 xdg-user-dirs
