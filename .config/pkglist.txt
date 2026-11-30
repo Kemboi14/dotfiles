@@ -35,7 +35,6 @@ fd
 fetch-git
 ffmpegthumbnailer
 file-roller
-firefox
 firewalld
 fish
 fluent-icon-theme-git
@@ -124,7 +123,6 @@ plymouth
 polkit-gnome
 poppler-glib
 power-profiles-daemon
-python-pywalfox
 qbittorrent
 qt5-wayland
 qt6-imageformats
