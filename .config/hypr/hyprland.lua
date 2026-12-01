@@ -9,7 +9,7 @@ package.path = table.concat({
 for _, mod in ipairs({
     "monitors", "startup", "inputs", "keybind", "media", "windowrules",
     "animations", "animations.springy", "animations.calm", "themes.theme",
-    "caelestia_theme", "scheme.current", "hyprland-gui", "glass",
+    "my_theme", "scheme.current", "hyprland-gui", "glass",
 }) do
     package.loaded[mod] = nil
 end
@@ -50,10 +50,8 @@ hl.config({
     },
 })
 
-
-
--- Colours from Caelestia scheme
-require("caelestia_theme").apply_theme()
+-- Border and group colours from my wallpaper scheme
+require("my_theme").apply_theme()
 
 -- HyprMod managed settings
 require("hyprland-gui")

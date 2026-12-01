@@ -10,6 +10,7 @@ local env = {
     "_JAVA_AWT_WM_NONREPARENTING,1",
 }
 
+local BIN = (os.getenv("HOME") or "") .. "/.local/bin/"
 
 local exec_once = {
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 || /usr/libexec/polkit-gnome-authentication-agent-1",
@@ -20,11 +21,9 @@ local exec_once = {
     "swayosd-server",
     "mako",
     "hypridle",
-    "/home/nick/.local/bin/raw-theme",
+    BIN .. "raw-theme",
     "wl-clip-persist --clipboard regular",
 }
-
-
 
 for _, item in ipairs(env) do
     local key, value = item:match("^([^,]+),(.+)$")
@@ -32,7 +31,6 @@ for _, item in ipairs(env) do
         hl.env(key, value)
     end
 end
-
 
 hl.on("hyprland.start", function()
     for _, cmd in ipairs(exec_once) do

@@ -73,7 +73,5 @@ hl.config({
         border_size = 1,
         resize_on_border = true,
         allow_tearing = false,
-        layout = "dwindle",
     },
-
 })

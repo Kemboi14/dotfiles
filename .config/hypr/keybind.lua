@@ -3,6 +3,7 @@ local TERMINAL = "kitty"
 local EDITOR = "kitty --class nvim -e nvim"
 local EXPLORER = "thunar"
 local BROWSER = "brave-origin"
+local BIN = (os.getenv("HOME") or "") .. "/.local/bin/"
 
 local KEY = {
 	TERMINAL = ("%s + RETURN"):format(mainMod),
@@ -59,12 +60,12 @@ hl.bind(KEY.EXPLORER, hl.dsp.exec_cmd(EXPLORER), { description = "File manager" 
 hl.bind(KEY.EDITOR, hl.dsp.exec_cmd(EDITOR), { description = "Code editor" })
 hl.bind(KEY.BROWSER, hl.dsp.exec_cmd(BROWSER), { description = "Browser" })
 hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd([[fuzzel]]), { description = "Toggle launcher" })
-hl.bind(KEY.LOCK, hl.dsp.exec_cmd([[loginctl lock-session]]), { description =  "Lock screen " })
+hl.bind(KEY.LOCK, hl.dsp.exec_cmd([[loginctl lock-session]]), { description = "Lock screen" })
 hl.bind(KEY.SETTINGS, hl.dsp.exec_cmd([[kitty --class nvim -e nvim ~/.config/hypr]]), { description = "Toggle settings" })
-hl.bind(("%s + SHIFT + RETURN"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/proj"), { description = "Open project (git repo picker)" })
-hl.bind(KEY.CHEATSHEET_TOGGLE, hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/keyhelp"), { description = "Show keybindings" })
+hl.bind(("%s + SHIFT + RETURN"):format(mainMod), hl.dsp.exec_cmd(BIN .. "proj"), { description = "Open project (git repo picker)" })
+hl.bind(KEY.CHEATSHEET_TOGGLE, hl.dsp.exec_cmd(BIN .. "keyhelp"), { description = "Show keybindings" })
 hl.bind(KEY.MUSIC, hl.dsp.exec_cmd("playerctl play-pause"), { description = "Media play/pause" })
-hl.bind(KEY.VIDEO, hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/video-picker"), { description = "Video player" })
+hl.bind(KEY.VIDEO, hl.dsp.exec_cmd(BIN .. "video-picker"), { description = "Video player" })
 
 -- 2. Window Management
 hl.bind(KEY.CLOSE, hl.dsp.window.close(), { description = "Close window" })
@@ -145,15 +146,15 @@ hl.bind(KEY.MOVE_SWAP_UP, move_or_swap("up", 0, -30), { description = "Move or s
 hl.bind(KEY.MOVE_SWAP_DOWN, move_or_swap("down", 0, 30), { description = "Move or swap window down" })
 
 -- 4. Screenshots
-hl.bind(("%s + SHIFT + S"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot region"), { description = "Screenshot: region, save and copy" })
-hl.bind(("%s + SHIFT + E"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot annotate"), { description = "Screenshot: region, annotate" })
-hl.bind(("%s + SHIFT + A"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot screen"), { description = "Screenshot: monitor, save and copy" })
-hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot region"), { description = "Screenshot: region" })
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot screen"), { description = "Screenshot: monitor" })
-hl.bind(("%s + SHIFT + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec toggle"), { description = "Screen record: start/stop (full screen)" })
-hl.bind(("%s + ALT + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec region"), { description = "Screen record: region (same key again to stop)" })
-hl.bind(("%s + CTRL + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec mic"), { description = "Screen record: with microphone (same key again to stop)" })
-hl.bind("CTRL + Print",hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot window"), { description = "Screenshot: active window" })
+hl.bind(("%s + SHIFT + S"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenshot region"), { description = "Screenshot: region, save and copy" })
+hl.bind(("%s + SHIFT + E"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenshot annotate"), { description = "Screenshot: region, annotate" })
+hl.bind(("%s + SHIFT + A"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenshot screen"), { description = "Screenshot: monitor, save and copy" })
+hl.bind("Print", hl.dsp.exec_cmd(BIN .. "screenshot region"), { description = "Screenshot: region" })
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(BIN .. "screenshot screen"), { description = "Screenshot: monitor" })
+hl.bind(("%s + SHIFT + R"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenrec toggle"), { description = "Screen record: start/stop (full screen)" })
+hl.bind(("%s + ALT + R"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenrec region"), { description = "Screen record: region (same key again to stop)" })
+hl.bind(("%s + CTRL + R"):format(mainMod), hl.dsp.exec_cmd(BIN .. "screenrec mic"), { description = "Screen record: with microphone (same key again to stop)" })
+hl.bind("CTRL + Print", hl.dsp.exec_cmd(BIN .. "screenshot window"), { description = "Screenshot: active window" })
 
 -- 5. Workspace Switching
 for i = 1, 9 do
@@ -196,15 +197,12 @@ hl.bind(KEY.RESIZE_MODE, hl.dsp.submap("resize"), { description = "Resize mode" 
 
 hl.bind(("%s + SHIFT + X"):format(mainMod), hl.dsp.exec_cmd([[hyprpicker -a -f hex && notify-send -t 2000 "Colour copied" "$(wl-paste)"]]), { description = "Colour picker (copies hex)" })
 
-hl.bind(("%s + escape"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/powermenu"), { description = "Power menu" })
+hl.bind(("%s + escape"):format(mainMod), hl.dsp.exec_cmd(BIN .. "powermenu"), { description = "Power menu" })
 -- Laptop power key opens the menu instead of shutting down (logind: HandlePowerKey=ignore)
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/powermenu"), { locked = true, description = "Power menu" })
-
-
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd(BIN .. "powermenu"), { locked = true, description = "Power menu" })
 
 hl.bind(("%s + I"):format(mainMod), hl.dsp.exec_cmd("slack --ozone-platform=wayland --enable-features=WaylandWindowDecorations"), { description = "Slack" })
 
--- hl.bind(("%s + N"):format(mainMod), hl.dsp.exec_cmd("firefox"), { description = "Firefox" })
 hl.bind(("%s + N"):format(mainMod), hl.dsp.exec_cmd([[makoctl restore]]), { description = "Notifications" })
 hl.bind(("%s + G"):format(mainMod), hl.dsp.exec_cmd([[eww ping >/dev/null 2>&1 || { eww daemon; sleep 0.6; }; eww open --toggle dashboard]]), { description = "Dashboard" })
 hl.bind(("%s + SHIFT + N"):format(mainMod), hl.dsp.exec_cmd([[makoctl dismiss --all]]), { description = "Clear all notifications" })
@@ -216,13 +214,13 @@ hl.bind(("%s + SHIFT + W"):format(mainMod), hl.dsp.exec_cmd("waypaper"), { descr
 hl.bind(("%s + SHIFT + V"):format(mainMod), hl.dsp.exec_cmd([[cliphist list | fuzzel --dmenu --prompt "󰅌  " --width 60 | cliphist decode | wl-copy]]), { description = "Clipboard history" })
 hl.bind(("%s + period"):format(mainMod), hl.dsp.exec_cmd([[rofimoji --selector fuzzel --action copy]]), { description = "Emoji picker" })
 
-hl.bind(("%s + SHIFT + D"):format(mainMod), hl.dsp.exec_cmd([[/home/nick/.local/bin/notif-count dnd]]), { description = "Do not disturb" })
+hl.bind(("%s + SHIFT + D"):format(mainMod), hl.dsp.exec_cmd(BIN .. "notif-count dnd"), { description = "Do not disturb" })
 
-hl.bind(("%s + SHIFT + G"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/sddm-layout"), { description = "Greeter layout" })
+hl.bind(("%s + SHIFT + G"):format(mainMod), hl.dsp.exec_cmd(BIN .. "sddm-layout"), { description = "Greeter layout" })
 
-hl.bind(("%s + SHIFT + I"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/theme-switch"), { description = "Theme switcher" })
+hl.bind(("%s + SHIFT + I"):format(mainMod), hl.dsp.exec_cmd(BIN .. "theme-switch"), { description = "Theme switcher" })
 
-hl.bind(("%s + SHIFT + P"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/power-profile"), { description = "Cycle power profile" })
+hl.bind(("%s + SHIFT + P"):format(mainMod), hl.dsp.exec_cmd(BIN .. "power-profile"), { description = "Cycle power profile" })
 
 -- 10. Scratchpad / special workspace
 hl.bind(("%s + grave"):format(mainMod), hl.dsp.workspace.toggle_special("scratchpad"), { description = "Toggle scratchpad" })

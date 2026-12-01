@@ -1,4 +1,4 @@
--- Hyprland colours from Caelestia (follows the wallpaper scheme)
+-- Hyprland colours from my theme (follows the wallpaper scheme in scheme/current.lua)
 local fallback = {
     primary = "b4c7ed",
     secondary = "bdc7dc",
