@@ -26,8 +26,14 @@ fi
 
 case $mode in
   region|annotate)
+    # Freeze the screen while selecting so video/animations don't change under the cursor.
+    freeze=""
+    if command -v hyprpicker >/dev/null; then
+      hyprpicker -r -z >/dev/null 2>&1 & freeze=$!
+      sleep 0.1
+    fi
     # slurp exits non-zero on Escape: treat as a clean cancel.
-    target=$(slurp "${slurp_args[@]}") || exit 0
+    target=$(slurp "${slurp_args[@]}") || target=""
     ;;
   window)
     target=$(hyprctl -j activewindow | jq -r 'if .at then "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])" else empty end')
@@ -36,13 +42,16 @@ case $mode in
     target=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .name')
     ;;
 esac
+unfreeze() { [[ -n ${freeze:-} ]] && kill "$freeze" 2>/dev/null; freeze=""; }
+trap unfreeze EXIT
 [[ -n $target ]] || exit 0
 
 if [[ $mode == screen ]]; then
   grim -o "$target" "$file"
 else
-  grim -g "$target" "$file"
+  grim -g "$target" "$file"   # captures the frozen frame
 fi
+unfreeze
 
 if [[ $mode == annotate ]]; then
   satty --filename "$file" --output-filename "$file" --copy-command wl-copy --early-exit
@@ -50,4 +59,14 @@ else
   wl-copy --type image/png < "$file"
 fi
 
-notify-send -a Screenshot -i "$file" "Screenshot saved" "$(basename "$file") · copied to clipboard"
+# Clicking the notification opens the image; "Annotate" opens it in satty.
+(
+  act=$(notify-send -a Screenshot -i "$file" -A default=Open -A annotate=Annotate -A folder="Show in folder" \
+        "Screenshot saved" "$(basename "$file") · copied to clipboard") || exit 0
+  case $act in
+    default)  xdg-open "$file" ;;
+    annotate) satty --filename "$file" --output-filename "$file" --copy-command wl-copy --early-exit ;;
+    folder)   xdg-open "$dir" ;;
+  esac
+) >/dev/null 2>&1 &
+disown

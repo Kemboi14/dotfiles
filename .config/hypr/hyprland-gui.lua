@@ -5,9 +5,6 @@ hl.config({
     general = {
         layout = "dwindle",
     },
-    misc = {
-        vrr = 1,
-    },
 })
 
 -- Monitors
@@ -15,7 +12,7 @@ hl.monitor({
     output = "HDMI-A-1",
     disabled = false,
     mode = "1920x1080@59.94Hz",
-    position = "0x0",
+    position = "1920x0", -- right of eDP-1 (was 0x0, overlapping it)
     scale = 1,
     cm = "srgb",
     mirror = 0,

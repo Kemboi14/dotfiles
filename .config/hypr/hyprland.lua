@@ -14,6 +14,8 @@ for _, mod in ipairs({
     package.loaded[mod] = nil
 end
 
+-- Fallback for any display not named below (projectors, other HDMI ports)
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 require("monitors")
 require("startup")
 require("inputs")
@@ -31,7 +33,7 @@ hl.config({
         new_status = "master",
     },
     misc = {
-        vrr = 0,
+        vrr = 2, -- adaptive sync only for fullscreen apps (games, video); avoids desktop flicker
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
         force_default_wallpaper = 0,

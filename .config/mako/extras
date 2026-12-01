@@ -4,11 +4,31 @@ anchor=top-right
 layer=overlay
 markup=1
 group-by=app-name
+# Room for ~6 lines of body text before it is cut off (default is 100px)
+height=220
+max-visible=4
 format=<span alpha="70%%"><small>%a</small></span>\n<b>%s</b>\n%b
 on-notify=exec /home/nick/.local/bin/notif-count bump
+# Left: open the app (default action) · middle: dismiss the whole group · right: dismiss
+on-button-left=invoke-default-action
+on-button-middle=dismiss-group
+on-button-right=dismiss
+on-touch=invoke-default-action
 
 [grouped]
 format=<span alpha="70%%"><small>%a · %g</small></span>\n<b>%s</b>\n%b
 
+# Low-priority notices (downloads done, etc.) go away sooner
+[urgency=low]
+default-timeout=3000
+
+# Critical (low battery, failed jobs) stay until dismissed and always chime
+[urgency=critical]
+on-notify=exec /home/nick/.local/bin/notif-count bump critical
+
 [mode=do-not-disturb]
 invisible=1
+
+# ...but Do Not Disturb never hides critical notifications
+[mode=do-not-disturb urgency=critical]
+invisible=0

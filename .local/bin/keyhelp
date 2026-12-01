@@ -10,7 +10,8 @@ hyprctl binds -j | jq -r '
       (if  $m % 2 == 1               then "SHIFT" else empty end) ];
   .[]
   | select((.description // "") != "")
-  | ((mods(.modmask) + [ (.key | ascii_upcase) ]) | join(" + ")) as $combo
+  | ((if (.submap // "") != "" then "[\(.submap) mode] " else "" end)
+     + ((mods(.modmask) + [ (.key | ascii_upcase) ]) | join(" + "))) as $combo
   | "\($combo)\t\(.description)"
 ' | sort -u | awk -F'\t' '{ printf "%-26s %s\n", $1, $2 }' \
   | fuzzel --dmenu --prompt "󰌌  " --placeholder "search keybinds…" --width 60 >/dev/null || true

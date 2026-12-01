@@ -1,12 +1,12 @@
 /* Waypaper theme - follows wallpaper scheme (generated/updated by raw-theme) */
 window, .background {
-    background-color: #050606;
-    color: #e3e2e2;
+    background-color: #050506;
+    color: #e4e2e3;
 }
 
 flowboxchild:selected {
-    background-color: #b2cbce;
-    color: #1d3437;
+    background-color: #b5c8df;
+    color: #203243;
     border-radius: 10px;
 }
 
@@ -17,17 +17,17 @@ flowboxchild:hover {
 
 button {
     background-color: #090909;
-    color: #e3e2e2;
+    color: #e4e2e3;
     border-radius: 8px;
-    border: 1px solid #424849;
+    border: 1px solid #43474c;
 }
 
 button:hover {
     background-color: #0b0c0c;
-    border-color: #b2cbce;
+    border-color: #b5c8df;
 }
 
 highlight, .accent {
-    background-color: #b2cbce;
-    color: #1d3437;
+    background-color: #b5c8df;
+    color: #203243;
 }

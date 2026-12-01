@@ -113,6 +113,7 @@ hl.bind("Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot re
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot screen"), { description = "Screenshot: monitor" })
 hl.bind(("%s + SHIFT + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec toggle"), { description = "Screen record: start/stop (full screen)" })
 hl.bind(("%s + ALT + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec region"), { description = "Screen record: region (same key again to stop)" })
+hl.bind(("%s + CTRL + R"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec mic"), { description = "Screen record: with microphone (same key again to stop)" })
 hl.bind("CTRL + Print",hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot window"), { description = "Screenshot: active window" })
 
 -- 5. Workspace Switching
@@ -141,7 +142,22 @@ hl.bind(KEY.SCROLL_WORKSPACE_PREV, hl.dsp.focus({ workspace = "e-1" }), { descri
 -- 9. Mouse Window Management
 hl.bind(KEY.MOUSE_DRAG, hl.dsp.window.drag(),   { mouse = true, description = "Drag window" })
 hl.bind(KEY.MOUSE_RESIZE, hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
-hl.bind(KEY.RESIZE_MODE, hl.dsp.window.resize(), { description = "Resize mode" })
+-- Resize mode: Super+X, then arrows (or h/j/k/l) resize; Escape/Return/Super+X leave.
+hl.define_submap("resize", function()
+	local step = 40
+	for _, k in ipairs({ { "right", "l", step, 0 }, { "left", "h", -step, 0 }, { "down", "j", 0, step }, { "up", "k", 0, -step } }) do
+		hl.bind(k[1], hl.dsp.window.resize({ x = k[3], y = k[4], relative = true }), { repeating = true, description = "Resize " .. k[1] })
+		hl.bind(k[2], hl.dsp.window.resize({ x = k[3], y = k[4], relative = true }), { repeating = true, description = "Resize " .. k[1] })
+	end
+	hl.bind("escape", hl.dsp.submap("reset"), { description = "Leave resize mode" })
+	hl.bind("return", hl.dsp.submap("reset"), { description = "Leave resize mode" })
+	hl.bind(KEY.RESIZE_MODE, hl.dsp.submap("reset"), { description = "Leave resize mode" })
+end)
+hl.bind(KEY.RESIZE_MODE, hl.dsp.submap("resize"), { description = "Resize mode" })
+
+hl.bind(("%s + SHIFT + X"):format(mainMod), hl.dsp.exec_cmd([[hyprpicker -a -f hex && notify-send -t 2000 "Colour copied" "$(wl-paste)"]]), { description = "Colour picker (copies hex)" })
+
+hl.bind(("%s + escape"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/powermenu"), { description = "Power menu" })
 
 
 

@@ -2,7 +2,7 @@
 """Waybar workspace buttons, rendered in one pass per Hyprland event.
 
 Talks to Hyprland's IPC sockets directly (no hyprctl/jq processes), writes
-$XDG_RUNTIME_DIR/waybar-ws/<n>.json for workspaces 1-5 (plus scratch.json for
+$XDG_RUNTIME_DIR/waybar-ws/<n>.json for workspaces 1-10 (6-10 hidden while unused) (plus scratch.json for
 the special:scratchpad workspace), then signals Waybar (RTMIN+8). Each
 custom/wsN module just `cat`s its file.
 
@@ -11,7 +11,7 @@ custom/wsN module just `cat`s its file.
 """
 import glob, json, os, socket, subprocess, sys, time
 
-WS = range(1, 6)
+WS = range(1, 11)  # 1-5 always shown; 6-10 only when occupied or active
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
 SCRATCH = "special:scratchpad"
 
@@ -31,10 +31,6 @@ OUT = os.path.join(RUN, "waybar-ws")
 EVENTS = (b"workspace>>", b"workspacev2>>", b"openwindow>>", b"closewindow>>",
           b"movewindow>>", b"movewindowv2>>", b"focusedmon>>", b"windowtitlev2>>",
           b"activespecial>>", b"activespecialv2>>")
-
-# Hollow/solid shape per workspace (Material Design Icons)
-SHAPES = {1: (0xF0765, 0xF0766), 2: (0xF0536, 0xF0537), 3: (0xF0764, 0xF0763),
-          4: (0xF08D1, 0xF08D2), 5: (0xF02D8, 0xF02D9)}
 
 # (substring patterns, icon) checked in order; first match wins
 ICONS = [
@@ -99,7 +95,9 @@ def button(ws, clients, active):
     classes = ["occupied"] if apps else ["empty"]
     if ws == active:
         classes.append("active")
-    return {"text": icons_for(apps) if apps else chr(SHAPES[ws][1]), "class": classes,
+    if ws > 5 and not apps and ws != active:
+        return {"text": "", "class": classes}  # extra workspace: hidden while unused
+    return {"text": f"{ws} {icons_for(apps)}" if apps else str(ws), "class": classes,
             "tooltip": f"{ws}  " + (" · ".join(apps) if apps else "empty")}
 
 

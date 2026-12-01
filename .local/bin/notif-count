@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Unread notification counter for Waybar (mako), event-driven:
 #   notif-count [status]  Waybar JSON
-#   notif-count bump      called by mako's on-notify: count it, chime unless DND, refresh bar
+#   notif-count bump [critical]  called by mako's on-notify: count it, chime (always if critical, else unless DND), refresh bar
 #   notif-count open      restore popups and mark all read
 #   notif-count read      mark all read
 #   notif-count dnd       toggle do-not-disturb
@@ -14,7 +14,11 @@ case "${1:-status}" in
   bump)
     n=0; [[ -r $file ]] && read -r n < "$file"
     echo $(( ${n:-0} + 1 )) > "$file"
-    dnd_on || pw-play /usr/share/sounds/freedesktop/stereo/message.oga &
+    if [[ ${2:-} == critical ]]; then
+      pw-play /usr/share/sounds/freedesktop/stereo/dialog-warning.oga &   # even in DND
+    else
+      dnd_on || pw-play /usr/share/sounds/freedesktop/stereo/message.oga &
+    fi
     refresh; wait; exit 0 ;;
   open) makoctl restore; echo 0 > "$file"; refresh; exit 0 ;;
   read) echo 0 > "$file"; refresh; exit 0 ;;

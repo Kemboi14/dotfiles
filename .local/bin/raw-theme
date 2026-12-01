@@ -57,6 +57,14 @@ subprocess.run(["pkill", "-SIGUSR2", "-x", "waybar"], capture_output=True)
 # The old wallpaper is only retired once the new one is confirmed up.
 import shutil as _shutil
 wp = (state / "wallpaper/path.txt").read_text().strip()
+# hyprlock background follows the wallpaper via a stable symlink
+if Path(wp).is_file():
+    _lk = home / ".cache/hyprlock-wallpaper"
+    _lk.parent.mkdir(parents=True, exist_ok=True)
+    _tmp = _lk.with_suffix(".tmp")
+    _tmp.unlink(missing_ok=True)
+    _tmp.symlink_to(wp)
+    os.replace(_tmp, _lk)
 if os.environ.get("WAYLAND_DISPLAY") and Path(wp).is_file():
     ww = next((t for t in ("awww", "swww") if _shutil.which(t)), None)
     if ww:

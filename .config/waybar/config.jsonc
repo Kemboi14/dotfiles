@@ -46,6 +46,11 @@
             "custom/ws3",
             "custom/ws4",
             "custom/ws5",
+            "custom/ws6",
+            "custom/ws7",
+            "custom/ws8",
+            "custom/ws9",
+            "custom/ws10",
             "custom/scratch"
         ]
     },
@@ -101,6 +106,66 @@
         "format": "{}",
         "tooltip": true,
         "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"5\" })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "custom/ws6": {
+        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/6.json\" 2>/dev/null || ~/.local/bin/ws-status 6",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"6\" })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "custom/ws7": {
+        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/7.json\" 2>/dev/null || ~/.local/bin/ws-status 7",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"7\" })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "custom/ws8": {
+        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/8.json\" 2>/dev/null || ~/.local/bin/ws-status 8",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"8\" })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "custom/ws9": {
+        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/9.json\" 2>/dev/null || ~/.local/bin/ws-status 9",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"9\" })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "custom/ws10": {
+        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/10.json\" 2>/dev/null || ~/.local/bin/ws-status 10",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"10\" })'",
         "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
         "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
     },
@@ -310,8 +375,11 @@
         ]
     },
     "pulseaudio": {
-        "format": "<span size=\"12pt\">{icon}</span>",
-        "format-muted": "<span size=\"12pt\">󰝟</span>",
+        "format": "<span size=\"12pt\">{icon}</span>{format_source}",
+        "format-muted": "<span size=\"12pt\">󰝟</span>{format_source}",
+        "format-bluetooth": "<span size=\"12pt\">󰂰</span>{format_source}",
+        "format-source": "",
+        "format-source-muted": " <span size=\"12pt\">󰍭</span>",
         "format-icons": {
             "headphone": "󰋋",
             "default": [
@@ -320,8 +388,10 @@
                 "󰕾"
             ]
         },
-        "tooltip-format": "{desc} · {volume}%",
+        "tooltip-format": "{desc} · {volume}%\nClick: mute · right-click: output device · middle: mute mic",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "~/.local/bin/audio-out",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
         "scroll-step": 5
     },
     "pulseaudio/slider": {

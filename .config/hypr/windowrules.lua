@@ -28,7 +28,10 @@ hl.window_rule({ match = { tag = "picture-in-picture" }, float = true, pin = tru
 -- hl.window_rule({ match = { class = "^[Cc]ode$" },                                              opacity = 1.0 })
 -- hl.window_rule({ match = { class = "^code-url-handler$" },                                     opacity = 1.0 })
 -- hl.window_rule({ match = { class = "^code-insiders-url-handler$" },                            opacity = 1.0 })
--- Terminals: let app/compositor transparency show through (kitty uses its own background_opacity)
+-- Terminals: kitty draws its own see-through background (background_opacity 0.85).
+-- Stacking the compositor's 0.85 on top made the background ~0.72 and dimmed the text too,
+-- so kitty windows (incl. nvim/btop/popups launched with --class) stay at full compositor opacity.
+hl.window_rule({ match = { class = "^(kitty|nvim|btop|floating-(weather|update))$" }, opacity = "1.0 0.92" })
 -- hl.window_rule({ match = { class = "^org\\.kde\\.dolphin$" },                                  opacity = 1.0 })
 -- hl.window_rule({ match = { class = "^org\\.kde\\.ark$" },                                      opacity = 1.0 })
 -- hl.window_rule({ match = { class = "^nwg-look$" },                                             opacity = 1.0 })
@@ -91,4 +94,4 @@ hl.window_rule({ match = { class = "^floating-(weather|update)$" }, float = true
 hl.window_rule({ match = { class = "^btop$" }, float = true, center = true, size = "70% 75%" })
 
 -- Editors and browser: solid when focused (readable text), glassy when not
-hl.window_rule({ match = { class = "(?i)^(firefox|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.85" })
+hl.window_rule({ match = { class = "(?i)^(firefox|brave-origin|brave-browser|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.85" })

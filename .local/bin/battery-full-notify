@@ -13,22 +13,22 @@ saver_on() {
     powerprofilesctl get > "$saver_state" 2>/dev/null || echo balanced > "$saver_state"
     powerprofilesctl set power-saver 2>/dev/null
     hypr_fx false
-    notify-send -i battery-low "Battery saver on 🌙" "Power-saver profile, no blur or animations until you plug in."
+    notify-send -a battery -i battery-low "Battery saver on 🌙" "Power-saver profile, no blur or animations until you plug in."
 }
 saver_off() {
     [ -e "$saver_state" ] || return
     powerprofilesctl set "$(cat "$saver_state")" 2>/dev/null
     hypr_fx true
     rm -f "$saver_state"
-    notify-send -i battery-good "Battery saver off ⚡" "Plugged in — profile and effects restored."
+    notify-send -a battery -i battery-good "Battery saver off ⚡" "Plugged in — profile and effects restored."
 }
 
 warn() {
     case $1 in
-        20) notify-send -u normal   -i battery-low     "Snack time? 🍪" "I'm at 20% and getting a lil' hungry... plug me in? Pretty please? 🥺" ;;
-        10) notify-send -u normal   -i battery-caution "Running on vibes ✨" "10% left. I'm basically a sleepy potato now 🥔💤 Charger, I need you!" ;;
-        5)  notify-send -u critical -i battery-empty   "Goodbye, cruel world 💔" "5%... tell the charger I loved it. Plug me in NOW 😭" ;;
-        2)  notify-send -u critical -i battery-empty   "This is the end, my friend 🫡" "2%... my vision is fading... it was an honor serving you 🕯️" ;;
+        20) notify-send -a battery -u normal   -i battery-low     "Snack time? 🍪" "I'm at 20% and getting a lil' hungry... plug me in? Pretty please? 🥺" ;;
+        10) notify-send -a battery -u normal   -i battery-caution "Running on vibes ✨" "10% left. I'm basically a sleepy potato now 🥔💤 Charger, I need you!" ;;
+        5)  notify-send -a battery -u critical -i battery-empty   "Goodbye, cruel world 💔" "5%... tell the charger I loved it. Plug me in NOW 😭\nAt 2% the laptop shuts itself down — save your work." ;;
+        2)  notify-send -a battery -u critical -i battery-empty   "This is the end, my friend 🫡" "2%... shutting down now to protect the battery. It was an honor serving you 🕯️" ;;
     esac
 }
 
@@ -49,7 +49,7 @@ while true; do
         saver_off
         if [ "$st" = "Full" ] || [ "$st" = "Not charging" ] || [ "$cap" -ge 100 ]; then
             if [ "$full_notified" -eq 0 ]; then
-                notify-send -i battery-full "All charged up! 🔋💖" "100% and feeling fabulous ✨ You can unplug me now, cutie 🥰"
+                notify-send -a battery -i battery-full "All charged up! 🔋💖" "${cap}% and feeling fabulous ✨ You can unplug me now, cutie 🥰"
                 full_notified=1
             fi
         fi
