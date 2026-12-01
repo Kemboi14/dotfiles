@@ -243,8 +243,10 @@
         "on-scroll-down": "playerctl previous"
     },
     "custom/cava": {
-        "exec": "/home/nick/.local/bin/waybar-player cava",
-        "exec-if": "playerctl status 2>/dev/null | grep -q Playing",
+        // Always running: cava sleeps after 3 s of silence and the script prints
+        // nothing while silent, so the bars show only when audio is playing.
+        "exec": "~/.local/bin/waybar-player cava",
+        "restart-interval": 5,
         "format": "{}",
         "hide-empty-text": true,
         "tooltip": false
