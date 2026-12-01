@@ -1,4 +1,3 @@
-local scrPath = (os.getenv("HOME") or "") .. "/.config/hypr/Scripts"
 local mainMod = "SUPER"
 local TERMINAL = "kitty"
 local EDITOR = "kitty --class nvim -e nvim"
@@ -62,7 +61,6 @@ hl.bind(KEY.BROWSER, hl.dsp.exec_cmd(BROWSER), { description = "Browser" })
 hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd([[fuzzel]]), { description = "Toggle launcher" })
 hl.bind(KEY.LOCK, hl.dsp.exec_cmd([[loginctl lock-session]]), { description =  "Lock screen " })
 hl.bind(KEY.SETTINGS, hl.dsp.exec_cmd([[kitty --class nvim -e nvim ~/.config/hypr]]), { description = "Toggle settings" })
--- Super+M free (mail client removed)
 hl.bind(("%s + SHIFT + RETURN"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/proj"), { description = "Open project (git repo picker)" })
 hl.bind(KEY.CHEATSHEET_TOGGLE, hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/keyhelp"), { description = "Show keybindings" })
 hl.bind(KEY.MUSIC, hl.dsp.exec_cmd("playerctl play-pause"), { description = "Media play/pause" })
@@ -74,8 +72,49 @@ hl.bind(KEY.FLOAT, hl.dsp.window.float({ action = "toggle" }), { description = "
 hl.bind(KEY.FULLSCREEN, hl.dsp.window.fullscreen(), { description = "Toggle fullscreen" })
 
 -- 3. Window Navigation & Layout
-hl.bind(KEY.WORKSPACE_NEXT_MONITOR, hl.dsp.exec_cmd(scrPath .. "/workspace.sh"), { description = "Next workspace on monitor" })
-hl.bind(KEY.WORKSPACE_PREV_MONITOR, hl.dsp.focus({ workspace = "m-1" }), { description = "Previous workspace on monitor" })
+-- Cycle occupied workspaces on the focused monitor. Forward past the last one
+-- opens a fresh workspace (or wraps to the first if you're already on an empty one);
+-- backward wraps from the first to the last.
+local function cycle_workspace(step)
+	return function()
+		local mon = hl.get_active_monitor()
+		local cur = mon and mon.active_workspace
+		if not cur or not cur.id then return end
+		local occupied, taken = {}, {}
+		for _, ws in ipairs(hl.get_workspaces()) do
+			if ws.id and ws.id > 0 then
+				taken[ws.id] = true
+				if ws.windows > 0 and ws.monitor and ws.monitor.name == mon.name then
+					table.insert(occupied, ws.id)
+				end
+			end
+		end
+		if #occupied == 0 then return end
+		table.sort(occupied)
+		local target
+		if step > 0 then
+			for _, id in ipairs(occupied) do
+				if id > cur.id then target = id; break end
+			end
+			if not target then
+				if cur.windows == 0 then
+					target = occupied[1]
+				else
+					target = cur.id + 1
+					while taken[target] do target = target + 1 end
+				end
+			end
+		else
+			for i = #occupied, 1, -1 do
+				if occupied[i] < cur.id then target = occupied[i]; break end
+			end
+			target = target or occupied[#occupied]
+		end
+		hl.dispatch(hl.dsp.focus({ workspace = target }))
+	end
+end
+hl.bind(KEY.WORKSPACE_NEXT_MONITOR, cycle_workspace(1), { description = "Next workspace on monitor" })
+hl.bind(KEY.WORKSPACE_PREV_MONITOR, cycle_workspace(-1), { description = "Previous workspace on monitor" })
 
 hl.bind(KEY.FOCUS_LEFT, hl.dsp.focus({ direction = "left" }), { description = "Focus left" })
 hl.bind(KEY.FOCUS_RIGHT, hl.dsp.focus({ direction = "right" }), { description = "Focus right" })
@@ -177,7 +216,6 @@ hl.bind(("%s + period"):format(mainMod), hl.dsp.exec_cmd([[rofimoji --selector f
 
 hl.bind(("%s + SHIFT + D"):format(mainMod), hl.dsp.exec_cmd([[/home/nick/.local/bin/notif-count dnd]]), { description = "Do not disturb" })
 
-hl.bind(("%s + SLASH"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/keyhelp"), { description = "Show keybindings" })
 hl.bind(("%s + SHIFT + G"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/sddm-layout"), { description = "Greeter layout" })
 
 hl.bind(("%s + SHIFT + I"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/theme-switch"), { description = "Theme switcher" })

@@ -38,8 +38,6 @@ hl.on("hyprland.start", function()
     for _, cmd in ipairs(exec_once) do
         hl.exec_cmd(cmd)
     end
-
-   -- Run one final reload after startup commands have had time to initialize.
 end)
 
 return true
