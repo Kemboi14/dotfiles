@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Empty the current clipboard and primary selection, and wipe cliphist history.
+wl-copy --clear
+wl-copy --primary --clear
+cliphist wipe
+notify-send -a clipboard -t 1500 "Clipboard cleared"

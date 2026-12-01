@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
+# Power menu (Super+Escape, Waybar power button, laptop power key).
+# Reboot, shutdown and log out ask for confirmation first.
+pkill -x fuzzel && exit 0  # pressing the key again closes the menu
+
+confirm() {
+    [[ $(printf "No\nYes, %s\n" "$1" | fuzzel --dmenu --prompt "$1?  " --lines 2) == Yes* ]]
+}
+
 choice=$(printf "󰌾  Lock\n󰤄  Suspend\n󰜉  Reboot\n󰐥  Shutdown\n󰍃  Log out\n" | fuzzel --dmenu --prompt "⏻  " --lines 5)
 case "$choice" in
     *Lock)      loginctl lock-session ;;
     *Suspend)   systemctl suspend ;;
-    *Reboot)    systemctl reboot ;;
-    *Shutdown)  systemctl poweroff ;;
-    *"Log out") hyprctl dispatch "hl.dsp.exit()" ;;
+    *Reboot)    confirm "reboot" && systemctl reboot ;;
+    *Shutdown)  confirm "shut down" && systemctl poweroff ;;
+    *"Log out") confirm "log out" && hyprctl dispatch "hl.dsp.exit()" ;;
 esac

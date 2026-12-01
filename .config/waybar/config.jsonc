@@ -23,7 +23,8 @@
         "orientation": "horizontal",
         "modules": [
             "custom/arch",
-            "custom/clipboard"
+            "custom/clipboard",
+            "custom/clipclear"
         ]
     },
     "custom/arch": {
@@ -34,9 +35,14 @@
     },
     "custom/clipboard": {
         "format": "<span size=\"12pt\">󰅌</span>",
-        "tooltip-format": "Clipboard history · right-click: clear",
+        "tooltip-format": "Clipboard history",
         "on-click": "cliphist list | fuzzel --dmenu --prompt \"󰅌  \" --width 60 | cliphist decode | wl-copy",
-        "on-click-right": "cliphist wipe && notify-send -a clipboard 'Clipboard history cleared'"
+        "on-click-right": "~/.local/bin/clip-clear"
+    },
+    "custom/clipclear": {
+        "format": "<span size=\"12pt\">󰃢</span>",
+        "tooltip-format": "Clear clipboard and history",
+        "on-click": "~/.local/bin/clip-clear"
     },
     "group/ws": {
         "orientation": "horizontal",

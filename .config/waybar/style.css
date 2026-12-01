@@ -63,6 +63,7 @@ window#waybar.hidden {
 /* ── Shared module look ───────────────────────────────────────── */
 #custom-arch,
 #custom-clipboard,
+#custom-clipclear,
 #clock,
 #custom-weather,
 #mpris,
@@ -94,6 +95,7 @@ window#waybar.hidden {
 
 #custom-arch:hover,
 #custom-clipboard:hover,
+#custom-clipclear:hover,
 #clock:hover,
 #custom-weather:hover,
 #mpris:hover,
@@ -125,11 +127,15 @@ window#waybar.hidden {
   color: @tertiary;
   background: alpha(@tertiary, 0.14);
 }
-#custom-clipboard {
+#custom-clipboard,
+#custom-clipclear {
   color: @onSurfaceVariant;
 }
 #custom-clipboard:hover {
   color: @primary;
+}
+#custom-clipclear:hover {
+  color: @error;
 }
 
 /* ── Workspaces ───────────────────────────────────────────────── */

@@ -197,6 +197,8 @@ hl.bind(KEY.RESIZE_MODE, hl.dsp.submap("resize"), { description = "Resize mode" 
 hl.bind(("%s + SHIFT + X"):format(mainMod), hl.dsp.exec_cmd([[hyprpicker -a -f hex && notify-send -t 2000 "Colour copied" "$(wl-paste)"]]), { description = "Colour picker (copies hex)" })
 
 hl.bind(("%s + escape"):format(mainMod), hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/powermenu"), { description = "Power menu" })
+-- Laptop power key opens the menu instead of shutting down (logind: HandlePowerKey=ignore)
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/powermenu"), { locked = true, description = "Power menu" })
 
 
 
