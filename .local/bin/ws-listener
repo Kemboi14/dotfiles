@@ -97,7 +97,7 @@ def button(ws, clients, active):
         classes.append("active")
     if ws > 5 and not apps and ws != active:
         return {"text": "", "class": classes}  # extra workspace: hidden while unused
-    return {"text": f"{ws} {icons_for(apps)}" if apps else str(ws), "class": classes,
+    return {"text": icons_for(apps) if apps else str(ws), "class": classes,
             "tooltip": f"{ws}  " + (" · ".join(apps) if apps else "empty")}
 
 
