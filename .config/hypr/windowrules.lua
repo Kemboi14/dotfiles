@@ -39,8 +39,6 @@ hl.window_rule({ match = { class = "(?i)^(nm-connection-editor|blueman-manager|o
 
 -- Misc rules
 hl.window_rule({ match = { class = "^.*jetbrains.*$", title = "^win[0-9]+$" }, no_initial_focus = true })
--- Ghidra (Java/Swing): menus and tooltips are untitled "winN" windows; don't let them steal focus.
-hl.window_rule({ match = { class = "^ghidra-.*$", title = "^win[0-9]+$" }, no_initial_focus = true })
 
 -- Never dim/lock/sleep while any window is fullscreen
 hl.window_rule({ match = { class = ".*" }, idle_inhibit = "fullscreen" })
