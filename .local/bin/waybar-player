@@ -57,20 +57,35 @@ icon() {
 
 cava_stream() {
   local conf="${XDG_CONFIG_HOME:-$HOME/.config}/cava/waybar.conf"
+  local colors="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/colors.css"
   if [[ ! -f $conf ]]; then
     mkdir -p "$(dirname -- "$conf")"
-    printf '%s\n' '[general]' 'bars = 8' 'framerate = 30' '' \
+    printf '%s\n' '[general]' 'bars = 12' 'framerate = 24' 'sleep_timer = 3' '' \
       '[input]' 'method = pipewire' '' \
       '[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 7' > "$conf"
   fi
+  # Theme colours (written by raw-theme); Waybar reloads on a theme change, which restarts this.
+  local lo mid hi
+  lo=$(sed -n 's/^@define-color secondary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  mid=$(sed -n 's/^@define-color primary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  hi=$(sed -n 's/^@define-color tertiary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
   # Emit a line only when the picture changes, so a silent or steady frame
   # doesn't make Waybar (and the blurred bar layer) redraw.
-  exec cava -p "$conf" | LC_ALL=C.UTF-8 awk '
-    BEGIN { split("▁ ▂ ▃ ▄ ▅ ▆ ▇ █", g, " ") }
+  exec cava -p "$conf" | LC_ALL=C.UTF-8 awk -v lo="${lo:-#bbbbbb}" -v mid="${mid:-#dddddd}" -v hi="${hi:-#ffffff}" '
+    BEGIN {
+      split("▁ ▂ ▃ ▄ ▅ ▆ ▇ █", g, " ")
+      # Low bars dim, tall bars bright: secondary -> primary -> tertiary
+      for (i = 0; i <= 7; i++)
+        col[i] = i <= 2 ? lo "\" fgalpha=\"60%" : (i <= 4 ? mid "\" fgalpha=\"85%" : hi)
+    }
     {
-      gsub(/;/, ""); out = ""
-      for (i = 1; i <= length($0); i++) out = out g[substr($0, i, 1) + 1]
-      if (out ~ /^(▁)*$/) out = ""
+      gsub(/;/, ""); out = ""; silent = 1
+      for (i = 1; i <= length($0); i++) {
+        v = substr($0, i, 1) + 0
+        if (v > 0) silent = 0
+        out = out "<span foreground=\"" col[v] "\">" g[v + 1] "</span>"
+      }
+      if (silent) out = ""
       if (out != last) { print out; fflush(); last = out }
     }'
 }

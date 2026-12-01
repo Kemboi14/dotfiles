@@ -190,6 +190,14 @@
         "modules": [
             "clock",
             "custom/weather",
+            "group/media"
+        ]
+    },
+    // Now playing: one block; every child hides itself when nothing is loaded,
+    // and the empty group has no padding or border, so it disappears too.
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
             "image#player-art",
             "mpris",
             "custom/cava",
@@ -223,7 +231,7 @@
         "on-click": "kitty --class floating-weather -e sh -c 'curl -s wttr.in?F; read -r _'"
     },
     "image#player-art": {
-        "exec": "/home/nick/.local/bin/waybar-player art",
+        "exec": "~/.local/bin/waybar-player art",
         "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "size": 20,
         "interval": 2,
@@ -249,10 +257,11 @@
         "restart-interval": 5,
         "format": "{}",
         "hide-empty-text": true,
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "kitty --class floating-cava -e cava"
     },
     "custom/player-prev": {
-        "exec": "/home/nick/.local/bin/waybar-player icon prev",
+        "exec": "~/.local/bin/waybar-player icon prev",
         "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "format": "{}",
         "hide-empty-text": true,
@@ -260,7 +269,7 @@
         "on-click": "playerctl previous"
     },
     "custom/player-play": {
-        "exec": "/home/nick/.local/bin/waybar-player icon play",
+        "exec": "~/.local/bin/waybar-player icon play",
         "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "format": "{}",
         "hide-empty-text": true,
@@ -268,7 +277,7 @@
         "on-click": "playerctl play-pause"
     },
     "custom/player-next": {
-        "exec": "/home/nick/.local/bin/waybar-player icon next",
+        "exec": "~/.local/bin/waybar-player icon next",
         "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "format": "{}",
         "hide-empty-text": true,
