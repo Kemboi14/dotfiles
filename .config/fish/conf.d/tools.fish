@@ -1,5 +1,5 @@
 if status is-interactive
-    # Colors follow the terminal (and therefore Caelestia)
+    # Colors follow the terminal (and therefore my theme)
     set -gx BAT_THEME ansi
 
     # eza: ls with icons and git status

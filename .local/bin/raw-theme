@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Theme raw Hyprland tools from the Caelestia scheme, and set the wallpaper."""
+"""Theme raw Hyprland tools from my theme scheme, and set the wallpaper."""
 import json, os, signal, subprocess, time
 from pathlib import Path
 
 home = Path.home()
-state = home / ".local/state/caelestia"
+state = home / ".local/state/mytheme"
 raw = os.environ.get("SCHEME_COLOURS")
 c = json.loads(raw) if raw else json.load(open(state / "scheme.json"))["colours"]
 def h(k): return "#" + c[k]
@@ -256,7 +256,7 @@ except Exception:
 # btop: wallpaper-following theme (transparent background)
 _btop = home / ".config/btop/themes"
 _btop.mkdir(parents=True, exist_ok=True)
-(_btop / "caelestia.theme").write_text(f"""theme[main_bg]=""
+(_btop / "mytheme.theme").write_text(f"""theme[main_bg]=""
 theme[main_fg]={h('onSurface')}
 theme[title]={h('primary')}
 theme[hi_fg]={h('tertiary')}

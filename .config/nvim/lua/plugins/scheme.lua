@@ -1,5 +1,5 @@
--- Colorscheme generated from the Caelestia wallpaper scheme.
-local path = vim.fn.expand("~/.local/state/caelestia/scheme.json")
+-- Colorscheme generated from my wallpaper scheme.
+local path = vim.fn.expand("~/.local/state/mytheme/scheme.json")
 local mtime = 0
 
 local function palette()
@@ -44,7 +44,7 @@ local function apply()
     return
   end
   require("mini.base16").setup({ palette = p, use_cterm = true })
-  vim.g.colors_name = "caelestia"
+  vim.g.colors_name = "mytheme"
   local st = vim.uv.fs_stat(path)
   mtime = st and st.mtime.sec or 0
 end

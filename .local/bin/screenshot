@@ -12,7 +12,7 @@ esac
 dir="$HOME/Pictures/Screenshots"
 mkdir -p "$dir"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S)_${mode}.png"
-scheme="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json"
+scheme="${XDG_STATE_HOME:-$HOME/.local/state}/mytheme/scheme.json"
 
 # Selection overlay in the current scheme colour.
 slurp_args=(-d -w 2)
