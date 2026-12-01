@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Pick the default audio output with fuzzel; moves playing streams to it.
+set -euo pipefail
+mapfile -t names < <(pactl list short sinks | cut -f2)
+[[ ${#names[@]} -gt 0 ]] || { notify-send -a audio "No audio outputs found"; exit 0; }
+current=$(pactl get-default-sink)
+menu=""
+for n in "${names[@]}"; do
+  desc=$(pactl list sinks | awk -v n="$n" '$1=="Name:"{f=($2==n)} f&&/Description:/{sub(/^[ \t]*Description: /,""); print; exit}')
+  mark="  "; [[ $n == "$current" ]] && mark="󰄬 "
+  menu+="$mark$desc"$'\t'"$n"$'\n'
+done
+choice=$(printf '%s' "$menu" | fuzzel --dmenu --prompt "󰕾  " --with-nth 1 --accept-nth 2 --lines "${#names[@]}") || exit 0
+[[ -n $choice ]] || exit 0
+pactl set-default-sink "$choice"
+pactl list short sink-inputs | cut -f1 | xargs -r -I{} pactl move-sink-input {} "$choice"
+notify-send -a audio -t 1500 "Audio output" "$(pactl list sinks | awk -v n="$choice" '$1=="Name:"{f=($2==n)} f&&/Description:/{sub(/^[ \t]*Description: /,""); print; exit}')"
