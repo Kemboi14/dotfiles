@@ -1,6 +1,6 @@
 7zip
-adw-gtk-theme
 adwaita-icon-theme
+adw-gtk-theme
 awww
 balena-etcher
 base
@@ -97,6 +97,7 @@ mcmojave-circle-icon-theme-git
 memtest86+-efi
 mkinitcpio
 mpv
+mpv-mpris
 mythes-en
 nano
 neovim

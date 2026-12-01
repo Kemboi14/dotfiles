@@ -217,14 +217,18 @@
                 "today": "<span weight='bold'><u>{}</u></span>"
             }
         },
+        "on-click-right": "kitty --class floating-calendar -e sh -c 'cal -3 --color=always; read -r _'",
         "actions": {
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
         }
     },
     "custom/weather": {
-        "exec": "curl -sf --max-time 8 'wttr.in/?format=%c%t' | sed 's/+//; s/  */ /g'",
+        // Last good reading is cached, so a failed fetch doesn't blank the module.
+        "exec": "f=${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather; curl -sf --max-time 8 'wttr.in/?format=%c%t' | sed 's/+//; s/  */ /g' > \"$f.tmp\" && [ -s \"$f.tmp\" ] && mv -f \"$f.tmp\" \"$f\"; cat \"$f\" 2>/dev/null",
         "interval": 900,
+        "signal": 12,
+        "on-click-middle": "pkill -RTMIN+12 -x waybar",
         "format": "{}",
         "hide-empty-text": true,
         "tooltip": false,
@@ -232,9 +236,10 @@
     },
     "image#player-art": {
         "exec": "~/.local/bin/waybar-player art",
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "size": 20,
-        "interval": 2,
+        // Refreshed on track change by `waybar-player icon play` (RTMIN+11); hourly fallback.
+        "interval": 3600,
+        "signal": 11,
         "on-click": "playerctl play-pause"
     },
     "mpris": {
@@ -244,8 +249,7 @@
         "format-stopped": "",
         "title-len": 18,
         "artist-len": 12,
-        "interval": 1,
-        "tooltip-format": "{artist} — {title}\n{album}\n{position}/{length}",
+        "tooltip-format": "{artist} — {title}\n{album}\n{length}",
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
@@ -258,7 +262,9 @@
         "format": "{}",
         "hide-empty-text": true,
         "tooltip": false,
-        "on-click": "kitty --class floating-cava -e cava"
+        "on-click": "kitty --class floating-cava -e cava",
+        "on-scroll-up": "swayosd-client --output-volume raise",
+        "on-scroll-down": "swayosd-client --output-volume lower"
     },
     "custom/player-prev": {
         "exec": "~/.local/bin/waybar-player icon prev",

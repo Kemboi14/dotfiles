@@ -2,7 +2,7 @@
 # Waybar media player helpers.
 #   waybar-player art            print a cached album-art path (empty hides the image module)
 #   waybar-player icon prev|play|next   stream a control icon (empty hides it)
-#   waybar-player cava           stream a bar visualizer (empty when silent)
+#   waybar-player cava           stream a bar visualizer while a player is playing
 set -uo pipefail
 
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-player"
@@ -37,9 +37,15 @@ art() {
 }
 
 icon() {
-  local which=$1 st
+  local which=$1 line st art last=""
   while true; do
-    playerctl -F metadata --format '{{status}}' 2>/dev/null | while IFS= read -r st; do
+    playerctl -F metadata --format '{{status}}|{{mpris:artUrl}}' 2>/dev/null | while IFS= read -r line; do
+      st=${line%%|*}; art=${line#*|}
+      # The play button's follower refreshes the album art (image module, signal 11)
+      # on track/status change, so the art never needs polling.
+      if [[ $which == play && $line != "$last" ]]; then
+        last=$line; pkill -RTMIN+11 -x waybar
+      fi
       case $st in
         Playing|Paused) ;;
         *) echo ""; continue ;;
@@ -51,6 +57,7 @@ icon() {
       esac
     done
     echo ""
+    [[ $which == play ]] && pkill -RTMIN+11 -x waybar
     sleep 2
   done
 }
@@ -60,7 +67,7 @@ cava_stream() {
   local colors="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/colors.css"
   if [[ ! -f $conf ]]; then
     mkdir -p "$(dirname -- "$conf")"
-    printf '%s\n' '[general]' 'bars = 12' 'framerate = 24' 'sleep_timer = 3' '' \
+    printf '%s\n' '[general]' 'bars = 12' 'framerate = 15' 'sleep_timer = 3' '' \
       '[input]' 'method = pipewire' '' \
       '[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 7' > "$conf"
   fi
@@ -69,9 +76,26 @@ cava_stream() {
   lo=$(sed -n 's/^@define-color secondary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
   mid=$(sed -n 's/^@define-color primary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
   hi=$(sed -n 's/^@define-color tertiary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  # cava runs only while some player is Playing; otherwise the module is hidden
+  # and nothing redraws. Restarted on every player status change.
+  local pid=""
+  stop() { [[ -n $pid ]] || return 0; pkill -P "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null; pid=""; echo ""; }
+  trap 'stop; pkill -P $$ 2>/dev/null; exit 0' INT TERM EXIT
+  echo ""
+  while IFS= read -r _; do
+    if playerctl -a status 2>/dev/null | grep -qx Playing; then
+      [[ -n $pid ]] && kill -0 "$pid" 2>/dev/null || { cava_pipe "$conf" "$lo" "$mid" "$hi" & pid=$!; }
+    else
+      stop
+    fi
+  done < <(playerctl -a -F status 2>/dev/null)
+}
+
+cava_pipe() {
+  local conf=$1 lo=$2 mid=$3 hi=$4
   # Emit a line only when the picture changes, so a silent or steady frame
   # doesn't make Waybar (and the blurred bar layer) redraw.
-  exec cava -p "$conf" | LC_ALL=C.UTF-8 awk -v lo="${lo:-#bbbbbb}" -v mid="${mid:-#dddddd}" -v hi="${hi:-#ffffff}" '
+  cava -p "$conf" | LC_ALL=C.UTF-8 awk -v lo="${lo:-#bbbbbb}" -v mid="${mid:-#dddddd}" -v hi="${hi:-#ffffff}" '
     BEGIN {
       split("▁ ▂ ▃ ▄ ▅ ▆ ▇ █", g, " ")
       # Low bars dim, tall bars bright: secondary -> primary -> tertiary

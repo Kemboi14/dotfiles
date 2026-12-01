@@ -1,5 +1,5 @@
 [Unit]
-Description=Notify when the battery is fully charged
+Description=Battery alerts: low-level warnings, battery saver, full charge
 PartOf=graphical-session.target
 
 [Service]
