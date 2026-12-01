@@ -1,33 +1,33 @@
 /* Waypaper theme - follows wallpaper scheme (generated/updated by raw-theme) */
 window, .background {
-    background-color: #060505;
-    color: #e7e1df;
+    background-color: #060504;
+    color: #eae1d8;
 }
 
 flowboxchild:selected {
-    background-color: #d8c2b4;
-    color: #3b2e24;
+    background-color: #ffe0aa;
+    color: #412d00;
     border-radius: 10px;
 }
 
 flowboxchild:hover {
-    background-color: #090908;
+    background-color: #0a0907;
     border-radius: 10px;
 }
 
 button {
-    background-color: #090908;
-    color: #e7e1df;
+    background-color: #0a0907;
+    color: #eae1d8;
     border-radius: 8px;
-    border: 1px solid #4e453f;
+    border: 1px solid #4e4638;
 }
 
 button:hover {
-    background-color: #0c0b0b;
-    border-color: #d8c2b4;
+    background-color: #0d0b0a;
+    border-color: #ffe0aa;
 }
 
 highlight, .accent {
-    background-color: #d8c2b4;
-    color: #3b2e24;
+    background-color: #ffe0aa;
+    color: #412d00;
 }

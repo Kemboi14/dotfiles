@@ -4,8 +4,8 @@
     "type": "builtin",
     "source": "arch",
     "color": {
-      "1": "#d8c2b4",
-      "2": "#c9c7b3"
+      "1": "#ffe0aa",
+      "2": "#daec9f"
     },
     "padding": {
       "top": 1,
@@ -19,15 +19,15 @@
       "binaryPrefix": "si"
     },
     "color": {
-      "keys": "#d8c2b4",
-      "separator": "#d0c4bd",
-      "title": "#c9c7b3"
+      "keys": "#ffe0aa",
+      "separator": "#dac49d",
+      "title": "#daec9f"
     }
   },
   "modules": [
     {
       "type": "custom",
-      "format": "\u001b[38;2;216;194;180m╭─── ✨ system ──────────────────────────\u001b[0m"
+      "format": "\u001b[38;2;255;224;170m╭─── ✨ system ──────────────────────────\u001b[0m"
     },
     {
       "type": "command",
@@ -64,7 +64,7 @@
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;208;196;189m├─── 🔩 hardware ────────────────────────\u001b[0m"
+      "format": "\u001b[38;2;218;196;157m├─── 🔩 hardware ────────────────────────\u001b[0m"
     },
     {
       "type": "brightness",
@@ -103,7 +103,7 @@
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;201;199;179m╰───────────────────────────────────────\u001b[0m"
+      "format": "\u001b[38;2;218;236;159m╰───────────────────────────────────────\u001b[0m"
     },
     "break",
     {
