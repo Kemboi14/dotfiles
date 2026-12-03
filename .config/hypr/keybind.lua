@@ -247,4 +247,11 @@ hl.bind(("%s + F11"):format(mainMod), function()
 	hl.exec_cmd(("notify-send -t 1500 'Performance mode' '%s'"):format(on and "off — animations and blur on" or "on — animations and blur off"))
 end, { description = "Toggle game/perf mode" })
 
+-- Display: live scale / refresh / resolution for the focused monitor (~/.local/bin/display-ctl)
+hl.bind(("%s + ALT + equal"):format(mainMod), hl.dsp.exec_cmd(BIN .. "display-ctl scale up"),   { description = "Display: scale up" })
+hl.bind(("%s + ALT + minus"):format(mainMod), hl.dsp.exec_cmd(BIN .. "display-ctl scale down"), { description = "Display: scale down" })
+hl.bind(("%s + ALT + 0"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl scale reset"), { description = "Display: reset scale to 1" })
+hl.bind(("%s + ALT + F"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl refresh"),    { description = "Display: cycle refresh rate" })
+hl.bind(("%s + ALT + M"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl menu"),       { description = "Display: pick resolution@refresh" })
+
 return true
