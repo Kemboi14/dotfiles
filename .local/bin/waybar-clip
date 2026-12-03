@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Waybar clipboard button: icon + number of entries in cliphist history.
+# Refreshed every few seconds and on signal 13 (pkill -RTMIN+13 waybar).
+n=$(cliphist list 2>/dev/null | wc -l)
+if [ "$n" -gt 0 ]; then
+  printf '{"text":"<span size=\\"12pt\\">󰅌</span> %s","class":"has","tooltip":"%s in clipboard history\\nClick: pick · right-click: clear"}\n' "$n" "$n"
+else
+  printf '{"text":"<span size=\\"12pt\\">󰅌</span>","class":"empty","tooltip":"Clipboard history is empty"}\n'
+fi

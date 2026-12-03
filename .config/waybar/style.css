@@ -535,3 +535,42 @@ tooltip label {
 
 /* Clock carries the island: a touch larger, tabular digits already on. */
 #clock { font-size: 15px; font-weight: 600; }
+
+/* ── Apps island (2026-12-03) ─────────────────────────────────── */
+/* Arch: a filled accent button, the bar's "home" key. */
+#custom-arch {
+  color: @onPrimary;
+  background: linear-gradient(135deg, @primary, alpha(@tertiary, 0.90));
+  font-size: 16px;
+  min-width: 22px;
+  padding: 0 9px 0 8px;
+  margin: 4px 3px 4px 0;
+  box-shadow: 0 1px 4px alpha(black, 0.30);
+}
+#custom-arch:hover {
+  color: @onPrimary;
+  background: linear-gradient(135deg, @tertiary, @primary);
+}
+
+/* Clipboard: icon + count; the count sits in a soft chip. */
+#custom-clipboard {
+  padding: 0 10px;
+  font-weight: 600;
+  font-size: 12px;
+}
+#custom-clipboard.has {
+  color: @onSurface;
+  background: alpha(@primary, 0.10);
+}
+#custom-clipboard.empty { color: alpha(@onSurfaceVariant, 0.6); }
+#custom-clipboard:hover { color: @primary; background: alpha(@primary, 0.18); }
+
+/* Clear: hidden in the drawer; red only on hover. */
+#custom-clipclear {
+  color: @onSurfaceVariant;
+  padding: 0 9px;
+}
+#custom-clipclear:hover {
+  color: @onError;
+  background: alpha(@error, 0.85);
+}

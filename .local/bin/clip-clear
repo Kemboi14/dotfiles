@@ -3,4 +3,5 @@
 wl-copy --clear
 wl-copy --primary --clear
 cliphist wipe
+pkill -RTMIN+13 -x waybar
 notify-send -a clipboard -t 1500 "Clipboard cleared"

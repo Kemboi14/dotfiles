@@ -23,6 +23,17 @@
         "orientation": "horizontal",
         "modules": [
             "custom/arch",
+            "group/clip"
+        ]
+    },
+    // Clear button slides out when hovering the clipboard
+    "group/clip": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": true
+        },
+        "modules": [
             "custom/clipboard",
             "custom/clipclear"
         ]
@@ -34,9 +45,12 @@
         "on-click-right": "~/.local/bin/powermenu"
     },
     "custom/clipboard": {
-        "format": "<span size=\"12pt\">󰅌</span>",
-        "tooltip-format": "Clipboard history",
-        "on-click": "cliphist list | fuzzel --dmenu --prompt \"󰅌  \" --width 60 | cliphist decode | wl-copy",
+        "exec": "~/.local/bin/waybar-clip",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 13,
+        "format": "{}",
+        "on-click": "cliphist list | fuzzel --dmenu --prompt \"󰅌  \" --width 60 | cliphist decode | wl-copy; pkill -RTMIN+13 -x waybar",
         "on-click-right": "~/.local/bin/clip-clear"
     },
     "custom/clipclear": {
