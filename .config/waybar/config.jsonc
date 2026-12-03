@@ -357,7 +357,7 @@
     "network": {
         "interval": 3,
         // max-length trims from the end, so it only ever shortens the SSID text.
-        "format-wifi": "<span size=\"12pt\">{icon}</span>  {essid}",
+        "format-wifi": "<span size=\"12pt\">{icon}</span> {essid}",
         "format-ethernet": "<span size=\"12pt\">󰈀</span>  {ipaddr}",
         "format-linked": "<span size=\"12pt\">󰤫</span>  no ip",
         "format-disconnected": "<span size=\"12pt\">󰤮</span>  offline",

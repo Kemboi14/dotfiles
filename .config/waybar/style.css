@@ -504,3 +504,34 @@ tooltip label {
 #network.disabled {
   color: alpha(@onSurfaceVariant, 0.6);
 }
+
+/* ── Polish (2026-12-03) ──────────────────────────────────────── */
+/* One continuous row in the system island: no tinted pill-inside-pill for
+   Wi-Fi and Bluetooth; hover still highlights each item. */
+#network.wifi,
+#network.ethernet,
+#bluetooth.connected {
+  background: transparent;
+}
+#bluetooth.connected { color: @primary; }
+
+/* Performance mode is a choice, not an alarm: use the accent, not red. */
+#power-profiles-daemon.performance { color: @primary; }
+
+/* Workspaces: empty-but-pinned ones (1-5) get a faint outline so the row
+   reads as one set of evenly sized pills. */
+#custom-ws1.empty, #custom-ws2.empty, #custom-ws3.empty,
+#custom-ws4.empty, #custom-ws5.empty {
+  color: alpha(@onSurfaceVariant, 0.55);
+  border-color: alpha(@outlineVariant, 0.35);
+}
+
+/* Islands: slightly more lift off the wallpaper and a crisper rim. */
+#apps, #ws, #center, #system, #alerts, #tray {
+  background: alpha(@surfaceContainerHigh, 0.86);
+  border-color: alpha(@outline, 0.28);
+  box-shadow: inset 0 1px alpha(@onSurface, 0.08), 0 2px 6px alpha(black, 0.25);
+}
+
+/* Clock carries the island: a touch larger, tabular digits already on. */
+#clock { font-size: 15px; letter-spacing: 0.5px; }
