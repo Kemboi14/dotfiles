@@ -7,7 +7,7 @@
 
 /* ── Reset / base ─────────────────────────────────────────────── */
 * {
-  font-family: "JetBrainsMono Nerd Font Propo", "Symbols Nerd Font", sans-serif;
+  font-family: "Inter", "Symbols Nerd Font", sans-serif;
   font-size: 13px;
   font-weight: 500;
   border: none;
@@ -534,4 +534,4 @@ tooltip label {
 }
 
 /* Clock carries the island: a touch larger, tabular digits already on. */
-#clock { font-size: 15px; letter-spacing: 0.5px; }
+#clock { font-size: 15px; font-weight: 600; }
