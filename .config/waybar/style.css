@@ -485,3 +485,22 @@ tooltip label {
   color: @onPrimary;
   background: linear-gradient(135deg, @tertiary, @primary);
 }
+
+/* ── Network (2026-12-03) ─────────────────────────────────────── */
+#network {
+  color: @secondary;
+  padding: 0 10px;
+}
+#network.wifi,
+#network.ethernet {
+  color: @onSurface;
+  background: alpha(@primary, 0.08);
+}
+#network.disconnected,
+#network.linked {
+  color: @error;
+  background: alpha(@error, 0.12);
+}
+#network.disabled {
+  color: alpha(@onSurfaceVariant, 0.6);
+}

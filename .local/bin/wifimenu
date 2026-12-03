@@ -1,22 +1,53 @@
 #!/usr/bin/env bash
 # Wi-Fi picker (fuzzel + nmcli). Saved networks reconnect directly; open networks
 # need no password; a failed new connection doesn't leave a broken saved profile.
+# Picking the connected network disconnects it. Also: rescan, Wi-Fi on/off, nmtui.
 set -uo pipefail
 declare -A secured
+OFF="󰖪  Turn Wi-Fi off"; ON="󰖩  Turn Wi-Fi on"; RESCAN="󰑐  Rescan"; ADV="󰒓  Advanced (nmtui)"
+
+if [[ $(nmcli radio wifi) != enabled ]]; then
+  choice=$(printf '%s\n%s\n' "$ON" "$ADV" | fuzzel --dmenu --prompt "󰖪  " --lines 2) || exit 0
+  case $choice in
+    "$ON") nmcli radio wifi on && notify-send -a wifi "󰖩 Wi-Fi on" "Reconnecting to a saved network…" ;;
+    "$ADV") exec kitty --class floating-nmtui -e nmtui ;;
+  esac
+  exit 0
+fi
+
+sig_icon() { # 0-100 -> same ramp as the bar
+  local s=$1
+  if ((s >= 80)); then echo "󰤨"; elif ((s >= 60)); then echo "󰤥"; elif ((s >= 40)); then echo "󰤢"; elif ((s >= 20)); then echo "󰤟"; else echo "󰤯"; fi
+}
+
+rescan=auto
+[[ ${1:-} == --rescan ]] && rescan=yes
 list=""
+current=""
 # nmcli -t escapes ':' inside fields as '\:'; split only on unescaped colons.
 while IFS= read -r line; do
   IFS=$'\x1f' read -r inuse ssid signal sec <<<"$(sed -E 's/\\:/\x1e/g; s/:/\x1f/g; s/\x1e/:/g' <<<"$line")"
   [[ -z $ssid || -n ${secured[$ssid]+x} ]] && continue   # skip hidden and duplicate (multi-AP) entries
-  icon="󰖩"; [[ $inuse == "*" ]] && icon="󰄬"
   lock=""; secured[$ssid]=0
-  if [[ -n $sec && $sec != "--" ]]; then lock="󰌾"; secured[$ssid]=1; fi
-  list+="$icon $ssid  $signal%  $lock"$'\n'
-done < <(nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list --rescan auto | sort -s -t: -k1,1r)  # connected AP first, rest keep signal order
+  if [[ -n $sec && $sec != "--" ]]; then lock=" 󰌾"; secured[$ssid]=1; fi
+  mark=""; [[ $inuse == "*" ]] && { mark="  󰄬 connected"; current=$ssid; }
+  list+="$(sig_icon "$signal") $ssid  $signal%$lock$mark"$'\n'
+done < <(nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list --rescan "$rescan" | sort -s -t: -k1,1r)  # connected AP first, rest keep signal order
 
-choice=$(printf "%s" "$list" | fuzzel --dmenu --prompt "󰖩  ") || exit 0
+list+="$RESCAN"$'\n'"$OFF"$'\n'"$ADV"
+choice=$(printf "%s" "$list" | fuzzel --dmenu --prompt "󰖩  " --width 45) || exit 0
 [[ -n $choice ]] || exit 0
+case $choice in
+  "$RESCAN") exec "$0" --rescan ;;
+  "$OFF") nmcli radio wifi off && notify-send -a wifi "󰖪 Wi-Fi off"; exit 0 ;;
+  "$ADV") exec kitty --class floating-nmtui -e nmtui ;;
+esac
 ssid=$(sed -E 's/^[^ ]+ //; s/  [0-9]+%.*$//' <<<"$choice")
+
+if [[ -n $current && $ssid == "$current" ]]; then
+  nmcli con down id "$ssid" >/dev/null && notify-send -a wifi "󰤮 Disconnected" "$ssid"
+  exit 0
+fi
 
 if nmcli -t -f NAME con show | grep -Fxq -- "$ssid"; then
   if nmcli con up id "$ssid" >/dev/null; then

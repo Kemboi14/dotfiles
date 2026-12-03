@@ -345,7 +345,7 @@
         ]
     },
     "power-profiles-daemon": {
-        "format": "{icon}",
+        "format": "<span size=\"12pt\">{icon}</span>",
         "tooltip-format": "Power profile: {profile}",
         "format-icons": {
             "default": "󰾅",
@@ -355,8 +355,16 @@
         }
     },
     "network": {
-        "interval": 5,
-        "format-wifi": "<span size=\"12pt\">{icon}</span>",
+        "interval": 3,
+        // max-length trims from the end, so it only ever shortens the SSID text.
+        "format-wifi": "<span size=\"12pt\">{icon}</span>  {essid}",
+        "format-ethernet": "<span size=\"12pt\">󰈀</span>  {ipaddr}",
+        "format-linked": "<span size=\"12pt\">󰤫</span>  no ip",
+        "format-disconnected": "<span size=\"12pt\">󰤮</span>  offline",
+        "format-disabled": "<span size=\"12pt\">󰤭</span>",
+        "format-alt": "󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+        "format-alt-click": "click-right",
+        "max-length": 22,
         "format-icons": [
             "󰤯",
             "󰤟",
@@ -364,14 +372,13 @@
             "󰤥",
             "󰤨"
         ],
-        "format-ethernet": "<span size=\"12pt\">󰈀</span>",
-        "format-linked": "<span size=\"12pt\">󰤩</span> no ip",
-        "format-disconnected": "<span size=\"12pt\">󰤭</span> offline",
-        "format-disabled": "<span size=\"12pt\">󰤭</span>",
-        "tooltip-format-wifi": "{essid} · {signalStrength}% · {frequency} GHz\n{ifname}  {ipaddr}/{cidr}\n⇣ {bandwidthDownBits}   ⇡ {bandwidthUpBits}",
-        "tooltip-format-ethernet": "{ifname}  {ipaddr}/{cidr}\n⇣ {bandwidthDownBits}   ⇡ {bandwidthUpBits}",
-        "tooltip-format-disconnected": "No connection",
-        "on-click": "~/.local/bin/wifimenu"
+        "tooltip-format-wifi": "<b>{essid}</b>  {signalStrength}% · {frequency} GHz\n󰩟  {ipaddr}/{cidr} on {ifname}\n󰇚  {bandwidthDownBytes}   󰕒  {bandwidthUpBytes}\n\nClick: Wi-Fi menu · right-click: speed · middle: nmtui",
+        "tooltip-format-ethernet": "<b>Wired</b>  {ifname}\n󰩟  {ipaddr}/{cidr} via {gwaddr}\n󰇚  {bandwidthDownBytes}   󰕒  {bandwidthUpBytes}",
+        "tooltip-format-linked": "{ifname} is up but has no IP address (DHCP?)",
+        "tooltip-format-disconnected": "No connection · click to pick a network",
+        "tooltip-format-disabled": "Wi-Fi is off · click to turn it on",
+        "on-click": "~/.local/bin/wifimenu",
+        "on-click-middle": "kitty --class floating-nmtui -e nmtui"
     },
     "bluetooth": {
         "format": "<span size=\"12pt\">󰂯</span>",
@@ -434,8 +441,22 @@
         ]
     },
     "backlight": {
-        "format": "<span size=\"12pt\">󰃠</span>",
-        "tooltip-format": "Brightness {percent}%"
+        "format": "<span size=\"12pt\">{icon}</span>",
+        "format-icons": [
+            "󱩎",
+            "󱩏",
+            "󱩐",
+            "󱩑",
+            "󱩒",
+            "󱩓",
+            "󱩔",
+            "󱩕",
+            "󱩖",
+            "󰛨"
+        ],
+        "tooltip-format": "Brightness {percent}%",
+        "on-scroll-up": "brightnessctl -q set 5%+",
+        "on-scroll-down": "brightnessctl -q set 5%-"
     },
     "backlight/slider": {
         "min": 5,
@@ -447,10 +468,10 @@
         "format": "<span size=\"12pt\">{icon}</span>",
         "format-icons": {
             "activated": "󰅶",
-            "deactivated": "󰾪"
+            "deactivated": "󰒲"
         },
-        "tooltip-format-activated": "Staying awake",
-        "tooltip-format-deactivated": "Normal sleep"
+        "tooltip-format-activated": "Staying awake (click to allow sleep)",
+        "tooltip-format-deactivated": "Normal sleep (click to stay awake)"
     },
     "battery": {
         "interval": 10,
