@@ -17,7 +17,7 @@ local exec_once = {
     "gnome-keyring-daemon --start --components=secrets",
     "systemctl --user start --ignore-dependencies xdg-desktop-portal-hyprland.service xdg-desktop-portal.service",
     "systemctl --user restart ws-listener.service",
-    "wl-paste --watch cliphist store",
+    "wl-paste --watch " .. BIN .. "clip-store",
     "swayosd-server",
     "mako",
     "hypridle",

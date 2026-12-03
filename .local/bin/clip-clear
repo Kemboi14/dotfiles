@@ -1,7 +1,34 @@
 #!/usr/bin/env bash
-# Empty the current clipboard and primary selection, and wipe cliphist history.
+# clip-clear            empty the clipboard + primary selection and wipe cliphist history
+# clip-clear --expire   only drop history entries older than HISTORY_TTL (silent);
+#                       run every few seconds by waybar-clip
+HISTORY_TTL=$((24 * 3600))
+ages="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/ages"
+
+if [ "${1:-}" = "--expire" ]; then
+  [ -s "$ages" ] || exit 0
+  cutoff=$(( $(date +%s) - HISTORY_TTL ))
+  # Oldest timestamp first in the file: nothing to do if it is still fresh
+  read -r _ first < "$ages"
+  [ "${first:-0}" -ge "$cutoff" ] && exit 0
+  live=$(cliphist list 2>/dev/null | cut -f1)
+  keep=$(mktemp) || exit 0
+  while read -r id ts; do
+    grep -qx "$id" <<<"$live" || continue          # already gone
+    if [ "$ts" -lt "$cutoff" ]; then
+      printf '%s\t\n' "$id" | cliphist delete
+    else
+      printf '%s %s\n' "$id" "$ts" >> "$keep"
+    fi
+  done < "$ages"
+  mv -f "$keep" "$ages"
+  pkill -RTMIN+13 -x waybar
+  exit 0
+fi
+
 wl-copy --clear
 wl-copy --primary --clear
 cliphist wipe
+rm -f "$ages"
 pkill -RTMIN+13 -x waybar
 notify-send -a clipboard -t 1500 "Clipboard cleared"

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Smart clipboard store, run by `wl-paste --watch clip-store` (see hypr/startup.lua).
+#
+#  - Secrets (passwords, API keys, tokens, private keys, one-time codes) are never
+#    written to cliphist history, and are wiped from the clipboard after
+#    SECRET_TTL seconds unless something else was copied in the meantime.
+#  - Password managers that mark copies as sensitive (CLIPBOARD_STATE=sensitive)
+#    are treated the same way.
+#  - Everything else goes to cliphist, capped at MAX_ITEMS; entries older than
+#    HISTORY_TTL are removed by `clip-clear --expire`.
+set -u
+
+SECRET_TTL=30            # seconds a secret stays on the clipboard
+MAX_ITEMS=50             # cliphist history cap
+
+umask 077
+dir="${XDG_RUNTIME_DIR:-/tmp}/clip-store"
+mkdir -p "$dir"
+tmp=$(mktemp "$dir/in.XXXXXX") || exit 0
+trap 'rm -f "$tmp"' EXIT
+cat > "$tmp"
+
+state="${CLIPBOARD_STATE:-data}"
+[ "$state" = "clear" ] && { cliphist store < "$tmp"; exit 0; }
+
+is_secret() {
+  [ "$state" = "sensitive" ] && return 0
+  local size; size=$(stat -c %s "$tmp")
+  [ "$size" -gt 8192 ] && return 1
+  # Private key blocks (multi-line)
+  grep -aqE -- '-----BEGIN ([A-Z]+ )?PRIVATE KEY-----' "$tmp" && return 0
+  # Everything else must be one short line
+  [ "$(wc -l < "$tmp")" -le 1 ] || return 1
+  local s; s=$(tr -d '\r\n' < "$tmp")
+  [ -z "$s" ] && return 1
+  # Well-known token formats
+  [[ $s =~ ^(sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|glpat-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$ ]] && return 0
+  # One-time codes: 6-8 digits alone
+  [[ $s =~ ^[0-9]{6,8}$ ]] && return 0
+  # Password-like: 10-64 chars, no spaces, not a URL or path, and mixes
+  # lower, upper, digit and symbol
+  if (( ${#s} >= 10 && ${#s} <= 64 )) && [[ ! $s =~ [[:space:]] ]] \
+     && [[ ! $s =~ ^([a-zA-Z][a-zA-Z0-9+.-]*://|/|~/|\./) ]] \
+     && [[ $s =~ [a-z] && $s =~ [A-Z] && $s =~ [0-9] && $s =~ [^A-Za-z0-9] ]]; then
+    return 0
+  fi
+  return 1
+}
+
+if is_secret; then
+  hash=$(sha256sum < "$tmp" | cut -d' ' -f1)
+  rm -f "$tmp"
+  notify-send -a clipboard -t 2500 "󰌾  Secret copied" "Not saved to history · clears in ${SECRET_TTL}s"
+  (
+    sleep "$SECRET_TTL"
+    now=$(wl-paste -n 2>/dev/null | sha256sum | cut -d' ' -f1)
+    now_nl=$( { wl-paste -n 2>/dev/null; echo; } | sha256sum | cut -d' ' -f1)
+    if [ "$now" = "$hash" ] || [ "$now_nl" = "$hash" ]; then
+      wl-copy --clear
+      wl-copy --primary --clear
+      notify-send -a clipboard -t 1500 "󰌾  Secret cleared from clipboard"
+    fi
+  ) >/dev/null 2>&1 &
+  disown
+  exit 0
+fi
+
+cliphist -max-items "$MAX_ITEMS" store < "$tmp"
+# Remember when the newest entry arrived, for 24 h expiry
+id=$(cliphist list 2>/dev/null | head -n1 | cut -f1)
+[ -n "$id" ] && printf '%s %s\n' "$id" "$(date +%s)" >> "${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/ages"
+pkill -RTMIN+13 -x waybar
+exit 0
