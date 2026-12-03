@@ -13,3 +13,7 @@ sudo install -m644 ~/.config/sddm/nick.conf /usr/share/sddm/themes/sddm-astronau
 sudo sed -i "s|^ConfigFile=.*|ConfigFile=Themes/nick.conf|" /usr/share/sddm/themes/sddm-astronaut-theme/metadata.desktop
 
 # kernel: stable only (linux-mainline removed)
+
+# Performance + fonts (2026-12-03): one idempotent root script
+#   nix max-jobs=auto, btrfs noatime, inter-font + noto-fonts, boot menu 1s
+pkexec ~/.config/home-manager/system/tune.sh

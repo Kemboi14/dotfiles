@@ -2,6 +2,7 @@
 adwaita-icon-theme
 adw-gtk-theme
 awww
+balena-etcher
 base
 base-devel
 bat
@@ -56,9 +57,11 @@ hyprland
 hyprland-protocols
 hyprlock
 hyprmod
+hyprpicker
 imagemagick
 intel-media-driver
 intel-ucode
+inter-font
 jack2
 jq
 karere-custom-css
@@ -91,6 +94,7 @@ networkmanager
 ninja
 nix
 nodejs
+noto-fonts
 noto-fonts-emoji
 npm
 ntfs-3g
@@ -151,6 +155,7 @@ waypaper-git
 wget
 wireplumber
 wl-clipboard
+wl-clip-persist
 xdg-desktop-portal-hyprland
 xdg-user-dirs
 xdg-utils
