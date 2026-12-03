@@ -26,7 +26,7 @@ window#waybar {
 }
 
 window#waybar.hidden {
-  opacity: 0.2;
+  opacity: 0.4;
 }
 
 .modules-left,
@@ -42,24 +42,14 @@ window#waybar.hidden {
 #system,
 #alerts,
 #traydrawer {
-  background: alpha(@surfaceContainerHigh, 0.80);
-  border: 1px solid alpha(@outlineVariant, 0.70);
+  background: alpha(@surfaceContainerHigh, 0.90);
+  border: 1px solid alpha(@outlineVariant, 0.85);
   border-radius: 999px;
   margin: 2px 3px;
   padding: 0 6px;
-  box-shadow: inset 0 1px alpha(@onSurface, 0.06);
+  box-shadow: none;
   transition: border-color 200ms ease;
 }
-
-#apps:hover,
-#ws:hover,
-#center:hover,
-#system:hover,
-#alerts:hover,
-#traydrawer:hover {
-  border-color: alpha(@primary, 0.60);
-}
-
 /* ── Shared module look ───────────────────────────────────────── */
 #custom-arch,
 #custom-clipboard,
@@ -92,28 +82,6 @@ window#waybar.hidden {
   color: @onSurface;
   transition: background 180ms ease, color 180ms ease;
 }
-
-#custom-arch:hover,
-#custom-clipboard:hover,
-#custom-clipclear:hover,
-#clock:hover,
-#custom-weather:hover,
-#mpris:hover,
-#cpu:hover,
-#temperature:hover,
-#memory:hover,
-#power-profiles-daemon:hover,
-#network:hover,
-#bluetooth:hover,
-#pulseaudio:hover,
-#backlight:hover,
-#idle_inhibitor:hover,
-#battery:hover,
-#custom-updates:hover,
-#custom-notifications:hover {
-  background: alpha(@primary, 0.16);
-}
-
 /* ── Apps island ──────────────────────────────────────────────── */
 #apps {
   padding: 0 4px;
@@ -122,22 +90,10 @@ window#waybar.hidden {
   font-size: 17px;
   color: @primary;
   padding: 0 11px 0 9px;
-}
-#custom-arch:hover {
-  color: @tertiary;
-  background: alpha(@tertiary, 0.14);
-}
-#custom-clipboard,
+}#custom-clipboard,
 #custom-clipclear {
   color: @onSurfaceVariant;
 }
-#custom-clipboard:hover {
-  color: @primary;
-}
-#custom-clipclear:hover {
-  color: @error;
-}
-
 /* ── Workspaces ───────────────────────────────────────────────── */
 #ws {
   padding: 0 4px;
@@ -152,7 +108,7 @@ window#waybar.hidden {
 #custom-ws8,
 #custom-ws9,
 #custom-ws10 {
-  color: alpha(@onSurfaceVariant, 0.75);
+  color: alpha(@onSurfaceVariant, 0.92);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -191,34 +147,6 @@ window#waybar.hidden {
   border-color: transparent;
   padding: 0 16px;
 }
-#custom-ws1:hover,
-#custom-ws2:hover,
-#custom-ws3:hover,
-#custom-ws4:hover,
-#custom-ws5:hover,
-#custom-ws6:hover,
-#custom-ws7:hover,
-#custom-ws8:hover,
-#custom-ws9:hover,
-#custom-ws10:hover {
-  color: @primary;
-  background: alpha(@primary, 0.18);
-  border-color: alpha(@primary, 0.30);
-}
-#custom-ws1.active:hover,
-#custom-ws2.active:hover,
-#custom-ws3.active:hover,
-#custom-ws4.active:hover,
-#custom-ws5.active:hover,
-#custom-ws6.active:hover,
-#custom-ws7.active:hover,
-#custom-ws8.active:hover,
-#custom-ws9.active:hover,
-#custom-ws10.active:hover {
-  color: @onPrimary;
-  background: linear-gradient(135deg, @tertiary, @primary);
-}
-
 /* ── Center island: clock · weather · player ──────────────────── */
 #center {
   padding: 0 4px;
@@ -252,11 +180,7 @@ window#waybar.hidden {
 #custom-cava {
   font-size: 11px;
   padding: 0 4px;
-}
-#custom-cava:hover {
-  background: alpha(@primary, 0.16);
-}
-#custom-player-prev,
+}#custom-player-prev,
 #custom-player-next {
   color: @onSurfaceVariant;
   padding: 0 5px;
@@ -265,16 +189,6 @@ window#waybar.hidden {
   color: @primary;
   padding: 0 6px;
 }
-#custom-player-prev:hover,
-#custom-player-next:hover {
-  color: @primary;
-  background: alpha(@primary, 0.14);
-}
-#custom-player-play:hover {
-  color: @onPrimary;
-  background: @primary;
-}
-
 /* ── Stats ────────────────────────────────────────────────────── */
 #cpu         { color: @secondary; }
 #temperature { color: @primary; }
@@ -435,12 +349,13 @@ window#waybar.hidden {
   color: @error;
   padding: 0 10px 0 9px;
 }
-#custom-power:hover {
-  color: @onError;
-  background: alpha(@error, 0.85);
-}
-
 /* ── Tooltips ─────────────────────────────────────────────────── */
+tooltip,
+tooltip.background,
+tooltip decoration {
+  box-shadow: none;
+  text-shadow: none;
+}
 tooltip {
   background: alpha(@surfaceContainerHigh, 0.97);
   border: 1px solid alpha(@primary, 0.35);
@@ -456,14 +371,12 @@ tooltip label {
 /* ── Minimal pass (2026-11-26) ────────────────────────────────── */
 /* Tray always visible (open communication apps) */
 #tray {
-  background: alpha(@surfaceContainerHigh, 0.80);
-  border: 1px solid alpha(@outlineVariant, 0.70);
+  background: alpha(@surfaceContainerHigh, 0.90);
+  border: 1px solid alpha(@outlineVariant, 0.85);
   border-radius: 999px;
   margin: 2px 3px;
   padding: 0 10px;
 }
-#tray:hover { border-color: alpha(@primary, 0.60); }
-
 /* Workspaces: shape + icons of the apps open on it */
 #custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5 {
   font-size: 13px;
@@ -530,7 +443,7 @@ tooltip label {
 #apps, #ws, #center, #system, #alerts, #tray {
   background: alpha(@surfaceContainerHigh, 0.86);
   border-color: alpha(@outline, 0.28);
-  box-shadow: inset 0 1px alpha(@onSurface, 0.08), 0 2px 6px alpha(black, 0.25);
+  box-shadow: none;
 }
 
 /* Clock carries the island: a touch larger, tabular digits already on. */
@@ -545,13 +458,8 @@ tooltip label {
   min-width: 22px;
   padding: 0 9px 0 8px;
   margin: 4px 3px 4px 0;
-  box-shadow: 0 1px 4px alpha(black, 0.30);
+  box-shadow: none;
 }
-#custom-arch:hover {
-  color: @onPrimary;
-  background: linear-gradient(135deg, @tertiary, @primary);
-}
-
 /* Clipboard: icon + count; the count sits in a soft chip. */
 #custom-clipboard {
   padding: 0 10px;
@@ -563,14 +471,52 @@ tooltip label {
   background: alpha(@primary, 0.10);
 }
 #custom-clipboard.empty { color: alpha(@onSurfaceVariant, 0.6); }
-#custom-clipboard:hover { color: @primary; background: alpha(@primary, 0.18); }
-
 /* Clear: hidden in the drawer; red only on hover. */
 #custom-clipclear {
   color: @onSurfaceVariant;
   padding: 0 9px;
 }
-#custom-clipclear:hover {
-  color: @onError;
-  background: alpha(@error, 0.85);
+
+/* ── Compact pass (2026-12-03): smaller bar, tighter pills, no hover growth ── */
+* { font-size: 12px; }
+#apps, #ws, #center, #system, #alerts, #tray, #traydrawer {
+  margin: 1px 2px;
+  padding: 0 3px;
 }
+#custom-arch, #custom-clipboard, #clock, #custom-weather, #mpris, #custom-cava,
+#custom-player-prev, #custom-player-play, #custom-player-next,
+#cpu, #temperature, #memory, #power-profiles-daemon, #network, #bluetooth,
+#pulseaudio, #backlight, #idle_inhibitor, #battery,
+#custom-recorder, #custom-updates, #custom-notifications, #custom-power {
+  padding: 0 6px;
+  margin: 3px 0;
+}
+#custom-arch { font-size: 16px; min-width: 18px; padding: 0 7px; margin: 3px 2px 3px 0; }
+#clock { font-size: 13px; }
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
+#custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10, #custom-scratch {
+  padding: 0 7px;
+  margin: 3px 1px;
+  min-width: 14px;
+}
+#custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active,
+#custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active,
+#custom-scratch.active {
+  padding: 0 11px;
+}
+#tray { padding: 0 6px; }
+/* Script-driven icon-only pills (no size span in their output) */
+#custom-notifications, #custom-power, #custom-recorder { font-size: 15px; }
+
+/* ── Icon pills: uniform, centred (2026-12-03) ─────────────────── */
+#network, #bluetooth, #pulseaudio, #backlight, #idle_inhibitor,
+#power-profiles-daemon, #custom-notifications, #custom-power {
+  min-width: 20px;
+  padding: 0 6px;
+}
+/* Network: icon only, colour tells the state; name/IP live in the tooltip */
+#network.wifi,
+#network.ethernet    { color: @primary; background: transparent; }
+#network.linked      { color: @tertiary; background: transparent; }
+#network.disconnected { color: @error; background: transparent; }
+#network.disabled    { color: alpha(@onSurfaceVariant, 0.55); background: transparent; }

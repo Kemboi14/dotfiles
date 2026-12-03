@@ -9,7 +9,7 @@ custom/wsN module just `cat`s its file.
   ws-listener            run the event loop (systemd: ws-listener.service)
   ws-listener --print N  print one button's JSON and exit (fallback for Waybar)
 """
-import glob, json, os, socket, subprocess, sys, time
+import glob, json, os, re, socket, subprocess, sys, time
 
 WS = range(1, 11)  # 1-5 always shown; 6-10 only when occupied or active
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
@@ -30,7 +30,9 @@ def hypr_dir() -> str:
 OUT = os.path.join(RUN, "waybar-ws")
 EVENTS = (b"workspace>>", b"workspacev2>>", b"openwindow>>", b"closewindow>>",
           b"movewindow>>", b"movewindowv2>>", b"focusedmon>>", b"windowtitlev2>>",
-          b"activespecial>>", b"activespecialv2>>")
+          b"activespecial>>", b"activespecialv2>>", b"activewindowv2>>",
+          b"fullscreen>>", b"changefloatingmode>>")
+AUTO_DND = os.path.join(RUN, "waybar-auto-dnd")  # exists while *we* turned DND on
 
 # (substring patterns, icon) checked in order; first match wins
 ICONS = [
@@ -117,14 +119,58 @@ def write(name, data):
     os.replace(path + ".tmp", path)
 
 
+def window_button(win):
+    """Focused app: icon + title; hidden on an empty workspace."""
+    cls, title = win.get("class") or "", (win.get("title") or "").strip()
+    if not cls:
+        return {"text": "", "class": ["empty"]}
+    # Drop a redundant " - Brave" / " — Mozilla Firefox" tail that just repeats the app name.
+    for sep in (" - ", " \u2014 ", " \u2013 "):
+        head, _, tail = title.rpartition(sep)
+        words = [w for w in re.split(r"[.\-_ ]", cls.lower()) if len(w) > 3]
+        if head and any(w in tail.lower() for w in words):
+            title = head
+            break
+    short = title if len(title) <= 40 else title[:39] + "\u2026"
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    classes = ["focused"]
+    if win.get("floating"): classes.append("floating")
+    if win.get("fullscreen"): classes.append("fullscreen")
+    if win.get("pinned"): classes.append("pinned")
+    return {"text": f"{icon_for(cls.lower())}  {esc(short or cls)}", "class": classes,
+            "tooltip": esc(f"{cls}\n{title}") + ("\nfloating" if win.get("floating") else "")
+                       + "\nclick: toggle float · middle: close · right: fullscreen"}
+
+
+def auto_dnd(fullscreen: bool):
+    """Mute notification popups while something is fullscreen; undo only what we did."""
+    def mode(*a):
+        return subprocess.run(["makoctl", "mode", *a], capture_output=True, text=True).stdout
+    try:
+        if fullscreen and not os.path.exists(AUTO_DND):
+            if "do-not-disturb" not in mode().split():
+                mode("-a", "do-not-disturb")
+                open(AUTO_DND, "w").close()
+                subprocess.run(["pkill", "-RTMIN+20", "-x", "waybar"])
+        elif not fullscreen and os.path.exists(AUTO_DND):
+            os.remove(AUTO_DND)
+            mode("-r", "do-not-disturb")
+            subprocess.run(["pkill", "-RTMIN+20", "-x", "waybar"])
+    except OSError:
+        pass
+
+
 def render():
     clients = request("j/clients")
-    active = request("j/activeworkspace").get("id")
+    aws = request("j/activeworkspace")
+    active = aws.get("id")
     monitors = request("j/monitors")
     os.makedirs(OUT, exist_ok=True)
     for ws in WS:
         write(ws, button(ws, clients, active))
     write("scratch", scratch_button(clients, monitors))
+    write("window", window_button(request("j/activewindow")))
+    auto_dnd(bool(aws.get("hasfullscreen")))
     subprocess.run(["pkill", "-RTMIN+8", "-x", "waybar"])
 
 
@@ -156,7 +202,9 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--print":
         try:
-            if sys.argv[2] == "scratch":
+            if sys.argv[2] == "window":
+                out = window_button(request("j/activewindow"))
+            elif sys.argv[2] == "scratch":
                 out = scratch_button(request("j/clients"), request("j/monitors"))
             else:
                 out = button(int(sys.argv[2]), request("j/clients"), request("j/activeworkspace").get("id"))
