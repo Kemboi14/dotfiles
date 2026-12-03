@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Throwaway Nix shell: type package names (space-separated) and get a kitty
+# with them on PATH. Nothing is installed; `nh clean` reclaims it later.
+#   nix-try            fuzzel prompt
+#   nix-try pkg...     skip the prompt
+set -uo pipefail
+
+if (($# == 0)); then
+  input=$(fuzzel --dmenu --prompt-only "❄ nix shell  " --placeholder "packages, e.g. python3 sqlite" --width 50) || exit 0
+  read -r -a pkgs <<<"$input"
+else
+  pkgs=("$@")
+fi
+((${#pkgs[@]})) || exit 0
+
+refs=()
+for p in "${pkgs[@]}"; do
+  [[ $p == *#* ]] && refs+=("$p") || refs+=("nixpkgs#$p")
+done
+
+exec kitty --title "nix shell: ${pkgs[*]}" \
+  fish -C "echo '❄ nix shell: ${pkgs[*]}'" -c "nix shell ${refs[*]} --command fish || { echo; read -P 'nix shell failed; press Enter'; }"
