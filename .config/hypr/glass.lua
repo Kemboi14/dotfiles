@@ -7,8 +7,8 @@ hl.config({
         fullscreen_opacity = 1.0,
         blur = {
             enabled = true,
-            size = 12,
-            passes = 4,
+            size = 8,
+            passes = 2,
             new_optimizations = true,
             xray = false,
             noise = 0.02,

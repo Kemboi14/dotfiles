@@ -22,4 +22,9 @@ if grep -q 'btrfs.*relatime' /etc/fstab; then
   findmnt --verify --tab-file /etc/fstab >/dev/null && echo "fstab: noatime set (backup saved)"
   for m in / /home /var/log /var/cache/pacman/pkg; do mount -o remount,noatime "$m"; done
 fi
+# 3. Fonts: Inter for UI/web text, Noto for every other script (~120 MiB).
+pacman -S --needed --noconfirm inter-font noto-fonts >/dev/null && echo "fonts: inter-font, noto-fonts installed"
+
+# 4. systemd-boot: show the menu for 1s instead of waiting (hold Space at boot for it).
+bootctl set-timeout 1 >/dev/null && echo "boot: menu timeout 1s"
 echo done
