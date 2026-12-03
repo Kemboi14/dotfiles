@@ -240,7 +240,7 @@ hl.bind(("%s + ALT + SHIFT + right"):format(mainMod), hl.dsp.window.move({ monit
 hl.bind(("%s + ALT + SHIFT + left"):format(mainMod), hl.dsp.window.move({ monitor = "-1" }), { description = "Move window to previous monitor" })
 
 -- 13. Quick toggles
-hl.bind(("%s + SHIFT + B"):format(mainMod), hl.dsp.exec_cmd(BIN .. "nickshell toggle"), { description = "Toggle bar (Quickshell or Waybar)" })
+hl.bind(("%s + SHIFT + B"):format(mainMod), hl.dsp.exec_cmd("pkill -SIGUSR1 -x waybar || systemctl --user restart waybar"), { description = "Toggle/reload Waybar" })
 hl.bind(("%s + F11"):format(mainMod), function()
 	local on = not hl.get_config("animations.enabled")
 	hl.config({ animations = { enabled = on }, decoration = { blur = { enabled = on } } })
