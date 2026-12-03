@@ -374,42 +374,34 @@ def _ff_ansi(hexcol):
 _ff_rst = "\033[0m"
 _ff = home / ".config/fastfetch"
 _ff.mkdir(parents=True, exist_ok=True)
+_ff_banner = [
+  r"                _     ",
+  r"  __ _ _ __ ___| |__  ",
+  r" / _` | '__/ __| '_ \ ",
+  r"| (_| | | | (__| | | |",
+  r" \__,_|_|  \___|_| |_|",
+]
 _ff_cfg = {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "type": "builtin",
-    "source": "arch",
-    "color": {"1": h("primary"), "2": h("tertiary")},
-    "padding": {"top": 1, "left": 2, "right": 4}
+    "source": "arch_small",
+    "color": {"1": h("primary"), "2": h("primary")},
+    "padding": {"top": 1, "left": 1, "right": 3}
   },
   "display": {
-    "separator": "  ❯  ",
-    "size": {"binaryPrefix": "si"},
-    "color": {"keys": h("primary"), "separator": h("secondary"), "title": h("tertiary")}
+    "separator": "  ",
+    "color": {"keys": h("primary"), "title": h("onSurface")}
   },
   "modules": [
-    {"type":"custom","format": f"{_ff_ansi(h('primary'))}╭─── ✨ system ──────────────────────────{_ff_rst}"},
-    {"type":"command","key":"👤 Host      ","text":"echo \"$USER@$(cat /etc/hostname)\""},
-    {"type":"host","key":"💻 Machine   "},
-    {"type":"kernel","key":"🐧 Kernel    "},
-    {"type":"os","key":"🏹 Distro    "},
-    {"type":"wm","key":"🪟 WM        "},
-    {"type":"packages","key":"📦 Packages  "},
-    {"type":"shell","key":"🐚 Shell     "},
-    {"type":"terminal","key":"🐱 Terminal  "},
-    {"type":"custom","format": f"{_ff_ansi(h('secondary'))}├─── 🔩 hardware ────────────────────────{_ff_rst}"},
-    {"type":"brightness","key":"🔆 Brightness"},
-    {"type":"display","key":"📺 Resolution","format":"{width}x{height}"},
-    {"type":"uptime","key":"⏳ Uptime    "},
-    {"type":"cpu","key":"🧠 CPU       "},
-    {"type":"cpuusage","key":"📈 CPU Load  "},
-    {"type":"memory","key":"🐏 Memory    ","format":"{used} / {total}"},
-    {"type":"battery","key":"🔋 Battery   ","format":"{capacity} & {status}"},
-    {"type":"gpu","key":"🎮 GPU       "},
-    {"type":"custom","format": f"{_ff_ansi(h('tertiary'))}╰───────────────────────────────────────{_ff_rst}"},
+    {"type":"title","format":"{user-name}@{host-name}","color":{"user":h("onSurface"),"at":h("outline"),"host":h("onSurface")}},
+    {"type":"os","key":" OS","format":"{name} {arch}"},
+    {"type":"command","key":" Age","text":"b=$(stat -c %W / 2>/dev/null); [ \"${b:-0}\" -gt 0 ] || b=$(date -d \"$(head -1 /var/log/pacman.log | cut -c2-11)\" +%s); echo \"$(( ($(date +%s) - b) / 86400 )) days\""},
+    {"type":"kernel","key":" Kernel","format":"{sysname} {release}"},
+    {"type":"packages","key":"󰏗 Packages"},
+    {"type":"wm","key":" WM","format":"{pretty-name} {version} ({protocol-name})"},
     "break",
-    {"type":"colors","symbol":"circle","paddingLeft":2}
-  ]
+  ] + [{"type":"custom","format": f"{_ff_ansi(h('tertiary'))}{l}{_ff_rst}"} for l in _ff_banner]
 }
 (_ff / "config.jsonc").write_text(json.dumps(_ff_cfg, indent=2, ensure_ascii=False) + "\n")
 
