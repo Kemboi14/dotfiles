@@ -45,7 +45,22 @@ in
     bash-language-server
     lua-language-server
     stylua
+
+    # Build speed: compiler cache + fast linker (wired up in ~/.cargo/config.toml)
+    sccache
+    mold
   ];
+
+  # Rust: cache compiled crates across every project and link with mold.
+  # Project .cargo/config.toml or RUSTFLAGS still override this.
+  home.file.".cargo/config.toml".text = ''
+    [build]
+    rustc-wrapper = "${pkgs.sccache}/bin/sccache"
+
+    [target.x86_64-unknown-linux-gnu]
+    rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "link-arg=-B${pkgs.mold}/bin"]
+  '';
+  home.sessionVariables.SCCACHE_CACHE_SIZE = "20G";
 
   # Same nixpkgs everywhere: `nix shell nixpkgs#foo`, `nix-shell -p foo`, new
   # flake locks. Nothing is re-downloaded and everything matches what is installed.
