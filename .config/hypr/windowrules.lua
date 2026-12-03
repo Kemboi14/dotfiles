@@ -10,8 +10,8 @@ hl.window_rule({ match = { class = "^io\\.github\\.alainm23\\.planify$" },      
 hl.window_rule({ match = { class = "^io\\.gitlab\\.theevilskeleton\\.Upscaler$" },        float = true })
 hl.window_rule({ match = { class = "^com\\.github\\.unrud\\.VideoDownloader$" },          float = true })
 hl.window_rule({ match = { class = "^io\\.gitlab\\.adhami3310\\.Impression$" },           float = true })
-hl.window_rule({ match = { class = "^io\\.missioncenter\\.MissionCenter$" },              float = true, size = "1290 950"})
-hl.window_rule({ match = { class = "^org\\.pulseaudio\\.pavucontrol$" },                  float = true, size = "1221 619", })
+hl.window_rule({ match = { class = "^io\\.missioncenter\\.MissionCenter$" },              float = true, size = "monitor_w*0.67 monitor_h*0.88" })
+hl.window_rule({ match = { class = "^org\\.pulseaudio\\.pavucontrol$" },                  float = true, size = "monitor_w*0.64 monitor_h*0.57" })
 hl.window_rule({ match = { title = "^File Operation Progress$" },                         float = true, size = "600 50", })
 hl.window_rule({ match = { class = "^xfce-polkit$" },                                     float = true, size = "600 50", })
 hl.window_rule({ match = { class = "^[Ss]team$", title = "^.*$" }, float = true })
@@ -51,7 +51,7 @@ hl.window_rule({ match = { class = "^floating-(weather|update)$" }, float = true
 hl.window_rule({ match = { class = "^btop$" }, float = true, center = true, size = "monitor_w*0.7 monitor_h*0.75" })
 
 -- Editors and browser: solid when focused (readable text), glassy when not
-hl.window_rule({ match = { class = "(?i)^(firefox|brave-origin|brave-browser|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.85" })
+hl.window_rule({ match = { class = "(?i)^(firefox|brave-origin|brave-browser|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.93" })
 
 -- Full cava visualizer (click the bars in Waybar)
 hl.window_rule({ match = { class = "^floating-cava$" }, float = true, center = true, size = "monitor_w*0.5 monitor_h*0.35" })
