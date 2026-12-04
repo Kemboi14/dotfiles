@@ -1,0 +1,9 @@
+[Unit]
+Description=Tor SOCKS proxy for Zen (127.0.0.1:9052)
+
+[Service]
+ExecStart=/usr/bin/tor -f %h/.local/share/tor-socks/torrc --SocksPort 127.0.0.1:9052 --DataDirectory %h/.local/share/tor-socks
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
