@@ -51,7 +51,7 @@ hl.window_rule({ match = { class = "^floating-(weather|update)$" }, float = true
 hl.window_rule({ match = { class = "^btop$" }, float = true, center = true, size = "monitor_w*0.7 monitor_h*0.75" })
 
 -- Editors and browser: solid when focused (readable text), glassy when not
-hl.window_rule({ match = { class = "(?i)^(firefox|brave-origin|brave-browser|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.93" })
+hl.window_rule({ match = { class = "(?i)^(firefox|zen|code|code-oss|code-url-handler|vscodium|codium)$" }, opacity = "1.0 0.93" })
 
 -- Full cava visualizer (click the bars in Waybar)
 hl.window_rule({ match = { class = "^floating-cava$" }, float = true, center = true, size = "monitor_w*0.5 monitor_h*0.35" })
