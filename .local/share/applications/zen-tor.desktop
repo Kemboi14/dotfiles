@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Zen (Tor)
-Comment=Zen private window routed through Tor
-Exec=/home/nick/.local/bin/zen-tor
-Icon=zen-browser
-Categories=Network;WebBrowser;
