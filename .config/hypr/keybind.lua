@@ -2,7 +2,7 @@ local mainMod = "SUPER"
 local TERMINAL = "kitty"
 local EDITOR = "kitty --class nvim -e nvim"
 local EXPLORER = "thunar"
-local BROWSER = "zen-browser"
+local BROWSER = "firefox"
 local BIN = (os.getenv("HOME") or "") .. "/.local/bin/"
 
 local KEY = {
