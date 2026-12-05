@@ -1,0 +1,8 @@
+balena-etcher
+chaotic-keyring
+colloid-icon-theme-git
+eww
+slack-desktop
+waypaper-git
+yay
+zapzap

@@ -1,0 +1,10 @@
+battery-full-notify.service
+gnome-keyring-daemon.socket
+nh-clean.timer
+p11-kit-server.socket
+pipewire-pulse.socket
+pipewire.socket
+waybar.service
+wireplumber.service
+ws-listener.service
+xdg-user-dirs.service

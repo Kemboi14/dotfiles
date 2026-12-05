@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Snapshot installed packages and enabled services into ~/.config/packages (tracked in the dotfiles repo).
+set -euo pipefail
+out=~/.config/packages; mkdir -p "$out"; t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+pacman -Qqen | sort > "$t/native"
+pacman -Sl chaotic-aur 2>/dev/null | awk '{print $2}' | sort -u > "$t/chaotic" || true
+comm -23 "$t/native" "$t/chaotic" > "$out/pacman.txt"
+comm -12 "$t/native" "$t/chaotic" > "$out/chaotic-aur.txt"
+pacman -Qqem | sort > "$out/aur.txt"
+npm ls -g --depth=0 --parseable 2>/dev/null | tail -n +2 | xargs -rn1 basename | grep -vx -e npm -e corepack | sort > "$out/npm-global.txt" || true
+systemctl list-unit-files --state=enabled --no-legend | awk '{print $1}' | grep -v '@\.' | sort > "$out/services-system.txt"
+systemctl --user list-unit-files --state=enabled --no-legend | awk '{print $1}' | grep -v '@\.' | sort > "$out/services-user.txt"
+echo "pkgsave: $(wc -l < "$out/pacman.txt") pacman, $(wc -l < "$out/chaotic-aur.txt") chaotic-aur, $(wc -l < "$out/aur.txt") aur"
