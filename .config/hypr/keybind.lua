@@ -17,7 +17,7 @@ local KEY = {
 	MUSIC = ("%s + M"):format(mainMod),
 	VIDEO = ("%s + V"):format(mainMod),
 
-	CLOSE = "escape",
+	CLOSE = ("%s + Q"):format(mainMod),
 	FLOAT = ("%s + W"):format(mainMod),
 	FULLSCREEN = ("%s + F"):format(mainMod),
 
@@ -70,7 +70,7 @@ hl.bind(KEY.MUSIC, hl.dsp.exec_cmd("playerctl play-pause"), { description = "Med
 hl.bind(KEY.VIDEO, hl.dsp.exec_cmd(BIN .. "video-picker"), { description = "Video player" })
 
 -- 2. Window Management
-hl.bind(KEY.CLOSE, hl.dsp.exec_cmd(BIN .. "esc-close"), { non_consuming = true, description = "Close window (double-tap Esc)" })
+hl.bind(KEY.CLOSE, hl.dsp.window.close(), { description = "Close window" })
 hl.bind(KEY.FLOAT, hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 hl.bind(KEY.FULLSCREEN, hl.dsp.window.fullscreen(), { description = "Toggle fullscreen" })
 
