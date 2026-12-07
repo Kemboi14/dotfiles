@@ -4,8 +4,8 @@
     "type": "builtin",
     "source": "arch_small",
     "color": {
-      "1": "#85f3fe",
-      "2": "#85f3fe"
+      "1": "#d8c2b4",
+      "2": "#d8c2b4"
     },
     "padding": {
       "top": 1,
@@ -16,8 +16,8 @@
   "display": {
     "separator": "  ",
     "color": {
-      "keys": "#85f3fe",
-      "title": "#dee3e4"
+      "keys": "#d8c2b4",
+      "title": "#e7e1df"
     }
   },
   "modules": [
@@ -25,9 +25,9 @@
       "type": "title",
       "format": " {user-name}@{host-name}",
       "color": {
-        "user": "#dee3e4",
-        "at": "#879394",
-        "host": "#dee3e4"
+        "user": "#e7e1df",
+        "at": "#9a8e87",
+        "host": "#e7e1df"
       }
     },
     {
@@ -57,23 +57,23 @@
     "break",
     {
       "type": "custom",
-      "format": "\u001b[38;2;242;217;255m                _     \u001b[0m"
+      "format": "\u001b[38;2;201;199;179m                _     \u001b[0m"
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;242;217;255m  __ _ _ __ ___| |__  \u001b[0m"
+      "format": "\u001b[38;2;201;199;179m  __ _ _ __ ___| |__  \u001b[0m"
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;242;217;255m / _` | '__/ __| '_ \\ \u001b[0m"
+      "format": "\u001b[38;2;201;199;179m / _` | '__/ __| '_ \\ \u001b[0m"
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;242;217;255m| (_| | | | (__| | | |\u001b[0m"
+      "format": "\u001b[38;2;201;199;179m| (_| | | | (__| | | |\u001b[0m"
     },
     {
       "type": "custom",
-      "format": "\u001b[38;2;242;217;255m \\__,_|_|  \\___|_| |_|\u001b[0m"
+      "format": "\u001b[38;2;201;199;179m \\__,_|_|  \\___|_| |_|\u001b[0m"
     }
   ]
 }
