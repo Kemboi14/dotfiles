@@ -2,7 +2,9 @@ balena-etcher
 chaotic-keyring
 colloid-icon-theme-git
 eww
+sddm-astronaut-theme
 slack-desktop
+visual-studio-code-bin
 waypaper-git
 yay
 zapzap

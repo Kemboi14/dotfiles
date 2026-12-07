@@ -212,6 +212,7 @@ hl.bind(("%s + SHIFT + N"):format(mainMod), hl.dsp.exec_cmd([[makoctl dismiss --
 hl.bind(("%s + J"):format(mainMod), hl.dsp.exec_cmd("obsidian"), { description = "Obsidian" })
 hl.bind(("%s + U"):format(mainMod), hl.dsp.exec_cmd("gtk-launch io.github.tobagin.karere"), { description = "Karere" })
 hl.bind(("%s + SHIFT + W"):format(mainMod), hl.dsp.exec_cmd("waypaper"), { description = "Wallpaper picker" })
+hl.bind(("%s + CTRL + W"):format(mainMod), hl.dsp.exec_cmd("waypaper --random"), { description = "Random wallpaper" })
 
 hl.bind(("%s + SHIFT + V"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-clipboard]]), { description = "Clipboard history" })
 hl.bind(("%s + period"):format(mainMod), hl.dsp.exec_cmd([[rofimoji --selector fuzzel --action copy]]), { description = "Emoji picker" })

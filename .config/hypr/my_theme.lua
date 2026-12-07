@@ -3,6 +3,7 @@ local fallback = {
     primary = "b4c7ed",
     secondary = "bdc7dc",
     surface = "0c0e12",
+    tertiary = "c9c7b3",
     onSurface = "e3e5ef",
     onSecondary = "374052",
     error = "fa746f",
@@ -27,7 +28,7 @@ local function apply_theme()
     hl.config({
         general = {
             col = {
-                active_border = col("primary"),
+                active_border = { colors = { col("primary"), col("tertiary") }, angle = 45 },
                 inactive_border = col("surface"),
             },
         },
