@@ -59,7 +59,7 @@ hl.bind(KEY.TERMINAL, hl.dsp.exec_cmd(TERMINAL), { description = "Terminal" })
 hl.bind(KEY.EXPLORER, hl.dsp.exec_cmd(EXPLORER), { description = "File manager" })
 hl.bind(KEY.EDITOR, hl.dsp.exec_cmd(EDITOR), { description = "Code editor" })
 hl.bind(KEY.BROWSER, hl.dsp.exec_cmd(BROWSER), { description = "Browser" })
-hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd([[kumizo toggle aurora-launcher]]), { description = "Toggle launcher" })
+hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd([[fuzzel]]), { description = "Toggle launcher" })
 hl.bind(KEY.LOCK, hl.dsp.exec_cmd([[loginctl lock-session]]), { description = "Lock screen" })
 hl.bind(KEY.SETTINGS, hl.dsp.exec_cmd([[kitty --class nvim -e nvim ~/.config/hypr]]), { description = "Toggle settings" })
 hl.bind(("%s + SHIFT + RETURN"):format(mainMod), hl.dsp.exec_cmd(BIN .. "proj"), { description = "Open project (git repo picker)" })
@@ -205,7 +205,7 @@ hl.bind("XF86PowerOff", hl.dsp.exec_cmd(BIN .. "powermenu"), { locked = true, de
 
 hl.bind(("%s + I"):format(mainMod), hl.dsp.exec_cmd("slack --ozone-platform=wayland --enable-features=WaylandWindowDecorations"), { description = "Slack" })
 
-hl.bind(("%s + N"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-notifs]]), { description = "Notifications" })
+hl.bind(("%s + N"):format(mainMod), hl.dsp.exec_cmd([[makoctl restore]]), { description = "Notifications" })
 hl.bind(("%s + G"):format(mainMod), hl.dsp.exec_cmd([[eww ping >/dev/null 2>&1 || { eww daemon; sleep 0.6; }; eww open --toggle dashboard]]), { description = "Dashboard" })
 hl.bind(("%s + SHIFT + N"):format(mainMod), hl.dsp.exec_cmd([[makoctl dismiss --all]]), { description = "Clear all notifications" })
 
@@ -214,7 +214,7 @@ hl.bind(("%s + U"):format(mainMod), hl.dsp.exec_cmd("gtk-launch io.github.tobagi
 hl.bind(("%s + SHIFT + W"):format(mainMod), hl.dsp.exec_cmd("waypaper"), { description = "Wallpaper picker" })
 hl.bind(("%s + CTRL + W"):format(mainMod), hl.dsp.exec_cmd("waypaper --random"), { description = "Random wallpaper" })
 
-hl.bind(("%s + SHIFT + V"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-clipboard]]), { description = "Clipboard history" })
+hl.bind(("%s + SHIFT + V"):format(mainMod), hl.dsp.exec_cmd([[cliphist list | fuzzel --dmenu --prompt "󰅌  " --width 60 | cliphist decode | wl-copy]]), { description = "Clipboard history" })
 hl.bind(("%s + period"):format(mainMod), hl.dsp.exec_cmd([[rofimoji --selector fuzzel --action copy]]), { description = "Emoji picker" })
 
 hl.bind(("%s + SHIFT + D"):format(mainMod), hl.dsp.exec_cmd(BIN .. "notif-count dnd"), { description = "Do not disturb" })
@@ -256,9 +256,4 @@ hl.bind(("%s + ALT + F"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ct
 hl.bind(("%s + ALT + M"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl menu"),       { description = "Display: pick resolution@refresh" })
 
 
--- Aurora panels
-hl.bind(("%s + S"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-control]]), { description = "Control center" })
-hl.bind(("%s + TAB"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-tasks]]), { description = "Task overview" })
-hl.bind(("%s + SHIFT + T"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-themes]]), { description = "Theme picker" })
-hl.bind(("%s + Escape"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-power]]), { description = "Power menu" })
 return true

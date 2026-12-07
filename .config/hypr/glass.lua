@@ -33,7 +33,7 @@ hl.config({
 })
 
 -- Blur behind the bar, notifications, menus and OSD
-hl.layer_rule({ match = { namespace = "^(waybar|notifications|launcher|swayosd|aurora-.*)$" }, blur = true, ignore_alpha = 0.1 })
+hl.layer_rule({ match = { namespace = "^(waybar|notifications|launcher|swayosd)$" }, blur = true, ignore_alpha = 0.1 })
 
 -- Fullscreen games/video bypass the compositor (less GPU work, lower latency).
 hl.config({ render = { direct_scanout = 2 } })
