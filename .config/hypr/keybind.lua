@@ -254,10 +254,10 @@ hl.bind(("%s + ALT + 0"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ct
 hl.bind(("%s + ALT + F"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl refresh"),    { description = "Display: cycle refresh rate" })
 hl.bind(("%s + ALT + M"):format(mainMod),     hl.dsp.exec_cmd(BIN .. "display-ctl menu"),       { description = "Display: pick resolution@refresh" })
 
-return true
 
 -- Aurora panels
 hl.bind(("%s + S"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-control]]), { description = "Control center" })
-hl.bind(("%s + O"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-tasks]]), { description = "Task overview" })
+hl.bind(("%s + TAB"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-tasks]]), { description = "Task overview" })
 hl.bind(("%s + SHIFT + T"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-themes]]), { description = "Theme picker" })
 hl.bind(("%s + Escape"):format(mainMod), hl.dsp.exec_cmd([[kumizo toggle aurora-power]]), { description = "Power menu" })
+return true
