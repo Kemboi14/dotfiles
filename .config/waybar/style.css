@@ -18,30 +18,26 @@ window#waybar { background: transparent; color: @onSurface; }
 /* every chip */
 #window, #mpris, #custom-prev, #custom-play, #custom-next, #clock, #custom-weather,
 #custom-trayicon, #tray, #custom-notifications, #pulseaudio, #battery, #network, #bluetooth, #language {
-  padding: 0 7px; margin: 0 2px; border-radius: 9px;
+  padding: 0 6px; margin: 0 1px;
   transition: background 150ms ease, color 150ms ease;
 }
 #window:hover, #mpris:hover, #custom-prev:hover, #custom-next:hover, #clock:hover, #custom-weather:hover,
 #custom-trayicon:hover, #custom-notifications:hover, #pulseaudio:hover, #battery:hover,
-#network:hover, #bluetooth:hover, #language:hover { background: alpha(@primary, 0.18); color: @primary; }
+#network:hover, #bluetooth:hover, #language:hover { color: @primary; }
 
-/* boxed chips on the left, flat icons on the right, like the reference */
-#window, #clock, #custom-weather, #mpris { background: alpha(@surfaceBright, 0.95); border: 1px solid alpha(@outlineVariant, 0.45); }
+/* flat items inside the one pill */
 #window { color: @onSurfaceVariant; }
 #clock { font-weight: 700; }
 #custom-prev, #custom-next { color: @onSurfaceVariant; padding: 0 4px; }
-#custom-play { background: @primary; color: @onPrimary; padding: 0 8px; }
-#custom-play:hover { background: @primaryContainer; }
+#custom-play { color: @primary; padding: 0 4px; }
 
-#workspaces { margin-right: 4px; }
 #workspaces button {
-  padding: 0 7px; margin: 0 2px; border-radius: 999px; min-width: 12px;
-  color: @onSurfaceVariant; background: alpha(@surfaceBright, 0.95); border: 1px solid alpha(@outlineVariant, 0.45);
-  transition: all 200ms ease;
+  padding: 0 5px; margin: 0 1px; background: transparent;
+  color: alpha(@onSurfaceVariant, 0.6); transition: color 150ms ease;
 }
-#workspaces button.focused { background: @primary; color: @onPrimary; padding: 0 12px; }
-#workspaces button.urgent { background: @error; color: @onError; }
-#workspaces button:hover { background: alpha(@primary, 0.3); color: @primary; }
+#workspaces button.focused { color: @primary; font-weight: 800; }
+#workspaces button.urgent { color: @error; }
+#workspaces button:hover { background: transparent; color: @primary; }
 
 #language { font-weight: 700; }
 #pulseaudio.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected { color: alpha(@onSurfaceVariant, 0.5); }
