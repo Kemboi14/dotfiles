@@ -1,544 +1,63 @@
+// Floating centered pill (sway). Old Hyprland config: config.jsonc.hypr
 {
     "layer": "top",
     "position": "top",
-    "height": 32,
-    "margin-top": 4,
-    "margin-left": 8,
-    "margin-right": 8,
+    "height": 30,
+    "margin-top": 6,
     "spacing": 0,
     "reload_style_on_change": true,
-    "modules-left": [
-        "group/apps",
-        "group/ws"
-    ],
-    "modules-center": [
-        "group/center"
-    ],
-    "modules-right": [
-        "group/system",
-        "tray",
-        "group/alerts"
-    ],
-    "group/apps": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/arch",
-            "custom/clipboard"
-        ]
+    "modules-center": ["group/left", "group/right"],
+
+    "group/left":  { "orientation": "horizontal", "modules": ["sway/workspaces", "sway/window", "mpris", "custom/prev", "custom/play", "custom/next", "clock", "custom/weather"] },
+    "group/right": { "orientation": "horizontal", "modules": ["group/traydrawer", "custom/notifications", "battery", "network", "bluetooth", "sway/language"] },
+
+    "sway/workspaces": { "disable-scroll": false, "all-outputs": true, "format": "{name}" },
+    "sway/window": { "format": "{app_id}", "max-length": 14, "icon": true, "icon-size": 16, "rewrite": { "": "~" } },
+
+    "mpris": { "format": "{title}", "format-stopped": "", "max-length": 14, "tooltip-format": "{artist} — {title}", "on-click": "playerctl play-pause" },
+    "custom/prev": { "format": "󰒮", "tooltip": false, "on-click": "playerctl previous" },
+    "custom/play": {
+        "exec": "playerctl -F status 2>/dev/null | sed -u 's/Playing/󰏤/; s/Paused/󰐊/; s/Stopped/󰐊/'",
+        "format": "{}", "tooltip": false, "on-click": "playerctl play-pause"
     },
-    "custom/arch": {
-        "format": "",
-        "tooltip-format": "Launcher · right-click: power menu",
-        "on-click": "fuzzel",
-        "on-click-right": "~/.local/bin/powermenu"
-    },
-    "custom/clipboard": {
-        "exec": "~/.local/bin/waybar-clip",
-        "return-type": "json",
-        "interval": 5,
-        "signal": 13,
-        "format": "{}",
-        "on-click": "cliphist list | fuzzel --dmenu --prompt \"󰅌  \" --width 60 | cliphist decode | wl-copy; pkill -RTMIN+13 -x waybar",
-        "on-click-right": "~/.local/bin/clip-clear"
-    },
-    "group/ws": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/ws1",
-            "custom/ws2",
-            "custom/ws3",
-            "custom/ws4",
-            "custom/ws5",
-            "custom/ws6",
-            "custom/ws7",
-            "custom/ws8",
-            "custom/ws9",
-            "custom/ws10",
-            "custom/scratch"
-        ]
-    },
-    "custom/ws1": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/1.json\" 2>/dev/null || ~/.local/bin/ws-status 1",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"1\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws2": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/2.json\" 2>/dev/null || ~/.local/bin/ws-status 2",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"2\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws3": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/3.json\" 2>/dev/null || ~/.local/bin/ws-status 3",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"3\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws4": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/4.json\" 2>/dev/null || ~/.local/bin/ws-status 4",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"4\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws5": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/5.json\" 2>/dev/null || ~/.local/bin/ws-status 5",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"5\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws6": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/6.json\" 2>/dev/null || ~/.local/bin/ws-status 6",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"6\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws7": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/7.json\" 2>/dev/null || ~/.local/bin/ws-status 7",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"7\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws8": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/8.json\" 2>/dev/null || ~/.local/bin/ws-status 8",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"8\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws9": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/9.json\" 2>/dev/null || ~/.local/bin/ws-status 9",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"9\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/ws10": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/10.json\" 2>/dev/null || ~/.local/bin/ws-status 10",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"10\" })'",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
-    },
-    "custom/scratch": {
-        "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/scratch.json\" 2>/dev/null || ~/.local/bin/ws-status scratch",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 8,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": true,
-        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"scratchpad\")'"
-    },
-    "group/center": {
-        "orientation": "horizontal",
-        "modules": [
-            "clock",
-            "custom/weather",
-            "group/media"
-        ]
-    },
-    // Now playing: one block; every child hides itself when nothing is loaded,
-    // and the empty group has no padding or border, so it disappears too.
-    "group/media": {
-        "orientation": "horizontal",
-        "modules": [
-            "image#player-art",
-            "mpris",
-            "custom/cava",
-            "custom/player-prev",
-            "custom/player-play",
-            "custom/player-next"
-        ]
-    },
+    "custom/next": { "format": "󰒭", "tooltip": false, "on-click": "playerctl next" },
+
     "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "<span size=\"13pt\">󰃭</span> {:%a %d %b}",
+        "format": "{:%I:%M %p}",
+        "format-alt": "{:%a %d %b}",
         "tooltip-format": "<tt>{calendar}</tt>",
-        "calendar": {
-            "mode": "month",
-            "on-scroll": 1,
-            "format": {
-                "today": "<span weight='bold'><u>{}</u></span>"
-            }
-        },
-        "on-click-right": "kitty --class floating-calendar -e sh -c 'cal -3 --color=always; read -r _'",
-        "actions": {
-            "on-scroll-up": "shift_up",
-            "on-scroll-down": "shift_down"
-        }
+        "calendar": { "mode": "month", "format": { "today": "<b><u>{}</u></b>" } }
     },
     "custom/weather": {
         // Last good reading is cached, so a failed fetch doesn't blank the module.
         "exec": "f=${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather; curl -sf --max-time 8 'wttr.in/?format=%c%t' | sed 's/+//; s/  */ /g' > \"$f.tmp\" && [ -s \"$f.tmp\" ] && mv -f \"$f.tmp\" \"$f\"; cat \"$f\" 2>/dev/null",
-        "interval": 900,
-        "signal": 12,
-        "on-click-middle": "pkill -RTMIN+12 -x waybar",
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": false,
+        "interval": 900, "hide-empty-text": true, "tooltip": false,
         "on-click": "kitty --class floating-weather -e sh -c 'curl -s wttr.in?F; read -r _'"
     },
-    "image#player-art": {
-        "exec": "~/.local/bin/waybar-player art",
-        "size": 20,
-        // Refreshed on track change by `waybar-player icon play` (RTMIN+11); hourly fallback.
-        "interval": 3600,
-        "signal": 11,
-        "on-click": "playerctl play-pause"
-    },
-    "mpris": {
-        "max-length": 24,
-        "format": "{title}",
-        "format-paused": "{title}",
-        "format-stopped": "",
-        "title-len": 18,
-        "artist-len": 12,
-        "tooltip-format": "{artist} — {title}\n{album}\n{length}",
-        "on-click": "playerctl play-pause",
-        "on-scroll-up": "playerctl next",
-        "on-scroll-down": "playerctl previous"
-    },
-    "custom/cava": {
-        // Always running: cava sleeps after 3 s of silence and the script prints
-        // nothing while silent, so the bars show only when audio is playing.
-        "exec": "~/.local/bin/waybar-player cava",
-        "restart-interval": 5,
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": false,
-        "on-click": "kitty --class floating-cava -e cava",
-        "on-scroll-up": "swayosd-client --output-volume raise",
-        "on-scroll-down": "swayosd-client --output-volume lower"
-    },
-    "custom/player-prev": {
-        "exec": "~/.local/bin/waybar-player icon prev",
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": false,
-        "on-click": "playerctl previous"
-    },
-    "custom/player-play": {
-        "exec": "~/.local/bin/waybar-player icon play",
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": false,
-        "on-click": "playerctl play-pause"
-    },
-    "custom/player-next": {
-        "exec": "~/.local/bin/waybar-player icon next",
-        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-        "format": "{}",
-        "hide-empty-text": true,
-        "tooltip": false,
-        "on-click": "playerctl next"
-    },
-    "cpu": {
-        "interval": 3,
-        "format": "",
-        "format-warning": "<span size=\"13pt\">󰍛</span> {usage}%",
-        "format-critical": "<span size=\"13pt\">󰍛</span> {usage}%",
-        "states": {
-            "warning": 70,
-            "critical": 90
-        },
-        "tooltip-format": "CPU {usage}% · {avg_frequency} GHz avg\nLoad {load}",
-        "on-click": "kitty --class btop -e btop"
-    },
-    "temperature": {
-        "interval": 5,
-        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
-        "input-filename": "temp1_input",
-        "critical-threshold": 90,
-        "format": "",
-        "format-critical": "<span size=\"13pt\">󰸁</span> {temperatureC}°",
-        "format-icons": [
-            "󱃃",
-            "󰔏",
-            "󱃂"
-        ],
-        "tooltip-format": "CPU package: {temperatureC}°C",
-        "on-click": "kitty --class btop -e btop"
-    },
-    "memory": {
-        "interval": 10,
-        "format": "",
-        "format-warning": "<span size=\"13pt\">󰘚</span> {used:0.1f}G",
-        "format-critical": "<span size=\"13pt\">󰘚</span> {used:0.1f}G",
-        "states": {
-            "warning": 75,
-            "critical": 90
-        },
-        "tooltip-format": "RAM  {used:0.1f}G / {total:0.1f}G ({percentage}%)\nSwap {swapUsed:0.1f}G / {swapTotal:0.1f}G",
-        "on-click": "kitty --class btop -e btop"
-    },
-    "group/system": {
-        "orientation": "horizontal",
-        "modules": [
-            "cpu",
-            "memory",
-            "temperature",
-            "power-profiles-daemon",
-            "network",
-            "bluetooth",
-            "pulseaudio",
-            "backlight",
-            "idle_inhibitor",
-            "battery"
-        ]
-    },
-    "power-profiles-daemon": {
-        "format": "<span size=\"13pt\">{icon}</span>",
-        "tooltip-format": "Power profile: {profile}",
-        "format-icons": {
-            "default": "󰾅",
-            "performance": "󰓅",
-            "balanced": "󰾅",
-            "power-saver": "󰾆"
-        }
-    },
-    "network": {
-        "interval": 3,
-        // Icon only; the network name and details are in the hover tooltip.
-        "format-wifi": "<span size=\"13pt\">{icon}</span>",
-        "format-ethernet": "<span size=\"13pt\">󰈀</span>",
-        "format-linked": "<span size=\"13pt\">󰤫</span>",
-        "format-disconnected": "<span size=\"13pt\">󰤮</span>",
-        "format-disabled": "<span size=\"13pt\">󰤭</span>",
-        "format-alt": "󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
-        "format-alt-click": "click-right",
-        "format-icons": [
-            "󰤯",
-            "󰤟",
-            "󰤢",
-            "󰤥",
-            "󰤨"
-        ],
-        "tooltip-format-wifi": "<b>{essid}</b>  {signalStrength}% · {frequency} GHz\n󰩟  {ipaddr}/{cidr} on {ifname}\n󰇚  {bandwidthDownBytes}   󰕒  {bandwidthUpBytes}\n\nClick: Wi-Fi menu · right-click: speed · middle: nmtui",
-        "tooltip-format-ethernet": "<b>Wired</b>  {ifname}\n󰩟  {ipaddr}/{cidr} via {gwaddr}\n󰇚  {bandwidthDownBytes}   󰕒  {bandwidthUpBytes}",
-        "tooltip-format-linked": "{ifname} is up but has no IP address (DHCP?)",
-        "tooltip-format-disconnected": "No connection · click to pick a network",
-        "tooltip-format-disabled": "Wi-Fi is off · click to turn it on",
-        "on-click": "~/.local/bin/wifimenu",
-        "on-click-middle": "kitty --class floating-nmtui -e nmtui"
-    },
-    "bluetooth": {
-        "format": "<span size=\"13pt\">󰂯</span>",
-        "format-off": "<span size=\"13pt\">󰂲</span>",
-        "format-disabled": "<span size=\"13pt\">󰂲</span>",
-        "format-connected": "<span size=\"13pt\">󰂱</span>",
-        "format-connected-battery": "<span size=\"13pt\">󰂱</span> {device_battery_percentage}%",
-        "tooltip-format": "{controller_alias}  {controller_address}\n{num_connections} connected",
-        "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}",
-        "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
-        "on-click": "blueman-manager",
-        "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on"
-    },
-    "pulseaudio": {
-        "format": "<span size=\"13pt\">{icon}</span>{format_source}",
-        "format-muted": "<span size=\"13pt\">󰝟</span>{format_source}",
-        "format-bluetooth": "<span size=\"13pt\">󰂰</span>{format_source}",
-        "format-source": "",
-        "format-source-muted": " <span size=\"13pt\">󰍭</span>",
-        "format-icons": {
-            "headphone": "󰋋",
-            "default": [
-                "󰕿",
-                "󰖀",
-                "󰕾"
-            ]
-        },
-        "tooltip-format": "{desc} · {volume}%\nClick: mute · right-click: output device · middle: mute mic",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-right": "~/.local/bin/audio-out",
-        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-        "scroll-step": 5
-    },
-    "backlight": {
-        "format": "<span size=\"13pt\">{icon}</span>",
-        "format-icons": [
-            "󱩎",
-            "󱩏",
-            "󱩐",
-            "󱩑",
-            "󱩒",
-            "󱩓",
-            "󱩔",
-            "󱩕",
-            "󱩖",
-            "󰛨"
-        ],
-        "tooltip-format": "Brightness {percent}%",
-        "on-scroll-up": "brightnessctl -q set 5%+",
-        "on-scroll-down": "brightnessctl -q set 5%-"
-    },
-    "idle_inhibitor": {
-        "format": "<span size=\"13pt\">{icon}</span>",
-        "format-icons": {
-            "activated": "󰅶",
-            "deactivated": "󰒲"
-        },
-        "tooltip-format-activated": "Staying awake (click to allow sleep)",
-        "tooltip-format-deactivated": "Normal sleep (click to stay awake)"
+
+    "group/traydrawer": { "orientation": "horizontal", "drawer": { "click-to-reveal": true, "transition-left-to-right": false }, "modules": ["custom/trayicon", "tray"] },
+    "custom/trayicon": { "format": "󰅀", "tooltip": false },
+    "tray": { "icon-size": 15, "spacing": 6 },
+
+    "custom/notifications": {
+        "exec": "~/.local/bin/notif-count", "return-type": "json", "interval": "once", "signal": 20,
+        "on-click": "~/.local/bin/notif-count open", "on-click-middle": "~/.local/bin/notif-count dnd", "on-click-right": "~/.local/bin/notif-count read"
     },
     "battery": {
-        "interval": 10,
-        "states": {
-            "medium": 50,
-            "low": 30,
-            "warning": 20,
-            "critical": 10
-        },
-        "format": "<span size=\"13pt\">{icon}</span> {capacity}%",
-        "format-discharging": "<span size=\"13pt\">{icon}</span> {capacity}%",
-        // Once low, the time left matters more than the percentage.
-        "format-discharging-warning": "<span size=\"13pt\">{icon}</span> {capacity}% · {time}",
-        "format-discharging-critical": "<span size=\"13pt\">{icon}</span> {time} left",
-        "format-charging": "<span size=\"13pt\">{icon}</span> {capacity}%",
-        "format-plugged": "<span size=\"13pt\">󰚥</span> {capacity}%",
-        "format-full": "<span size=\"13pt\">󰚥</span>",
-        "format-time": "{H}h{M:02}",
-        "format-icons": {
-            "default": [
-                "󰁺",
-                "󰁻",
-                "󰁼",
-                "󰁽",
-                "󰁾",
-                "󰁿",
-                "󰂀",
-                "󰂁",
-                "󰂂",
-                "󰁹"
-            ],
-            "charging": [
-                "󰢜",
-                "󰂆",
-                "󰂇",
-                "󰂈",
-                "󰢝",
-                "󰂉",
-                "󰢞",
-                "󰂊",
-                "󰂋",
-                "󰂅"
-            ]
-        },
-        "tooltip-format": "{timeTo}\nDraw: {power:0.1f} W · health {health}%"
+        "interval": 10, "states": { "warning": 20, "critical": 10 },
+        "format": "{icon} {capacity}%", "format-charging": "󰂄 {capacity}%", "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
     },
-    "tray": {
-        "icon-size": 18,
-        "spacing": 8
+    "network": {
+        "format-wifi": "{icon}", "format-ethernet": "󰈀", "format-disconnected": "󰤮",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid}  {signalStrength}%",
+        "on-click": "~/.local/bin/wifimenu"
     },
-    "group/alerts": {
-        "orientation": "horizontal",
-        "modules": [
-            "privacy",
-            "custom/recorder",
-            "custom/updates",
-            "custom/notifications",
-            "custom/power"
-        ]
+    "bluetooth": {
+        "format": "󰂯", "format-off": "󰂲", "format-disabled": "󰂲", "format-connected": "󰂱",
+        "tooltip-format-connected": "{device_enumerate}",
+        "on-click": "blueman-manager"
     },
-    "privacy": {
-        "icon-size": 16,
-        "icon-spacing": 4,
-        "transition-duration": 250,
-        "ignore-monitor": true,
-        "ignore": [
-            { "type": "audio-in", "name": "cava" }
-        ],
-        "modules": [
-            { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 20 },
-            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 20 }
-        ]
-    },
-    "custom/recorder": {
-        "exec": "~/.local/bin/screenrec status",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 9,
-        "hide-empty-text": true,
-        "format": "{}",
-        "on-click": "~/.local/bin/screenrec toggle"
-    },
-    "custom/updates": {
-        "exec": "~/.local/bin/waybar-updates",
-        "return-type": "json",
-        "interval": 3600,
-        "signal": 10,
-        "hide-empty-text": true,
-        "format": "{}",
-        "on-click": "~/.local/bin/waybar-updates upgrade",
-        "on-click-right": "pkill -RTMIN+10 -x waybar"
-    },
-    "custom/notifications": {
-        "exec": "~/.local/bin/notif-count",
-        "return-type": "json",
-        "interval": "once",
-        "signal": 20,
-        "on-click": "~/.local/bin/notif-count open",
-        "on-click-middle": "~/.local/bin/notif-count dnd",
-        "on-click-right": "~/.local/bin/notif-count read"
-    },
-    "custom/power": {
-        "format": "<span size=\"13pt\">󰐥</span>",
-        "tooltip": false,
-        "on-click": "~/.local/bin/powermenu"
-    }
+    "sway/language": { "format": "{short}", "on-click": "swaymsg input type:keyboard xkb_switch_layout next" }
 }
