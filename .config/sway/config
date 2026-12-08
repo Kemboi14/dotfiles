@@ -46,10 +46,13 @@ bindsym $mod+Escape exec $bin/powermenu
 bindsym XF86PowerOff exec $bin/powermenu
 bindsym $mod+l exec loginctl lock-session
 
-# screenshots (region/full only; window mode is hyprctl-based)
-bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
-bindsym Print exec grim -g "$(slurp)" - | wl-copy
-bindsym $mod+Shift+a exec grim - | wl-copy
+# screenshots (same script as Hyprland: saves + copies)
+bindsym $mod+Shift+s exec $bin/screenshot region
+bindsym $mod+Shift+e exec $bin/screenshot annotate
+bindsym $mod+Shift+a exec $bin/screenshot screen
+bindsym Print exec $bin/screenshot region
+bindsym Shift+Print exec $bin/screenshot screen
+bindsym Ctrl+Print exec $bin/screenshot window
 
 # media keys (swayosd shows the OSD)
 bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise
