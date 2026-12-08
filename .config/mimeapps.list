@@ -73,3 +73,4 @@ application/x-executable=ghidra.desktop;
 video/mp4=io.github.tobagin.karere.desktop;com.rtosta.zapzap.desktop;
 image/png=org.gnome.Loupe.desktop;
 x-scheme-handler/chrome=firefox.desktop;
+image/webp=org.gnome.Loupe.desktop;
