@@ -171,7 +171,6 @@ def main():
         preview(c)
     if live:
         broadcast(seq)
-        subprocess.run([str(HOME / ".local/bin/scheme-extras")])
         subprocess.run([str(HOME / ".local/bin/raw-theme")])
         subprocess.run(["hyprctl", "reload"], capture_output=True)
 

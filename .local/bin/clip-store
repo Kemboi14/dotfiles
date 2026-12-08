@@ -47,6 +47,9 @@ is_secret() {
   return 1
 }
 
+# Test hook: `clip-store --check < sample` prints secret|plain, stores nothing.
+[ "${1:-}" = --check ] && { is_secret && echo secret || echo plain; exit 0; }
+
 if is_secret; then
   hash=$(sha256sum < "$tmp" | cut -d' ' -f1)
   rm -f "$tmp"
@@ -68,6 +71,7 @@ fi
 cliphist -max-items "$MAX_ITEMS" store < "$tmp"
 # Remember when the newest entry arrived, for 24 h expiry
 id=$(cliphist list 2>/dev/null | head -n1 | cut -f1)
-[ -n "$id" ] && printf '%s %s\n' "$id" "$(date +%s)" >> "${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/ages"
+ages="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/ages"
+[ -n "$id" ] && flock "$ages.lock" sh -c 'printf "%s %s\n" "$1" "$(date +%s)" >> "$2"' _ "$id" "$ages"
 pkill -RTMIN+13 -x waybar
 exit 0

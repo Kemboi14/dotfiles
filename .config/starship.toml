@@ -5,14 +5,14 @@ $directory$git_branch$git_status$python$rust$nodejs$golang$php$lua$c$cmd_duratio
 $character"""
 
 [palettes.wallpaper]
-primary = "#ffe7a3"
-secondary = "#dac58b"
-tertiary = "#d2f687"
-success = "#94da62"
+primary = "#bdcbaf"
+secondary = "#c3c8bb"
+tertiary = "#b1cbce"
+success = "#82da62"
 error = "#ffb4ab"
-surface = "#060503"
-on_surface = "#eae2d4"
-muted = "#d0c6af"
+surface = "#050605"
+on_surface = "#e4e2df"
+muted = "#c5c8be"
 
 [aws]
 symbol = " "

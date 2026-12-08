@@ -11,6 +11,7 @@ hypr_fx() {  # hypr_fx true|false : animations + blur
 saver_on() {
     [ -e "$saver_state" ] && return
     powerprofilesctl get > "$saver_state" 2>/dev/null || echo balanced > "$saver_state"
+    hyprctl getoption animations:enabled -j 2>/dev/null | jq -r .bool > "$saver_state.fx" || echo true > "$saver_state.fx"
     powerprofilesctl set power-saver 2>/dev/null
     hypr_fx false
     notify-send -a battery -i battery-low "Battery saver on 🌙" "Power-saver profile, no blur or animations until you plug in."
@@ -18,8 +19,8 @@ saver_on() {
 saver_off() {
     [ -e "$saver_state" ] || return
     powerprofilesctl set "$(cat "$saver_state")" 2>/dev/null
-    hypr_fx true
-    rm -f "$saver_state"
+    hypr_fx "$(cat "$saver_state.fx" 2>/dev/null || echo true)"   # keep Super+F11 perf mode if it was on
+    rm -f "$saver_state" "$saver_state.fx"
     notify-send -a battery -i battery-good "Battery saver off ⚡" "Plugged in — profile and effects restored."
 }
 

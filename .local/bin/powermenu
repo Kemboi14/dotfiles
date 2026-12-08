@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Power menu (Super+Escape, Waybar power button, laptop power key).
 # Reboot, shutdown and log out ask for confirmation first.
-pkill -x fuzzel && exit 0  # pressing the key again closes the menu
+pkill -f '^fuzzel --dmenu --prompt ⏻' && exit 0  # pressing the key again closes the menu
+pkill -x fuzzel && sleep 0.1  # fuzzel runs one instance: close the launcher/picker so the menu can open
 
 confirm() {
     [[ $(printf "No\nYes, %s\n" "$1" | fuzzel --dmenu --prompt "$1?  " --lines 2) == Yes* ]]

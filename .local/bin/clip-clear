@@ -7,6 +7,7 @@ ages="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/ages"
 
 if [ "${1:-}" = "--expire" ]; then
   [ -s "$ages" ] || exit 0
+  exec 9>"$ages.lock"; flock 9   # clip-store appends under the same lock
   cutoff=$(( $(date +%s) - HISTORY_TTL ))
   # Oldest timestamp first in the file: nothing to do if it is still fresh
   read -r _ first < "$ages"

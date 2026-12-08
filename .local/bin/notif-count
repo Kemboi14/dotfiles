@@ -12,8 +12,10 @@ dnd_on() { makoctl mode 2>/dev/null | grep -qx do-not-disturb; }
 
 case "${1:-status}" in
   bump)
+    exec 9>"$file.lock"; flock 9
     n=0; [[ -r $file ]] && read -r n < "$file"
     echo $(( ${n:-0} + 1 )) > "$file"
+    exec 9>&-
     if [[ ${2:-} == critical ]]; then
       pw-play /usr/share/sounds/freedesktop/stereo/dialog-warning.oga &   # even in DND
     else
