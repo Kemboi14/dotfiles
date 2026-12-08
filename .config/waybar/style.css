@@ -1,36 +1,54 @@
 /* Floating centered pill, colors from raw-theme (colors.css). Old: style.css.hypr */
 @import "colors.css";
 
-* { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; border: none; border-radius: 0; min-height: 0; margin: 0; padding: 0; }
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; font-weight: 500; border: none; border-radius: 0; min-height: 0; margin: 0; padding: 0; }
 
 window#waybar { background: transparent; color: @onSurface; }
 
 .modules-center {
-  background: alpha(@surfaceContainerHigh, 0.92);
-  border: 1px solid alpha(@outlineVariant, 0.8);
-  border-radius: 12px;
-  padding: 3px 6px;
+  background: alpha(@surfaceContainerHigh, 0.94);
+  border: 1px solid alpha(@outlineVariant, 0.7);
+  border-radius: 14px;
+  padding: 3px 5px;
+  margin: 0 0 6px 0;  /* room for the shadow */
+  box-shadow: 0 2px 6px alpha(black, 0.45);
 }
-#right { margin-left: 48px; }  /* gap between the two halves, like the reference */
+#right { margin-left: 40px; }
 
+/* every chip */
 #window, #mpris, #custom-prev, #custom-play, #custom-next, #clock, #custom-weather,
-#custom-trayicon, #tray, #custom-notifications, #battery, #network, #bluetooth, #language {
-  padding: 0 6px; margin: 0 2px; border-radius: 8px;
+#custom-trayicon, #tray, #custom-notifications, #pulseaudio, #battery, #network, #bluetooth, #language {
+  padding: 0 7px; margin: 0 2px; border-radius: 9px;
+  transition: background 150ms ease, color 150ms ease;
 }
+#window:hover, #mpris:hover, #custom-prev:hover, #custom-next:hover, #clock:hover, #custom-weather:hover,
+#custom-trayicon:hover, #custom-notifications:hover, #pulseaudio:hover, #battery:hover,
+#network:hover, #bluetooth:hover, #language:hover { background: alpha(@primary, 0.18); color: @primary; }
 
-/* little boxed chips, as in the pic */
-#window, #clock, #custom-weather, #custom-trayicon { background: alpha(@surfaceBright, 0.9); }
-#mpris { background: alpha(@surfaceBright, 0.9); border-radius: 8px 0 0 8px; margin-right: 0; }
-#custom-prev, #custom-next { color: @onSurfaceVariant; }
-#custom-play { background: @primary; color: @onPrimary; border-radius: 8px; }
+/* boxed chips on the left, flat icons on the right, like the reference */
+#window, #clock, #custom-weather, #mpris { background: alpha(@surfaceBright, 0.95); border: 1px solid alpha(@outlineVariant, 0.45); }
+#window { color: @onSurfaceVariant; }
+#clock { font-weight: 700; }
+#custom-prev, #custom-next { color: @onSurfaceVariant; padding: 0 4px; }
+#custom-play { background: @primary; color: @onPrimary; padding: 0 8px; }
+#custom-play:hover { background: @primaryContainer; }
 
-#workspaces button { padding: 0 6px; margin: 0 2px; border-radius: 999px; color: @onSurfaceVariant; background: alpha(@surfaceBright, 0.9); min-width: 14px; }
-#workspaces button.focused { background: @primary; color: @onPrimary; }
+#workspaces { margin-right: 4px; }
+#workspaces button {
+  padding: 0 7px; margin: 0 2px; border-radius: 999px; min-width: 12px;
+  color: @onSurfaceVariant; background: alpha(@surfaceBright, 0.95); border: 1px solid alpha(@outlineVariant, 0.45);
+  transition: all 200ms ease;
+}
+#workspaces button.focused { background: @primary; color: @onPrimary; padding: 0 12px; }
 #workspaces button.urgent { background: @error; color: @onError; }
-#workspaces button:hover { background: alpha(@primary, 0.3); }
+#workspaces button:hover { background: alpha(@primary, 0.3); color: @primary; }
 
-#battery.charging { color: @success; }
+#language { font-weight: 700; }
+#pulseaudio.muted, #bluetooth.off, #bluetooth.disabled, #network.disconnected { color: alpha(@onSurfaceVariant, 0.5); }
+#battery.charging, #battery.plugged { color: @success; }
 #battery.warning:not(.charging) { color: @primary; }
 #battery.critical:not(.charging) { color: @error; }
+#bluetooth.connected { color: @primary; }
 
-tooltip { background: @surfaceContainerHigh; border: 1px solid @outlineVariant; border-radius: 8px; }
+tooltip { background: @surfaceContainerHigh; border: 1px solid @outlineVariant; border-radius: 10px; }
+tooltip label { color: @onSurface; padding: 2px; }

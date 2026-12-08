@@ -9,18 +9,19 @@
     "modules-center": ["group/left", "group/right"],
 
     "group/left":  { "orientation": "horizontal", "modules": ["sway/workspaces", "sway/window", "mpris", "custom/prev", "custom/play", "custom/next", "clock", "custom/weather"] },
-    "group/right": { "orientation": "horizontal", "modules": ["group/traydrawer", "custom/notifications", "battery", "network", "bluetooth", "sway/language"] },
+    "group/right": { "orientation": "horizontal", "modules": ["group/traydrawer", "custom/notifications", "pulseaudio", "battery", "network", "bluetooth", "sway/language"] },
 
-    "sway/workspaces": { "disable-scroll": false, "all-outputs": true, "format": "{name}" },
-    "sway/window": { "format": "{app_id}", "max-length": 14, "icon": true, "icon-size": 16, "rewrite": { "": "~" } },
+    "sway/workspaces": { "all-outputs": true, "format": "{name}" },
+    "sway/window": { "format": "{title}", "max-length": 18, "icon": true, "icon-size": 16, "rewrite": { "": "~" } },
 
     "mpris": { "format": "{title}", "format-stopped": "", "max-length": 14, "tooltip-format": "{artist} — {title}", "on-click": "playerctl play-pause" },
-    "custom/prev": { "format": "󰒮", "tooltip": false, "on-click": "playerctl previous" },
+    // prev/play/next print nothing without a player, so the controls hide
+    "custom/prev": { "exec": "playerctl -F status 2>/dev/null | sed -u 's/.\\+/󰒮/'", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl previous" },
     "custom/play": {
         "exec": "playerctl -F status 2>/dev/null | sed -u 's/Playing/󰏤/; s/Paused/󰐊/; s/Stopped/󰐊/'",
-        "format": "{}", "tooltip": false, "on-click": "playerctl play-pause"
+        "format": "{}", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl play-pause"
     },
-    "custom/next": { "format": "󰒭", "tooltip": false, "on-click": "playerctl next" },
+    "custom/next": { "exec": "playerctl -F status 2>/dev/null | sed -u 's/.\\+/󰒭/'", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl next" },
 
     "clock": {
         "format": "{:%I:%M %p}",
@@ -42,6 +43,11 @@
     "custom/notifications": {
         "exec": "~/.local/bin/notif-count", "return-type": "json", "interval": "once", "signal": 20,
         "on-click": "~/.local/bin/notif-count open", "on-click-middle": "~/.local/bin/notif-count dnd", "on-click-right": "~/.local/bin/notif-count read"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%", "format-muted": "󰝟", "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+        "tooltip-format": "{desc}", "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "on-click-right": "~/.local/bin/audio-out"
     },
     "battery": {
         "interval": 10, "states": { "warning": 20, "critical": 10 },
