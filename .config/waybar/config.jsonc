@@ -1,15 +1,15 @@
-// Floating centered pill (sway). Old Hyprland config: config.jsonc.hypr
+// Flat full-width bar (sway rice ref). Previous pill: config.jsonc.pill, Hyprland: config.jsonc.hypr
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
-    "margin-top": 6,
+    "height": 26,
     "spacing": 0,
     "reload_style_on_change": true,
-    "modules-center": ["group/left", "group/right"],
+    "modules-left": ["custom/logo", "sway/workspaces", "sway/window"],
+    "modules-center": ["mpris", "custom/prev", "custom/play", "custom/next"],
+    "modules-right": ["group/traydrawer", "custom/notifications", "custom/weather", "pulseaudio", "network", "bluetooth", "battery", "sway/language", "clock"],
 
-    "group/left":  { "orientation": "horizontal", "modules": ["sway/workspaces", "sway/window", "mpris", "custom/prev", "custom/play", "custom/next", "clock", "custom/weather"] },
-    "group/right": { "orientation": "horizontal", "modules": ["group/traydrawer", "custom/notifications", "pulseaudio", "battery", "network", "bluetooth", "sway/language"] },
+    "custom/logo": { "format": "󰣇", "tooltip": false, "on-click": "fuzzel" },
 
     "sway/workspaces": { "all-outputs": true, "format": "{name}" },
     "sway/window": { "format": "{title}", "max-length": 18, "icon": true, "icon-size": 16, "rewrite": { "": "~" } },
@@ -24,8 +24,8 @@
     "custom/next": { "exec": "playerctl -F status 2>/dev/null | sed -u 's/.\\+/󰒭/'", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl next" },
 
     "clock": {
-        "format": "<span size=\"13pt\">󰥔</span>  {:%I:%M %p}",
-        "format-alt": "<span size=\"13pt\">󰃭</span>  {:%a %d %b}",
+        "format": "{:%a %b %d %H:%M}",
+        "format-alt": "{:%I:%M %p}",
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": { "mode": "month", "format": { "today": "<b><u>{}</u></b>" } }
     },
@@ -43,25 +43,25 @@
         "on-click": "~/.local/bin/notif-count open", "on-click-middle": "~/.local/bin/notif-count dnd", "on-click-right": "~/.local/bin/notif-count read"
     },
     "pulseaudio": {
-        "format": "<span size=\"13pt\">{icon}</span>  {volume}%", "format-muted": "<span size=\"13pt\">󰝟</span>", "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+        "format": "vol. {volume}%", "format-muted": "vol. muted", "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
         "tooltip-format": "{desc}", "scroll-step": 5,
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "on-click-right": "~/.local/bin/audio-out"
     },
     "battery": {
         "interval": 10, "states": { "warning": 20, "critical": 10 },
-        "format": "<span size=\"13pt\">{icon}</span>  {capacity}%", "format-charging": "<span size=\"13pt\">{icon}</span>  {capacity}%", "format-plugged": "<span size=\"13pt\">󰚥</span>  {capacity}%", "format-full": "<span size=\"13pt\">󰁹</span>  {capacity}%",
+        "format": "batt. {capacity}%", "format-charging": "batt. {capacity}%+", "format-plugged": "batt. {capacity}%+", "format-full": "batt. full",
         "format-icons": { "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"], "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"] }
     },
     "network": {
-        "format-wifi": "<span size=\"13pt\">{icon}</span>", "format-ethernet": "<span size=\"13pt\">󰈀</span>", "format-disconnected": "<span size=\"13pt\">󰤮</span>",
+        "format-wifi": "{essid}", "format-ethernet": "eth", "format-disconnected": "offline",
         "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         "tooltip-format-wifi": "{essid}  {signalStrength}%",
         "on-click": "~/.local/bin/wifimenu"
     },
     "bluetooth": {
-        "format": "<span size=\"13pt\">󰂯</span>", "format-off": "<span size=\"13pt\">󰂲</span>", "format-disabled": "<span size=\"13pt\">󰂲</span>", "format-connected": "<span size=\"13pt\">󰂱</span>",
+        "format": "bt", "format-off": "", "format-disabled": "", "format-connected": "bt. {num_connections}",
         "tooltip-format-connected": "{device_enumerate}",
         "on-click": "blueman-manager"
     },
-    "sway/language": { "format": "<span size=\"13pt\">󰌌</span>  {short}", "on-click": "swaymsg input type:keyboard xkb_switch_layout next" }
+    "sway/language": { "format": "{short}", "on-click": "swaymsg input type:keyboard xkb_switch_layout next" }
 }
