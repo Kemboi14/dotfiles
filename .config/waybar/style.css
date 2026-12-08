@@ -494,14 +494,14 @@ tooltip label {
 #clock { font-size: 13px; }
 #custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
 #custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10, #custom-scratch {
-  padding: 0 3px;
-  margin: 3px 0;
-  min-width: 0;
+  padding: 0 6px;
+  margin: 4px 1px;
+  min-width: 14px;
 }
 #custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active,
 #custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active,
 #custom-scratch.active {
-  padding: 0 3px;
+  padding: 0 6px;
 }
 #tray { padding: 0 6px; }
 /* Script-driven icon-only pills (no size span in their output) */
