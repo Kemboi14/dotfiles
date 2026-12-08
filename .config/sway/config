@@ -1,18 +1,46 @@
-# Minimal sway — mirrors the Hyprland binds. Hyprland config is untouched; pick the session at SDDM.
+# SwayFX. Colors come from raw-theme (~/.config/sway/colors); edit its template, not that file.
 set $mod Mod4
 set $bin ~/.local/bin
+include colors
 
-font pango:JetBrains Mono 10
+font pango:JetBrainsMono Nerd Font 10
 default_border pixel 2
 default_floating_border pixel 2
-gaps inner 4
+gaps inner 6
+gaps outer 2
 hide_edge_borders --i3 smart
 focus_follows_mouse yes
-client.focused #c0c0c0 #c0c0c0 #111111 #ffffff #c0c0c0
-client.unfocused #222222 #111111 #888888 #222222 #222222
-client.focused_inactive #222222 #111111 #888888 #222222 #222222
+workspace_auto_back_and_forth yes
+client.focused $accent $accent $onaccent $accent $accent
+client.focused_inactive $line $bg $muted $line $line
+client.unfocused $line $bg $muted $line $line
+client.urgent $urgent $urgent $bg $urgent $urgent
 
-output eDP-1 mode 1920x1080@120.020Hz pos 0 0 scale 1 bg ~/Pictures/Wallpapers/wallhaven-l37p1r_1920x1080.png fill
+# swayfx effects: rounded, soft shadow, blur only behind translucent things
+corner_radius 10
+smart_corner_radius enable
+shadows enable
+shadows_on_csd disable
+shadow_blur_radius 18
+shadow_color #00000066
+blur enable
+blur_passes 2
+blur_radius 4
+layer_effects "launcher" blur enable; shadows enable; corner_radius 14
+layer_effects "notifications" blur enable; shadows enable; corner_radius 14
+
+# rules
+for_window [window_role="pop-up|dialog|bubble"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [app_id="pavucontrol|blueman-manager|nm-connection-editor|org.gnome.Calculator|xdg-desktop-portal-gtk"] floating enable, resize set 900 600
+for_window [title="^Picture-in-Picture$"] floating enable, sticky enable, resize set 480 270, move position 1424 790
+for_window [app_id="thunar" title="^File Operation Progress$"] floating enable
+for_window [shell="xwayland"] title_format "%title [X]"
+for_window [class=".*"] inhibit_idle fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+
+output eDP-1 mode 1920x1080@120.020Hz pos 0 0 scale 1
+seat seat0 xcursor_theme Bibata-Modern-Ice 24
 input type:keyboard {
     xkb_layout us
     xkb_numlock enabled
@@ -56,12 +84,16 @@ bindsym Shift+Print exec $bin/screenshot screen
 bindsym Ctrl+Print exec $bin/screenshot window
 
 # media keys (swayosd shows the OSD)
-bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise
-bindsym XF86AudioLowerVolume exec swayosd-client --output-volume lower
-bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle
-bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise
-bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower
-bindsym XF86AudioPlay exec playerctl play-pause
+set $bump pkill -USR1 -f '^bash .*sway-status'
+bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise && $bump
+bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower && $bump
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle && $bump
+bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
+bindsym --locked XF86AudioPlay exec playerctl play-pause
 
 # windows
 bindsym $mod+q kill
@@ -73,6 +105,7 @@ floating_modifier $mod normal
 bindsym $mod+Left focus left
 bindsym $mod+Right focus right
 bindsym $mod+Up focus up
+bindsym $mod+space focus mode_toggle
 bindsym $mod+Down focus down
 bindsym $mod+Shift+Ctrl+Left move left
 bindsym $mod+Shift+Ctrl+Right move right
@@ -122,16 +155,21 @@ bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 bindsym $mod+Shift+r reload
 
-# built-in bar, no waybar: workspaces + one status line
+# built-in bar, no waybar: workspaces + one status line ($bin/sway-status)
 bar {
     position top
-    font pango:JetBrains Mono 10
-    status_command while echo "$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)%  $(date +'%a %d %b  %H:%M')"; do sleep 20; done
+    font pango:JetBrainsMono Nerd Font 10
+    status_command $bin/sway-status
+    status_padding 4
+    tray_padding 4
     colors {
-        background #111111
-        statusline #c0c0c0
-        focused_workspace #c0c0c0 #c0c0c0 #111111
-        inactive_workspace #111111 #111111 #888888
+        background $bg
+        statusline $fg
+        separator $line
+        focused_workspace $accent $accent $onaccent
+        active_workspace $bg2 $bg2 $fg
+        inactive_workspace $bg $bg $muted
+        urgent_workspace $urgent $urgent $bg
     }
 }
 
@@ -142,6 +180,7 @@ exec gnome-keyring-daemon --start --components=secrets
 exec mako
 exec swayosd-server
 exec wl-paste --watch $bin/clip-store
-exec swayidle -w timeout 300 'swaylock -f -c 111111' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f -c 111111' lock 'swaylock -f -c 111111'
+exec swayidle -w timeout 300 'swaylock -f' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f' lock 'swaylock -f'
+exec awww-daemon
 exec wl-clip-persist --clipboard regular
 exec systemctl --user start battery-full-notify.service

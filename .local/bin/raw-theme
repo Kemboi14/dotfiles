@@ -23,6 +23,47 @@ keys = [
 w = home / ".config/waybar"; w.mkdir(parents=True, exist_ok=True)
 (w / "colors.css").write_text("".join(f"@define-color {k} {h(k)};\n" for k in keys))
 
+# sway borders + swaybar (included by ~/.config/sway/config)
+(home / ".config/sway/colors").write_text(f"""set $bg {h("surface")}
+set $bg2 {h("surfaceContainerHigh")}
+set $fg {h("onSurface")}
+set $muted {h("onSurfaceVariant")}
+set $accent {h("primary")}
+set $onaccent {h("onPrimary")}
+set $line {h("outlineVariant")}
+set $urgent {h("error")}
+""")
+subprocess.run(["swaymsg", "reload"], capture_output=True)
+
+# swaylock: themed ring on a plain surface-colored screen
+sl = home / ".config/swaylock"; sl.mkdir(parents=True, exist_ok=True)
+(sl / "config").write_text(f"""color={c["surface"]}
+font=Inter
+indicator-radius=60
+indicator-thickness=6
+inside-color=00000000
+inside-clear-color=00000000
+inside-ver-color=00000000
+inside-wrong-color=00000000
+ring-color={c["outlineVariant"]}
+ring-clear-color={c["tertiary"]}
+ring-ver-color={c["primary"]}
+ring-wrong-color={c["error"]}
+key-hl-color={c["primary"]}
+bs-hl-color={c["error"]}
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color={c["onSurface"]}
+text-clear-color={c["onSurface"]}
+text-ver-color={c["onSurface"]}
+text-wrong-color={c["error"]}
+show-failed-attempts
+ignore-empty-password
+""")
+
 # mako (notifications)
 m = home / ".config/mako"; m.mkdir(parents=True, exist_ok=True)
 (m / "config").write_text(f"""font=Inter 11

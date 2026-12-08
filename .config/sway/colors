@@ -1,0 +1,8 @@
+set $bg #060503
+set $bg2 #0d0c09
+set $fg #eae2d4
+set $muted #d0c6af
+set $accent #ffe7a3
+set $onaccent #3c2f00
+set $line #4d4635
+set $urgent #ffb4ab
