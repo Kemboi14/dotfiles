@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Theme desktop tools from my theme scheme, and set the wallpaper."""
+"""Theme raw Hyprland tools from my theme scheme, and set the wallpaper."""
 import json, os, signal, subprocess, time
 from pathlib import Path
 
@@ -86,13 +86,26 @@ border-color={h("error")}
 default-timeout=0
 """)
 
+# hyprlock colors
+(home / ".config/hypr/hyprlock-colors.conf").write_text(
+    "".join(f"${k} = rgb({c[k]})\n" for k in keys))
+
 # Reload running tools
+subprocess.run(["makoctl", "reload"], capture_output=True)
 subprocess.run(["pkill", "-SIGUSR2", "-x", "waybar"], capture_output=True)
 
 # Wallpaper: animated transition via awww (or swww); falls back to swaybg if neither is installed.
 # The old wallpaper is only retired once the new one is confirmed up.
 import shutil as _shutil
 wp = (state / "wallpaper/path.txt").read_text().strip()
+# hyprlock background follows the wallpaper via a stable symlink
+if Path(wp).is_file():
+    _lk = home / ".cache/hyprlock-wallpaper"
+    _lk.parent.mkdir(parents=True, exist_ok=True)
+    _tmp = _lk.with_suffix(".tmp")
+    _tmp.unlink(missing_ok=True)
+    _tmp.symlink_to(wp)
+    os.replace(_tmp, _lk)
 if os.environ.get("WAYLAND_DISPLAY") and Path(wp).is_file():
     ww = next((t for t in ("awww", "swww") if _shutil.which(t)), None)
     if ww:

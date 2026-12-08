@@ -23,7 +23,7 @@ case $kind in
     ;;
   "Cursor theme")
     t=$(list_themes cursors | pick "Cursor: ") || exit 0
-    swaymsg "seat * xcursor_theme $t 24" >/dev/null
+    hyprctl setcursor "$t" 24 >/dev/null
     gsettings set org.gnome.desktop.interface cursor-theme "$t"
     sed -i "s/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=$t/" "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
     mkdir -p "$HOME/.icons/default"

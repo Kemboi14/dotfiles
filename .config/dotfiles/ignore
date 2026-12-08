@@ -11,6 +11,8 @@
 .config/eww/colors.scss
 .claude.json
 .claude/
+.config/hypr/scheme/current.lua
+.config/hypr/hyprlock-colors.conf
 .config/fuzzel/fuzzel.ini
 .config/mako/config
 .config/waybar/colors.css

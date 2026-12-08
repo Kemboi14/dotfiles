@@ -1,0 +1,42 @@
+/* Flat full-width bar with tinted label chips, colors from raw-theme (colors.css). Old: style.css.pill / .hypr */
+@import "colors.css";
+
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 11px; font-weight: 500; border: none; border-radius: 0; min-height: 0; margin: 0; padding: 0; }
+
+window#waybar { background: alpha(@surfaceContainerHigh, 0.96); color: @onSurface; }
+
+#custom-logo { color: @primary; font-size: 14px; padding: 0 10px 0 12px; }
+
+#workspaces button {
+  padding: 0 6px; margin: 4px 1px; border-radius: 4px; background: transparent;
+  color: alpha(@onSurfaceVariant, 0.7);
+}
+#workspaces button.focused { background: alpha(@primary, 0.22); color: @primary; font-weight: 700; }
+#workspaces button.urgent { background: alpha(@error, 0.22); color: @error; }
+#workspaces button:hover { background: alpha(@onSurface, 0.08); color: @onSurface; }
+
+#window { color: @onSurfaceVariant; padding: 0 10px; }
+
+#mpris, #custom-prev, #custom-play, #custom-next { color: @onSurfaceVariant; padding: 0 4px; }
+#custom-play { color: @primary; }
+
+/* right side: one tinted chip per module, like "vol. 0%" "batt. 80%" */
+#custom-trayicon, #tray, #custom-notifications, #custom-weather, #pulseaudio, #network,
+#bluetooth, #battery, #language, #clock {
+  padding: 0 7px; margin: 4px 3px; border-radius: 4px;
+}
+#custom-trayicon, #tray, #custom-notifications { color: @onSurfaceVariant; }
+#custom-weather { background: alpha(@secondary, 0.16);  color: @secondary; }
+#pulseaudio     { background: alpha(@error, 0.16);      color: @error; }
+#network        { background: alpha(@tertiary, 0.16);   color: @tertiary; }
+#bluetooth      { background: alpha(@secondary, 0.16);  color: @secondary; }
+#battery        { background: alpha(@success, 0.16);    color: @success; }
+#language       { background: alpha(@onSurface, 0.08);  color: @onSurface; }
+#clock          { background: alpha(@primary, 0.18);    color: @primary; margin-right: 8px; }
+
+#pulseaudio.muted, #network.disconnected { color: alpha(@onSurfaceVariant, 0.6); background: alpha(@onSurface, 0.06); }
+#battery.warning:not(.charging) { background: alpha(@primary, 0.2); color: @primary; }
+#battery.critical:not(.charging) { background: alpha(@error, 0.3); color: @error; }
+
+tooltip { background: @surfaceContainerHigh; border: 1px solid @outlineVariant; border-radius: 6px; }
+tooltip label { color: @onSurface; padding: 2px; }

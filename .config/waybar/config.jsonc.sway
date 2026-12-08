@@ -1,0 +1,67 @@
+// Flat full-width bar (sway rice ref). Previous pill: config.jsonc.pill, Hyprland: config.jsonc.hypr
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 0,
+    "reload_style_on_change": true,
+    "modules-left": ["custom/logo", "sway/workspaces", "sway/window"],
+    "modules-center": ["mpris", "custom/prev", "custom/play", "custom/next"],
+    "modules-right": ["group/traydrawer", "custom/notifications", "custom/weather", "pulseaudio", "network", "bluetooth", "battery", "sway/language", "clock"],
+
+    "custom/logo": { "format": "󰣇", "tooltip": false, "on-click": "fuzzel" },
+
+    "sway/workspaces": { "all-outputs": true, "format": "{name}" },
+    "sway/window": { "format": "{title}", "max-length": 18, "icon": true, "icon-size": 16, "rewrite": { "": "~" } },
+
+    "mpris": { "format": "<span size=\"13pt\">󰎈</span>  {title}", "format-stopped": "", "max-length": 14, "tooltip-format": "{artist} — {title}", "on-click": "playerctl play-pause" },
+    // prev/play/next print nothing without a player, so the controls hide
+    "custom/prev": { "exec": "playerctl -F status 2>/dev/null | sed -u 's/.\\+/󰒮/'", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl previous" },
+    "custom/play": {
+        "exec": "playerctl -F status 2>/dev/null | sed -u 's/Playing/󰏤/; s/Paused/󰐊/; s/Stopped/󰐊/'",
+        "format": "{}", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl play-pause"
+    },
+    "custom/next": { "exec": "playerctl -F status 2>/dev/null | sed -u 's/.\\+/󰒭/'", "hide-empty-text": true, "tooltip": false, "on-click": "playerctl next" },
+
+    "clock": {
+        "format": "{:%a %b %d %H:%M}",
+        "format-alt": "{:%I:%M %p}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": { "mode": "month", "format": { "today": "<b><u>{}</u></b>" } }
+    },
+    "custom/weather": {
+        "exec": "~/.local/bin/waybar-weather", "return-type": "json", "interval": 900, "hide-empty-text": true,
+        "on-click": "kitty --class floating-weather -e sh -c 'curl -s wttr.in?F; read -r _'"
+    },
+
+    "group/traydrawer": { "orientation": "horizontal", "drawer": { "click-to-reveal": true, "transition-left-to-right": false }, "modules": ["custom/trayicon", "tray"] },
+    "custom/trayicon": { "format": "<span size=\"13pt\">󰅀</span>", "tooltip": false },
+    "tray": { "icon-size": 15, "spacing": 6 },
+
+    "custom/notifications": {
+        "exec": "~/.local/bin/notif-count", "return-type": "json", "interval": "once", "signal": 20,
+        "on-click": "~/.local/bin/notif-count open", "on-click-middle": "~/.local/bin/notif-count dnd", "on-click-right": "~/.local/bin/notif-count read"
+    },
+    "pulseaudio": {
+        "format": "vol. {volume}%", "format-muted": "vol. muted", "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+        "tooltip-format": "{desc}", "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "on-click-right": "~/.local/bin/audio-out"
+    },
+    "battery": {
+        "interval": 10, "states": { "warning": 20, "critical": 10 },
+        "format": "batt. {capacity}%", "format-charging": "batt. {capacity}%+", "format-plugged": "batt. {capacity}%+", "format-full": "batt. full",
+        "format-icons": { "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"], "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"] }
+    },
+    "network": {
+        "format-wifi": "{essid}", "format-ethernet": "eth", "format-disconnected": "offline",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid}  {signalStrength}%",
+        "on-click": "~/.local/bin/wifimenu"
+    },
+    "bluetooth": {
+        "format": "bt", "format-off": "", "format-disabled": "", "format-connected": "bt. {num_connections}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "on-click": "blueman-manager"
+    },
+    "sway/language": { "format": "{short}", "on-click": "swaymsg input type:keyboard xkb_switch_layout next" }
+}

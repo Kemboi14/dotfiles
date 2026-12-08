@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Screenshots: region | window | screen | annotate
+# Hyprland screenshots: region | window | screen | annotate
 # Saves to ~/Pictures/Screenshots, copies to the clipboard, notifies with a thumbnail.
 set -euo pipefail
 
@@ -26,15 +26,28 @@ fi
 
 case $mode in
   region|annotate)
+    # Freeze the screen while selecting so video/animations don't change under the cursor.
     freeze=""
+    if command -v hyprpicker >/dev/null; then
+      hyprpicker -r -z >/dev/null 2>&1 & freeze=$!
+      sleep 0.1
+    fi
     # slurp exits non-zero on Escape: treat as a clean cancel.
     target=$(slurp "${slurp_args[@]}") || target=""
     ;;
   window)
-    target=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -1)
+    if [[ -n ${SWAYSOCK:-} ]]; then
+      target=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -1)
+    else
+      target=$(hyprctl -j activewindow | jq -r 'if .at then "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])" else empty end')
+    fi
     ;;
   screen)
-    target=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+    if [[ -n ${SWAYSOCK:-} ]]; then
+      target=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+    else
+      target=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .name')
+    fi
     ;;
 esac
 unfreeze() { [[ -n ${freeze:-} ]] && kill "$freeze" 2>/dev/null; freeze=""; }

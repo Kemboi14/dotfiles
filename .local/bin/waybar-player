@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# Waybar media player helpers.
+#   waybar-player art            print a cached album-art path (empty hides the image module)
+#   waybar-player icon prev|play|next   stream a control icon (empty hides it)
+#   waybar-player cava           stream a bar visualizer while a player is playing
+#                                and no window is fullscreen (the bar is hidden then)
+set -uo pipefail
+
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-player"
+
+art() {
+  local url src key dst tmp
+  url=$(playerctl metadata mpris:artUrl 2>/dev/null) || exit 0
+  [[ -n $url ]] || exit 0
+  mkdir -p "$cache"
+  case $url in
+    file://*)
+      src=${url#file://}
+      src=$(printf '%b' "${src//%/\\x}")
+      [[ -r $src ]] || exit 0
+      key=$(printf '%s:%s' "$url" "$(stat -c %Y -- "$src")" | sha1sum | cut -c1-16)
+      dst="$cache/$key.img"
+      [[ -s $dst ]] || cp -f -- "$src" "$dst"
+      ;;
+    http://*|https://*)
+      key=$(printf '%s' "$url" | sha1sum | cut -c1-16)
+      dst="$cache/$key.img"
+      if [[ ! -s $dst ]]; then
+        tmp=$(mktemp -p "$cache" .dl.XXXXXX)
+        if curl -fsSL --max-time 5 -o "$tmp" -- "$url"; then mv -f "$tmp" "$dst"; else rm -f "$tmp"; exit 0; fi
+      fi
+      ;;
+    *) exit 0 ;;
+  esac
+  # Keep the cache small: newest 40 images.
+  find "$cache" -maxdepth 1 -name '*.img' -printf '%T@ %p\n' | sort -rn | tail -n +41 | cut -d' ' -f2- | xargs -r rm -f --
+  echo "$dst"
+}
+
+icon() {
+  local which=$1 line st art last=""
+  while true; do
+    playerctl -F metadata --format '{{status}}|{{mpris:artUrl}}' 2>/dev/null | while IFS= read -r line; do
+      st=${line%%|*}; art=${line#*|}
+      # The play button's follower refreshes the album art (image module, signal 11)
+      # on track/status change, so the art never needs polling.
+      if [[ $which == play && $line != "$last" ]]; then
+        last=$line; pkill -RTMIN+11 -x waybar
+      fi
+      case $st in
+        Playing|Paused) ;;
+        *) echo ""; continue ;;
+      esac
+      case $which in
+        prev) echo "󰒮" ;;
+        next) echo "󰒭" ;;
+        play) if [[ $st == Playing ]]; then echo "󰏤"; else echo "󰐊"; fi ;;
+      esac
+    done
+    echo ""
+    [[ $which == play ]] && pkill -RTMIN+11 -x waybar
+    sleep 2
+  done
+}
+
+cava_stream() {
+  local conf="${XDG_CONFIG_HOME:-$HOME/.config}/cava/waybar.conf"
+  local colors="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/colors.css"
+  if [[ ! -f $conf ]]; then
+    mkdir -p "$(dirname -- "$conf")"
+    printf '%s\n' '[general]' 'bars = 12' 'framerate = 15' 'sleep_timer = 3' '' \
+      '[input]' 'method = pipewire' '' \
+      '[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 7' > "$conf"
+  fi
+  # Theme colours (written by raw-theme); Waybar reloads on a theme change, which restarts this.
+  local lo mid hi
+  lo=$(sed -n 's/^@define-color secondary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  mid=$(sed -n 's/^@define-color primary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  hi=$(sed -n 's/^@define-color tertiary \(#[0-9a-fA-F]*\);/\1/p' "$colors" 2>/dev/null)
+  # cava runs only while some player is Playing and no visible window is
+  # fullscreen; otherwise the module is hidden and nothing redraws.
+  # Re-checked on every player status change and relevant Hyprland event.
+  local pid="" feed
+  stop() { [[ -n $pid ]] || return 0; pkill -P "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null; pid=""; echo ""; }
+  exec 3< <(playerctl -a -F status 2>/dev/null & hypr_events & wait)
+  feed=$!
+  trap 'stop; pkill -P "$feed" 2>/dev/null; pkill -P $$ 2>/dev/null; exit 0' INT TERM EXIT
+  echo ""
+  while IFS= read -r -u 3 _; do
+    if playerctl -a status 2>/dev/null | grep -qx Playing && ! fullscreen_visible; then
+      [[ -n $pid ]] && kill -0 "$pid" 2>/dev/null || { cava_pipe "$conf" "$lo" "$mid" "$hi" & pid=$!; }
+    else
+      stop
+    fi
+  done
+}
+
+# True if a real-fullscreen window (mode 2, not maximised) is on any monitor's visible workspace.
+fullscreen_visible() {
+  local ws
+  ws=$(hyprctl monitors -j 2>/dev/null | jq -c '[.[] | .activeWorkspace.id, .specialWorkspace.id]') || return 1
+  hyprctl clients -j 2>/dev/null | jq -e --argjson ws "$ws" \
+    'any(.[]; .fullscreen == 2 and (.workspace.id as $w | $ws | index($w)))' >/dev/null
+}
+
+# Print one line per Hyprland event that can change what's fullscreen on screen.
+hypr_events() {
+  python3 -u - <<'PY' 2>/dev/null
+import glob, os, socket
+run = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", "")
+path = os.path.join(run, "hypr", sig, ".socket2.sock")
+if not (sig and os.path.exists(path)):
+    path = max(glob.glob(os.path.join(run, "hypr", "*", ".socket2.sock")), key=os.path.getmtime)
+want = {b"fullscreen", b"workspacev2", b"focusedmonv2", b"activespecialv2",
+        b"closewindow", b"movewindowv2", b"monitorremoved", b"monitoradded"}
+s = socket.socket(socket.AF_UNIX); s.connect(path)
+buf = b""
+while chunk := s.recv(4096):
+    buf += chunk
+    *lines, buf = buf.split(b"\n")
+    for line in lines:
+        if line.split(b">>", 1)[0] in want:
+            print(line.decode(errors="replace"), flush=True)
+PY
+}
+
+cava_pipe() {
+  local conf=$1 lo=$2 mid=$3 hi=$4
+  # Emit a line only when the picture changes, so a silent or steady frame
+  # doesn't make Waybar (and the blurred bar layer) redraw.
+  cava -p "$conf" | LC_ALL=C.UTF-8 awk -v lo="${lo:-#bbbbbb}" -v mid="${mid:-#dddddd}" -v hi="${hi:-#ffffff}" '
+    BEGIN {
+      split("▁ ▂ ▃ ▄ ▅ ▆ ▇ █", g, " ")
+      # Low bars dim, tall bars bright: secondary -> primary -> tertiary
+      for (i = 0; i <= 7; i++)
+        col[i] = i <= 2 ? lo "\" fgalpha=\"60%" : (i <= 4 ? mid "\" fgalpha=\"85%" : hi)
+    }
+    {
+      gsub(/;/, ""); out = ""; silent = 1
+      for (i = 1; i <= length($0); i++) {
+        v = substr($0, i, 1) + 0
+        if (v > 0) silent = 0
+        out = out "<span foreground=\"" col[v] "\">" g[v + 1] "</span>"
+      }
+      if (silent) out = ""
+      if (out != last) { print out; fflush(); last = out }
+    }'
+}
+
+case ${1:-} in
+  art)  art ;;
+  icon) icon "${2:?usage: waybar-player icon prev|play|next}" ;;
+  cava) cava_stream ;;
+  *)    echo "usage: waybar-player art | icon prev|play|next | cava" >&2; exit 2 ;;
+esac

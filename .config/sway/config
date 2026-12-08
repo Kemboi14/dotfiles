@@ -157,7 +157,7 @@ bindsym $mod+Shift+0 move container to workspace number 10
 bindsym $mod+Shift+r reload
 
 # built-in bar, no waybar: workspaces + one status line ($bin/sway-status)
-bar swaybar_command waybar
+bar swaybar_command waybar -c ~/.config/waybar/config.jsonc.sway -s ~/.config/waybar/style.css.sway
 
 # session
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway

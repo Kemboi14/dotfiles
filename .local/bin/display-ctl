@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Change the focused monitor's scale / refresh rate / resolution on the fly.
+
+  display-ctl scale up|down|reset   step through the scales this resolution allows
+  display-ctl refresh               cycle refresh rates at the current resolution
+  display-ctl menu                  pick any resolution@refresh (fuzzel)
+
+Changes are live only: they reset when Hyprland reloads monitors.lua.
+To keep one, put it in ~/.config/hypr/monitors.lua (or use nwg-displays).
+"""
+import json, subprocess, sys
+
+SCALES = [1.0, 1.2, 1.25, 1.5, 1.6, 2.0]
+
+
+def hypr(*args):
+    return subprocess.run(["hyprctl", *args], capture_output=True, text=True).stdout
+
+
+def focused():
+    mons = json.loads(hypr("-j", "monitors"))
+    return next((m for m in mons if m.get("focused")), mons[0])
+
+
+def notify(body):
+    subprocess.run(["notify-send", "-t", "2000", "-h",
+                    "string:x-canonical-private-synchronous:display", "Display", body])
+
+
+def apply(m, w, h, hz, scale):
+    lua = ('function() hl.monitor({ output = "%s", mode = "%dx%d@%.2f", '
+           'position = "%dx%d", scale = %s }) end') % (m["name"], w, h, hz, m["x"], m["y"], scale)
+    hypr("dispatch", lua)
+    notify(f"{m['name']}: {w}×{h} @ {hz:.0f} Hz · scale {scale:g}")
+
+
+def modes(m):
+    """[(w, h, hz)] from availableModes like '1920x1080@120.02Hz', best first."""
+    out = []
+    for s in m.get("availableModes", []):
+        res, hz = s.rstrip("Hz").split("@")
+        w, h = map(int, res.split("x"))
+        if (w, h, float(hz)) not in out:
+            out.append((w, h, float(hz)))
+    return sorted(out, key=lambda t: (-t[0] * t[1], -t[2]))
+
+
+def valid_scales(w, h):
+    # Hyprland needs the scaled size to land on whole pixels
+    return [s for s in SCALES if (w / s).is_integer() and (h / s).is_integer()]
+
+
+def main():
+    m = focused()
+    w, h, hz, sc = m["width"], m["height"], m["refreshRate"], round(m["scale"], 2)
+    cmd = sys.argv[1:] or ["menu"]
+
+    if cmd[0] == "scale":
+        ok = valid_scales(w, h) or [1.0]
+        i = min(range(len(ok)), key=lambda k: abs(ok[k] - sc))
+        step = {"up": 1, "down": -1}.get(cmd[1] if len(cmd) > 1 else "up")
+        new = 1.0 if step is None else ok[max(0, min(len(ok) - 1, i + step))]
+        apply(m, w, h, hz, new)
+
+    elif cmd[0] == "refresh":
+        rates = sorted({r for (mw, mh, r) in modes(m) if (mw, mh) == (w, h)}, reverse=True)
+        if len(rates) < 2:
+            return notify(f"{m['name']} only supports {hz:.0f} Hz at {w}×{h}")
+        i = min(range(len(rates)), key=lambda k: abs(rates[k] - hz))
+        apply(m, w, h, rates[(i + 1) % len(rates)], sc)
+
+    elif cmd[0] == "menu":
+        opts = modes(m)
+        lines = [f"{mw}×{mh} @ {r:.2f} Hz" + ("   ● current" if (mw, mh) == (w, h) and abs(r - hz) < 0.5 else "")
+                 for mw, mh, r in opts]
+        pick = subprocess.run(["fuzzel", "--dmenu", "--prompt", f"󰍹  {m['name']}  ", "--width", "40"],
+                              input="\n".join(lines), capture_output=True, text=True).stdout.strip()
+        if pick in lines:
+            mw, mh, r = opts[lines.index(pick)]
+            apply(m, mw, mh, r, sc if sc in valid_scales(mw, mh) else 1.0)
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main()

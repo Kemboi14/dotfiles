@@ -47,6 +47,11 @@ gvfs-afc
 gvfs-mtp
 gvfs-smb
 hunspell-en_us
+hypridle
+hyprland
+hyprland-protocols
+hyprlock
+hyprpicker
 imagemagick
 intel-media-driver
 intel-ucode
@@ -139,12 +144,14 @@ unrar
 unzip
 usbutils
 uv
+uwsm
 vulkan-intel
 waybar
 wget
 wireplumber
 wl-clipboard
 wl-clip-persist
+xdg-desktop-portal-hyprland
 xdg-desktop-portal-wlr
 xdg-user-dirs
 xdg-utils
