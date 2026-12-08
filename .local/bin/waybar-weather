@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Waybar weather: nerd-font icon + temp from wttr.in; last good reading cached so a failed fetch doesn't blank it.
+f=${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather
+if r=$(curl -sf --max-time 8 'wttr.in/?format=%C|%t') && [[ $r == *"|"* ]]; then
+    c=${r%%|*}; t=${r#*|}; t=${t#+}; c=${c,,}
+    h=$(date +%H); night=$(( 10#$h < 6 || 10#$h >= 19 ))
+    case $c in
+        *thunder*)                      i=󰖓 ;;
+        *snow*|*sleet*|*blizzard*|*ice*) i=󰖘 ;;
+        *heavy*rain*|*torrential*)      i=󰖖 ;;
+        *rain*|*drizzle*|*shower*)      i=󰖗 ;;
+        *fog*|*mist*|*haze*)            i=󰖑 ;;
+        *overcast*|*cloudy*)            [[ $c == partly* ]] && { (( night )) && i=󰼱 || i=󰖕; } || i=󰖐 ;;
+        *clear*|*sunny*)                (( night )) && i=󰖔 || i=󰖙 ;;
+        *)                              i=󰖐 ;;
+    esac
+    printf '{"text":"<span size=\\"13pt\\">%s</span>  %s","tooltip":"%s"}\n' "$i" "$t" "${r%%|*}" > "$f"
+fi
+cat "$f" 2>/dev/null

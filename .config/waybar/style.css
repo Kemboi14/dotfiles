@@ -28,6 +28,7 @@ window#waybar { background: transparent; color: @onSurface; }
 /* flat items inside the one pill */
 #window { color: @onSurfaceVariant; }
 #clock { font-weight: 700; }
+#custom-prev, #custom-next, #custom-play, #custom-notifications { font-size: 15px; }
 #custom-prev, #custom-next { color: @onSurfaceVariant; padding: 0 4px; }
 #custom-play { color: @primary; padding: 0 4px; }
 
