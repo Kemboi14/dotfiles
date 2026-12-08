@@ -34,7 +34,7 @@ case ${1:-toggle} in
     mkdir -p "$dir"
     file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
     # Record whichever monitor has focus (was hard-coded to the laptop panel).
-    mon=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .name')
+    mon=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
     args=(-w "${mon:-eDP-1}")
     if [[ ${1:-} == region ]]; then
       geom=$(slurp -f '%wx%h+%x+%y') || exit 0

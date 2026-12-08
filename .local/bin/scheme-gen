@@ -149,7 +149,6 @@ def main():
         sys.exit("no such image: " + str(img))
     live = a.out is None
     state = HOME / ".local/state/mytheme" if live else Path(a.out) / "state"
-    hypr = HOME / ".config/hypr/scheme" if live else Path(a.out) / "hypr"
     prev = {}
     try:
         prev = json.loads((HOME / ".local/state/mytheme/scheme.json").read_text())
@@ -166,14 +165,12 @@ def main():
                                              "variant": variant, "colours": c}, indent=2))
     write(state / "wallpaper/path.txt", str(img))
     write(state / "sequences.txt", seq)
-    write(hypr / "current.lua", "return {" + chr(10) + "".join("  %s = %s,%s" % (k, json.dumps(v), chr(10)) for k, v in c.items()) + "}" + chr(10))
     if a.preview:
         preview(c)
     if live:
         broadcast(seq)
         subprocess.run([str(HOME / ".local/bin/scheme-extras")])
         subprocess.run([str(HOME / ".local/bin/raw-theme")])
-        subprocess.run(["hyprctl", "reload"], capture_output=True)
 
 
 if __name__ == "__main__":

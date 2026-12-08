@@ -1,4 +1,0 @@
-#!/usr/bin/env bash
-# Fallback for Waybar's workspace buttons when ws-listener's cache is missing.
-# Same rendering as the listener: ws-status <1-10|scratch>
-exec "$HOME/.local/bin/ws-listener" --print "${1:-1}"

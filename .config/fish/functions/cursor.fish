@@ -36,7 +36,7 @@ function cursor --description 'Switch cursor theme now and for the next login'
 
     gsettings set org.gnome.desktop.interface cursor-theme $name
     gsettings set org.gnome.desktop.interface cursor-size $size
-    hyprctl setcursor $name $size >/dev/null
+    swaymsg "seat * xcursor_theme $name $size" >/dev/null
 
     echo "Cursor set to $name ($size). Log out and back in so every app follows."
 end

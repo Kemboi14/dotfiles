@@ -142,3 +142,5 @@ exec mako
 exec swayosd-server
 exec wl-paste --watch $bin/clip-store
 exec swayidle -w timeout 300 'swaylock -f -c 111111' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f -c 111111' lock 'swaylock -f -c 111111'
+exec wl-clip-persist --clipboard regular
+exec systemctl --user start battery-full-notify.service

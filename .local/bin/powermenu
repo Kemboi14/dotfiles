@@ -13,5 +13,5 @@ case "$choice" in
     *Suspend)   systemctl suspend ;;
     *Reboot)    confirm "reboot" && systemctl reboot ;;
     *Shutdown)  confirm "shut down" && systemctl poweroff ;;
-    *"Log out") confirm "log out" && { swaymsg exit 2>/dev/null || hyprctl dispatch "hl.dsp.exit()"; } ;;
+    *"Log out") confirm "log out" && swaymsg exit ;;
 esac
