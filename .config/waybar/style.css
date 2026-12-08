@@ -94,9 +94,9 @@ window#waybar.hidden {
 #custom-clipclear {
   color: @onSurfaceVariant;
 }
-/* ── Workspaces ───────────────────────────────────────────────── */
+/* ── Workspaces (minimal) ─────────────────────────────────────── */
 #ws {
-  padding: 0 4px;
+  padding: 0 6px;
 }
 #custom-ws1,
 #custom-ws2,
@@ -108,15 +108,16 @@ window#waybar.hidden {
 #custom-ws8,
 #custom-ws9,
 #custom-ws10 {
-  color: alpha(@onSurfaceVariant, 0.92);
+  color: alpha(@onSurfaceVariant, 0.45);
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 0 10px;
-  margin: 5px 1px;
-  min-width: 18px;
-  font-weight: 600;
-  transition: all 200ms ease;
+  border: none;
+  border-radius: 0;
+  padding: 0 3px;
+  margin: 3px 0;
+  min-width: 0;
+  font-size: 10px;
+  font-weight: 400;
+  transition: color 160ms ease;
 }
 #custom-ws1.occupied,
 #custom-ws2.occupied,
@@ -128,9 +129,9 @@ window#waybar.hidden {
 #custom-ws8.occupied,
 #custom-ws9.occupied,
 #custom-ws10.occupied {
-  color: @onSurface;
-  background: alpha(@surfaceContainerHighest, 0.85);
-  border-color: alpha(@outlineVariant, 0.45);
+  color: alpha(@onSurface, 0.85);
+  background: transparent;
+  border: none;
 }
 #custom-ws1.active,
 #custom-ws2.active,
@@ -142,10 +143,10 @@ window#waybar.hidden {
 #custom-ws8.active,
 #custom-ws9.active,
 #custom-ws10.active {
-  color: @onPrimary;
-  background: linear-gradient(135deg, @primary, alpha(@tertiary, 0.90));
-  border-color: transparent;
-  padding: 0 16px;
+  color: @primary;
+  background: transparent;
+  border: none;
+  padding: 0 3px;
 }
 /* ── Center island: clock · weather · player ──────────────────── */
 #center {
@@ -431,12 +432,10 @@ tooltip label {
 /* Performance mode is a choice, not an alarm: use the accent, not red. */
 #power-profiles-daemon.performance { color: @primary; }
 
-/* Workspaces: empty-but-pinned ones (1-5) get a faint outline so the row
-   reads as one set of evenly sized pills. */
+/* Workspaces: empty-but-pinned ones (1-5) stay subtle */
 #custom-ws1.empty, #custom-ws2.empty, #custom-ws3.empty,
 #custom-ws4.empty, #custom-ws5.empty {
-  color: alpha(@onSurfaceVariant, 0.55);
-  border-color: alpha(@outlineVariant, 0.35);
+  color: alpha(@onSurfaceVariant, 0.35);
 }
 
 /* Islands: slightly more lift off the wallpaper and a crisper rim. */
@@ -495,14 +494,14 @@ tooltip label {
 #clock { font-size: 13px; }
 #custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
 #custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10, #custom-scratch {
-  padding: 0 7px;
-  margin: 3px 1px;
-  min-width: 14px;
+  padding: 0 3px;
+  margin: 3px 0;
+  min-width: 0;
 }
 #custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active,
 #custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active,
 #custom-scratch.active {
-  padding: 0 11px;
+  padding: 0 3px;
 }
 #tray { padding: 0 6px; }
 /* Script-driven icon-only pills (no size span in their output) */
@@ -520,3 +519,13 @@ tooltip label {
 #network.linked      { color: @tertiary; background: transparent; }
 #network.disconnected { color: @error; background: transparent; }
 #network.disabled    { color: alpha(@onSurfaceVariant, 0.55); background: transparent; }
+
+/* Power button (top-right corner) */
+#custom-power {
+  color: @error;
+  padding: 0 8px;
+}
+#custom-power:hover {
+  background: alpha(@error, 0.18);
+  color: @error;
+}

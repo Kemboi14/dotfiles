@@ -32,7 +32,7 @@ EVENTS = (b"workspace>>", b"workspacev2>>", b"openwindow>>", b"closewindow>>",
           b"movewindow>>", b"movewindowv2>>", b"focusedmon>>", b"windowtitlev2>>",
           b"activespecial>>", b"activespecialv2>>", b"activewindowv2>>",
           b"fullscreen>>", b"changefloatingmode>>")
-AUTO_DND = os.path.join(RUN, "waybar-auto-dnd")  # exists while *we* turned DND on
+AUTO_DND = os.path.join(RUN, "waybar-auto-dnd")  # exists while fullscreen; says who turned DND on
 
 # (substring patterns, icon) checked in order; first match wins
 ICONS = [
@@ -99,7 +99,8 @@ def button(ws, clients, active):
         classes.append("active")
     if ws > 5 and not apps and ws != active:
         return {"text": "", "class": classes}  # extra workspace: hidden while unused
-    return {"text": str(ws), "class": classes,  # numbers; apps are listed in the tooltip
+    dot = "●" if (apps or ws == active) else "○"
+    return {"text": dot, "class": classes,
             "tooltip": f"{ws}  " + (" · ".join(apps) if apps else "empty")}
 
 
@@ -148,14 +149,19 @@ def auto_dnd(fullscreen: bool):
         return subprocess.run(["makoctl", "mode", *a], capture_output=True, text=True).stdout
     try:
         if fullscreen and not os.path.exists(AUTO_DND):
-            if "do-not-disturb" not in mode().split():
+            ours = "do-not-disturb" not in mode().split()
+            if ours:
                 mode("-a", "do-not-disturb")
-                open(AUTO_DND, "w").close()
                 subprocess.run(["pkill", "-RTMIN+20", "-x", "waybar"])
+            with open(AUTO_DND, "w") as f:
+                f.write("auto" if ours else "user")  # "user": DND was already on, leave it on
         elif not fullscreen and os.path.exists(AUTO_DND):
+            with open(AUTO_DND) as f:
+                ours = f.read() == "auto"
             os.remove(AUTO_DND)
-            mode("-r", "do-not-disturb")
-            subprocess.run(["pkill", "-RTMIN+20", "-x", "waybar"])
+            if ours:
+                mode("-r", "do-not-disturb")
+                subprocess.run(["pkill", "-RTMIN+20", "-x", "waybar"])
     except OSError:
         pass
 
