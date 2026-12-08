@@ -23,47 +23,6 @@ keys = [
 w = home / ".config/waybar"; w.mkdir(parents=True, exist_ok=True)
 (w / "colors.css").write_text("".join(f"@define-color {k} {h(k)};\n" for k in keys))
 
-# sway borders + swaybar (included by ~/.config/sway/config)
-(home / ".config/sway/colors").write_text(f"""set $bg {h("surface")}
-set $bg2 {h("surfaceContainerHigh")}
-set $fg {h("onSurface")}
-set $muted {h("onSurfaceVariant")}
-set $accent {h("primary")}
-set $onaccent {h("onPrimary")}
-set $line {h("outlineVariant")}
-set $urgent {h("error")}
-""")
-subprocess.run(["swaymsg", "reload"], capture_output=True)
-
-# swaylock: themed ring on a plain surface-colored screen
-sl = home / ".config/swaylock"; sl.mkdir(parents=True, exist_ok=True)
-(sl / "config").write_text(f"""color={c["surface"]}
-font=Inter
-indicator-radius=60
-indicator-thickness=6
-inside-color=00000000
-inside-clear-color=00000000
-inside-ver-color=00000000
-inside-wrong-color=00000000
-ring-color={c["outlineVariant"]}
-ring-clear-color={c["tertiary"]}
-ring-ver-color={c["primary"]}
-ring-wrong-color={c["error"]}
-key-hl-color={c["primary"]}
-bs-hl-color={c["error"]}
-line-color=00000000
-line-clear-color=00000000
-line-ver-color=00000000
-line-wrong-color=00000000
-separator-color=00000000
-text-color={c["onSurface"]}
-text-clear-color={c["onSurface"]}
-text-ver-color={c["onSurface"]}
-text-wrong-color={c["error"]}
-show-failed-attempts
-ignore-empty-password
-""")
-
 # mako (notifications)
 m = home / ".config/mako"; m.mkdir(parents=True, exist_ok=True)
 (m / "config").write_text(f"""font=Inter 11
@@ -94,8 +53,7 @@ default-timeout=0
 subprocess.run(["makoctl", "reload"], capture_output=True)
 subprocess.run(["pkill", "-SIGUSR2", "-x", "waybar"], capture_output=True)
 
-# Wallpaper: animated transition via awww (or swww); falls back to swaybg if neither is installed.
-# The old wallpaper is only retired once the new one is confirmed up.
+# Wallpaper: animated transition via awww (or swww).
 import shutil as _shutil
 wp = (state / "wallpaper/path.txt").read_text().strip()
 # hyprlock background follows the wallpaper via a stable symlink
@@ -116,25 +74,12 @@ if os.environ.get("WAYLAND_DISPLAY") and Path(wp).is_file():
                 time.sleep(0.1)
                 if subprocess.run([ww, "query"], capture_output=True).returncode == 0:
                     break
-        r = subprocess.run([ww, "img", wp,
+        subprocess.run([ww, "img", wp,
                             "--transition-type", "left",
                             "--transition-duration", "1.2",
                             "--transition-fps", "60",
                             "--transition-bezier", ".43,1.19,1,.4"],
                            capture_output=True)
-        if r.returncode == 0:
-            subprocess.run(["pkill", "-x", "swaybg"], capture_output=True)
-    else:
-        old = subprocess.run(["pgrep", "-x", "swaybg"], capture_output=True, text=True).stdout.split()
-        new = subprocess.Popen(["swaybg", "-m", "fill", "-i", wp], start_new_session=True,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(0.5)
-        if new.poll() is None:
-            for pid in old:
-                try:
-                    os.kill(int(pid), signal.SIGTERM)
-                except ProcessLookupError:
-                    pass
 
 # pywal colors.json for VSCodium (Wal theme) and Pywalfox
 wal = home / ".cache/wal"; wal.mkdir(parents=True, exist_ok=True)

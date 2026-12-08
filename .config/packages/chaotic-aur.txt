@@ -4,7 +4,6 @@ colloid-icon-theme-git
 eww
 sddm-astronaut-theme
 slack-desktop
-swayfx
 visual-studio-code-bin
 waypaper-git
 yay

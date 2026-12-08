@@ -121,10 +121,6 @@ smartmontools
 snapper
 starship
 sudo
-sway
-swaybg
-swayidle
-swaylock
 swayosd
 thermald
 thunar
@@ -152,7 +148,6 @@ wireplumber
 wl-clipboard
 wl-clip-persist
 xdg-desktop-portal-hyprland
-xdg-desktop-portal-wlr
 xdg-user-dirs
 xdg-utils
 xorg-server
