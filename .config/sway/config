@@ -74,6 +74,7 @@ bindsym $mod+Shift+n exec makoctl dismiss --all
 bindsym $mod+Escape exec $bin/powermenu
 bindsym XF86PowerOff exec $bin/powermenu
 bindsym $mod+l exec loginctl lock-session
+bindsym $mod+Shift+w exec $bin/wallpicker-fuzzel
 
 # screenshots (same script as Hyprland: saves + copies)
 bindsym $mod+Shift+s exec $bin/screenshot region
