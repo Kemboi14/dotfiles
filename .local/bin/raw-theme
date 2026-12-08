@@ -25,7 +25,7 @@ w = home / ".config/waybar"; w.mkdir(parents=True, exist_ok=True)
 
 # mako (notifications)
 m = home / ".config/mako"; m.mkdir(parents=True, exist_ok=True)
-(m / "config").write_text(f"""font=Inter 11
+(m / "config").write_text(f"""font=JetBrainsMono Nerd Font Propo 10
 background-color={h("surfaceContainer")}c0
 text-color={h("onSurface")}
 border-color={h("primary")}
@@ -536,7 +536,7 @@ user_pref("browser.ml.chat.sidebar", false);
   --arrowpanel-border-color: var(--ff-line) !important;
   --urlbarView-highlight-background: var(--ff-bg3) !important;
   --chrome-content-separator-color: transparent !important;
-  font-family: "Inter", sans-serif !important;
+  font-family: "JetBrainsMono Nerd Font Propo", sans-serif !important;
 }}
 #navigator-toolbox {{ background: var(--ff-bg) !important; border-bottom: none !important; }}
 #nav-bar, #PersonalToolbar {{ background: var(--ff-bg) !important; box-shadow: none !important; border: none !important; }}
