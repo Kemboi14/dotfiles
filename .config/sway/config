@@ -38,6 +38,7 @@ bindsym $mod+d exec fuzzel
 bindsym $mod+t exec kitty --class nvim -e nvim ~/.config/sway/config
 bindsym $mod+Shift+Return exec $bin/proj
 bindsym $mod+Alt+Return exec $bin/nix-try
+bindsym $mod+Ctrl+Return exec kitty --directory ~/.config/home-manager nvim home.nix
 bindsym $mod+m exec playerctl play-pause
 bindsym $mod+Shift+v exec cliphist list | fuzzel --dmenu --width 60 | cliphist decode | wl-copy
 bindsym $mod+n exec makoctl restore
