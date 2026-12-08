@@ -55,7 +55,6 @@ hyprpicker
 imagemagick
 intel-media-driver
 intel-ucode
-inter-font
 jack2
 jq
 kitty
@@ -130,9 +129,7 @@ thunar-volman
 tree-sitter-cli
 ttf-caladea
 ttf-carlito
-ttf-cascadia-code-nerd
 ttf-dejavu
-ttf-firacode-nerd
 ttf-jetbrains-mono-nerd
 ttf-nerd-fonts-symbols
 tumbler
