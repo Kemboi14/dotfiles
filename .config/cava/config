@@ -13,13 +13,13 @@ style = stereo
 [color]
 gradient = 1
 gradient_count = 8
-gradient_color_1 = '#a6c9f8'
-gradient_color_2 = '#bac7dc'
-gradient_color_3 = '#e7b7ea'
-gradient_color_4 = '#62daa8'
-gradient_color_5 = '#a6c9f8'
-gradient_color_6 = '#bac7dc'
-gradient_color_7 = '#e7b7ea'
+gradient_color_1 = '#ffb3ad'
+gradient_color_2 = '#ffb3ad'
+gradient_color_3 = '#f6be42'
+gradient_color_4 = '#94da62'
+gradient_color_5 = '#ffb3ad'
+gradient_color_6 = '#ffb3ad'
+gradient_color_7 = '#f6be42'
 gradient_color_8 = '#ffb4ab'
 
 [smoothing]
