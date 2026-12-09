@@ -12,7 +12,10 @@ hl.config({
             size = 10,
             passes = 3,
             new_optimizations = true,
-            xray = false,
+            -- xray: blur the wallpaper once and reuse it, instead of re-blurring whatever is
+            -- behind each window every frame. Tiled windows only sit over the wallpaper, so it
+            -- looks the same; the big saving on the UHD 620 iGPU.
+            xray = true,
             noise = 0.012,
             vibrancy = 0.12,
             vibrancy_darkness = 0.2,
@@ -35,5 +38,13 @@ hl.config({
 -- Blur behind the bar, notifications, menus and OSD
 hl.layer_rule({ match = { namespace = "^(waybar|notifications|launcher|swayosd)$" }, blur = true, ignore_alpha = 0.1 })
 
--- Fullscreen games/video bypass the compositor (less GPU work, lower latency).
-hl.config({ render = { direct_scanout = 2 } })
+hl.config({
+    render = {
+        -- Fullscreen games/video bypass the compositor (less GPU work, lower latency).
+        direct_scanout = 2,
+        -- Triple-buffer only when a frame would be missed: smoother on a weak iGPU.
+        new_render_scheduling = true,
+        -- Colour management shaders buy nothing on this sRGB panel.
+        cm_enabled = false,
+    },
+})
