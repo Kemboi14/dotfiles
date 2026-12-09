@@ -1,0 +1,14 @@
+{
+  "TODO": {
+    "scope": "",
+    "prefix": "todo",
+    "body": ["// TODO(nick): $0"],
+    "description": "Insert a TODO"
+  },
+  "FIXME": {
+    "scope": "",
+    "prefix": "fixme",
+    "body": ["// FIXME(nick): $0"],
+    "description": "Insert a FIXME"
+  }
+}

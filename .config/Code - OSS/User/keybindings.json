@@ -1,0 +1,65 @@
+[
+  // Quick file navigation
+  { "key": "ctrl+p", "command": "workbench.action.quickOpen" },
+  { "key": "ctrl+shift+p", "command": "workbench.action.showCommands" },
+
+  // Terminal toggle (easy access)
+  { "key": "ctrl+`", "command": "workbench.action.terminal.toggleTerminal" },
+  { "key": "ctrl+shift+`", "command": "workbench.action.terminal.new" },
+
+  // Editor groups / splits
+  { "key": "ctrl+\\", "command": "workbench.action.splitEditor" },
+  { "key": "ctrl+shift+\\", "command": "workbench.action.splitEditorDown" },
+
+  // Move between editor groups (works with Vim)
+  { "key": "ctrl+h", "command": "workbench.action.navigateLeft", "when": "!terminalFocus" },
+  { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "!terminalFocus" },
+  { "key": "ctrl+k", "command": "workbench.action.navigateUp", "when": "!terminalFocus && vim.mode != 'Insert'" },
+  { "key": "ctrl+j", "command": "workbench.action.navigateDown", "when": "!terminalFocus && vim.mode != 'Insert'" },
+
+  // Move lines (Alt+Up/Down)
+  { "key": "alt+up", "command": "editor.action.moveLinesUpAction", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "alt+down", "command": "editor.action.moveLinesDownAction", "when": "editorTextFocus && !editorReadonly" },
+
+  // Duplicate / delete line
+  { "key": "ctrl+shift+d", "command": "editor.action.copyLinesDownAction", "when": "editorTextFocus && !editorReadonly" },
+  { "key": "ctrl+shift+k", "command": "editor.action.deleteLines", "when": "editorTextFocus && !editorReadonly" },
+
+  // Toggle comment
+  { "key": "ctrl+/", "command": "editor.action.commentLine", "when": "editorTextFocus && !editorReadonly" },
+
+  // Multi-cursor add
+  { "key": "ctrl+alt+down", "command": "editor.action.insertCursorBelow", "when": "editorTextFocus" },
+  { "key": "ctrl+alt+up", "command": "editor.action.insertCursorAbove", "when": "editorTextFocus" },
+
+  // Focus side bar / explorer
+  { "key": "ctrl+b", "command": "workbench.action.toggleSidebarVisibility" },
+  { "key": "ctrl+e", "command": "workbench.view.explorer" },
+
+  // Save all
+  { "key": "ctrl+shift+s", "command": "workbench.action.files.saveAll" },
+
+  // Navigate tabs
+  { "key": "ctrl+tab", "command": "workbench.action.nextEditor" },
+  { "key": "ctrl+shift+tab", "command": "workbench.action.previousEditor" },
+
+  // Problems / output / debug console
+  { "key": "ctrl+shift+m", "command": "workbench.actions.view.problems" },
+
+  // Format document
+  { "key": "shift+alt+f", "command": "editor.action.formatDocument", "when": "editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly" },
+
+  // Quick fix
+  { "key": "ctrl+.", "command": "editor.action.quickFix", "when": "editorHasCodeActionsProvider && editorTextFocus" },
+
+  // When explorer focused, use vim-like keys
+  { "key": "a", "command": "explorer.newFile", "when": "filesExplorerFocus && !inputFocus" },
+  { "key": "shift+a", "command": "explorer.newFolder", "when": "filesExplorerFocus && !inputFocus" },
+  { "key": "d", "command": "deleteFile", "when": "filesExplorerFocus && !inputFocus" },
+  { "key": "r", "command": "renameFile", "when": "filesExplorerFocus && !inputFocus" },
+  { "key": "enter", "command": "list.select", "when": "filesExplorerFocus && !inputFocus" },
+
+  // Suggestion/navigation in lists
+  { "key": "ctrl+j", "command": "selectNextSuggestion", "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+k", "command": "selectPrevSuggestion", "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus" }
+]
