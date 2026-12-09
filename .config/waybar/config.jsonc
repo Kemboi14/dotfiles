@@ -392,7 +392,7 @@
     "pulseaudio": {
         "format": "<span size=\"13pt\">{icon}</span>{format_source}",
         "format-muted": "<span size=\"13pt\">󰝟</span>{format_source}",
-        "format-bluetooth": "<span size=\"13pt\">󰂰</span>{format_source}",
+        "format-bluetooth": "<span size=\"13pt\">󰋋</span>{format_source}",
         "format-source": "",
         "format-source-muted": " <span size=\"13pt\">󰍭</span>",
         "format-icons": {
@@ -407,7 +407,8 @@
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "~/.local/bin/audio-out",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-        "scroll-step": 5
+        "on-scroll-up": "swayosd-client --output-volume raise",
+        "on-scroll-down": "swayosd-client --output-volume lower"
     },
     "backlight": {
         "format": "<span size=\"13pt\">{icon}</span>",
@@ -424,8 +425,8 @@
             "󰛨"
         ],
         "tooltip-format": "Brightness {percent}%",
-        "on-scroll-up": "brightnessctl -q set 5%+",
-        "on-scroll-down": "brightnessctl -q set 5%-"
+        "on-scroll-up": "swayosd-client --brightness raise",
+        "on-scroll-down": "swayosd-client --brightness lower"
     },
     "idle_inhibitor": {
         "format": "<span size=\"13pt\">{icon}</span>",

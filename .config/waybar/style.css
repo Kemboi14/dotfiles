@@ -472,3 +472,8 @@ tooltip label {
   background: alpha(@error, 0.18);
   color: @error;
 }
+
+/* Quiet defaults (2026-12-09): icons in their normal state stay muted;
+   colour only shows up when something is different. */
+#power-profiles-daemon.balanced,
+#idle_inhibitor.deactivated { color: alpha(@onSurfaceVariant, 0.55); }
