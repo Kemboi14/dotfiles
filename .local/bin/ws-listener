@@ -37,7 +37,6 @@ AUTO_DND = os.path.join(RUN, "waybar-auto-dnd")  # exists while fullscreen; says
 # (substring patterns, icon) checked in order; first match wins
 ICONS = [
     (("kitty", "foot", "alacritty", "terminal"), 0xF018D),
-    (("nvim", "neovim"), 0xE62B),
     (("firefox", "librewolf", "zen"), 0xF0239),
     (("chrome", "chromium", "brave", "helium"), 0xF02AF),
     (("thunar", "nautilus", "files"), 0xF024B),
@@ -51,7 +50,7 @@ ICONS = [
     (("obsidian",), 0xF00BD),
     (("ghidra",), 0xF00E4),
     (("steam",), 0xF04D3),
-    (("code", "codium"), 0xF0A1E),
+    (("code", "codium", "vscode"), 0xF0A1E),
 ]
 DEFAULT_ICON = 0xF08C6
 
@@ -99,8 +98,7 @@ def button(ws, clients, active):
         classes.append("active")
     if ws > 5 and not apps and ws != active:
         return {"text": "", "class": classes}  # extra workspace: hidden while unused
-    dot = "●" if (apps or ws == active) else "○"
-    return {"text": dot, "class": classes,
+    return {"text": str(ws), "class": classes,
             "tooltip": f"{ws}  " + (" · ".join(apps) if apps else "empty")}
 
 

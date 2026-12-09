@@ -94,59 +94,26 @@ window#waybar.hidden {
 #custom-clipclear {
   color: @onSurfaceVariant;
 }
-/* ── Workspaces (minimal) ─────────────────────────────────────── */
+/* ── Workspaces: plain numbers; colour = state ────────────────── */
 #ws {
-  padding: 0 6px;
+  padding: 0 4px;
 }
-#custom-ws1,
-#custom-ws2,
-#custom-ws3,
-#custom-ws4,
-#custom-ws5,
-#custom-ws6,
-#custom-ws7,
-#custom-ws8,
-#custom-ws9,
-#custom-ws10 {
-  color: alpha(@onSurfaceVariant, 0.45);
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5, #custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10 {
+  color: alpha(@onSurfaceVariant, 0.35);
   background: transparent;
   border: none;
-  border-radius: 0;
-  padding: 0 3px;
-  margin: 3px 0;
-  min-width: 0;
-  font-size: 10px;
-  font-weight: 400;
+  padding: 0 5px;
+  margin: 4px 0;
+  min-width: 10px;
+  font-weight: 500;
   transition: color 160ms ease;
 }
-#custom-ws1.occupied,
-#custom-ws2.occupied,
-#custom-ws3.occupied,
-#custom-ws4.occupied,
-#custom-ws5.occupied,
-#custom-ws6.occupied,
-#custom-ws7.occupied,
-#custom-ws8.occupied,
-#custom-ws9.occupied,
-#custom-ws10.occupied {
-  color: alpha(@onSurface, 0.85);
-  background: transparent;
-  border: none;
+#custom-ws1.occupied, #custom-ws2.occupied, #custom-ws3.occupied, #custom-ws4.occupied, #custom-ws5.occupied, #custom-ws6.occupied, #custom-ws7.occupied, #custom-ws8.occupied, #custom-ws9.occupied, #custom-ws10.occupied {
+  color: @onSurface;
 }
-#custom-ws1.active,
-#custom-ws2.active,
-#custom-ws3.active,
-#custom-ws4.active,
-#custom-ws5.active,
-#custom-ws6.active,
-#custom-ws7.active,
-#custom-ws8.active,
-#custom-ws9.active,
-#custom-ws10.active {
+#custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active, #custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active {
   color: @primary;
-  background: transparent;
-  border: none;
-  padding: 0 3px;
+  font-weight: 800;
 }
 /* ── Center island: clock · weather · player ──────────────────── */
 #center {
@@ -378,15 +345,6 @@ tooltip label {
   margin: 2px 3px;
   padding: 0 10px;
 }
-/* Workspaces: shape + icons of the apps open on it */
-#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5 {
-  font-size: 13px;
-  padding: 0 8px;
-}
-#custom-ws1.active, #custom-ws2.active, #custom-ws3.active,
-#custom-ws4.active, #custom-ws5.active {
-  padding: 0 12px;
-}
 
 /* Scratchpad button: only shown while something is parked there */
 #custom-scratch {
@@ -395,6 +353,7 @@ tooltip label {
   margin: 5px 1px;
   border-radius: 999px;
 }
+#custom-scratch { padding: 0 6px; margin: 4px 1px; }
 #custom-scratch.active {
   color: @onPrimary;
   background: linear-gradient(135deg, @tertiary, @primary);
@@ -432,11 +391,6 @@ tooltip label {
 /* Performance mode is a choice, not an alarm: use the accent, not red. */
 #power-profiles-daemon.performance { color: @primary; }
 
-/* Workspaces: empty-but-pinned ones (1-5) stay subtle */
-#custom-ws1.empty, #custom-ws2.empty, #custom-ws3.empty,
-#custom-ws4.empty, #custom-ws5.empty {
-  color: alpha(@onSurfaceVariant, 0.35);
-}
 
 /* Islands: slightly more lift off the wallpaper and a crisper rim. */
 #apps, #ws, #center, #system, #alerts, #tray {
@@ -492,17 +446,6 @@ tooltip label {
 }
 #custom-arch { font-size: 16px; min-width: 18px; padding: 0 7px; margin: 3px 2px 3px 0; }
 #clock { font-size: 13px; }
-#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
-#custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10, #custom-scratch {
-  padding: 0 6px;
-  margin: 4px 1px;
-  min-width: 14px;
-}
-#custom-ws1.active, #custom-ws2.active, #custom-ws3.active, #custom-ws4.active, #custom-ws5.active,
-#custom-ws6.active, #custom-ws7.active, #custom-ws8.active, #custom-ws9.active, #custom-ws10.active,
-#custom-scratch.active {
-  padding: 0 6px;
-}
 #tray { padding: 0 6px; }
 /* Script-driven icon-only pills (no size span in their output) */
 #custom-notifications, #custom-power, #custom-recorder { font-size: 15px; }

@@ -6,7 +6,7 @@
   display-ctl menu                  pick any resolution@refresh (fuzzel)
 
 Changes are live only: they reset when Hyprland reloads monitors.lua.
-To keep one, put it in ~/.config/hypr/monitors.lua (or use nwg-displays).
+To keep one, put it in ~/.config/hypr/monitors.lua (eDP-1 and HDMI-A-1 live there).
 """
 import json, subprocess, sys
 

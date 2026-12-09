@@ -8,8 +8,7 @@ package.path = table.concat({
 -- Clear cached modules so they re-execute on reload (ensures binds/rules re-register)
 for _, mod in ipairs({
     "monitors", "startup", "inputs", "keybind", "media", "windowrules",
-    "animations", "animations.springy", "animations.calm", "themes.theme",
-    "my_theme", "scheme.current", "hyprland-gui", "glass",
+    "animations", "themes.theme", "my_theme", "scheme.current", "glass",
 }) do
     package.loaded[mod] = nil
 end
@@ -52,8 +51,5 @@ hl.config({
 
 -- Border and group colours from my wallpaper scheme
 require("my_theme").apply_theme()
-
--- HyprMod managed settings
-require("hyprland-gui")
 
 require("glass")
