@@ -240,12 +240,19 @@
         "on-click": "playerctl play-pause"
     },
     "mpris": {
-        "max-length": 24,
-        "format": "{title}",
-        "format-paused": "{title}",
+        // Icon of the app that's playing; the title lives in the tooltip.
+        "format": "<span size=\"13pt\">{player_icon}</span>",
+        "format-paused": "<span size=\"13pt\">{player_icon}</span>",
         "format-stopped": "",
-        "title-len": 18,
-        "artist-len": 12,
+        "player-icons": {
+            "default": "󰎆",
+            "firefox": "󰈹",
+            "chromium": "",
+            "brave": "󰖟",
+            "spotify": "󰓇",
+            "mpv": "󰐹",
+            "vlc": "󰕼"
+        },
         "tooltip-format": "{artist} — {title}\n{album}\n{length}",
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
