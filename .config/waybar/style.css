@@ -290,7 +290,7 @@ window#waybar.hidden {
   animation: rec-pulse 1s ease-in-out infinite alternate;
 }
 
-#custom-updates { color: @secondary; }
+#custom-updates { color: @onSurfaceVariant; }
 #custom-updates.many {
   color: @onTertiary;
   background: alpha(@tertiary, 0.80);
@@ -307,15 +307,11 @@ window#waybar.hidden {
   border-radius: 10px;
   padding: 0 6px;
 }
+/* Unread: accent text on a soft chip, not a solid block */
 #custom-notifications.unread {
-  color: @onPrimary;
-  background: @primary;
+  color: @primary;
+  background: alpha(@primary, 0.14);
   font-weight: 700;
-}
-
-#custom-power {
-  color: @error;
-  padding: 0 10px 0 9px;
 }
 /* ── Tooltips ─────────────────────────────────────────────────── */
 tooltip,
@@ -463,10 +459,11 @@ tooltip label {
 #network.disconnected { color: @error; background: transparent; }
 #network.disabled    { color: alpha(@onSurfaceVariant, 0.55); background: transparent; }
 
-/* Power button (top-right corner) */
+/* Power button (top-right corner): quiet until you point at it */
 #custom-power {
-  color: @error;
+  color: alpha(@onSurfaceVariant, 0.75);
   padding: 0 8px;
+  transition: color 160ms ease, background 160ms ease;
 }
 #custom-power:hover {
   background: alpha(@error, 0.18);
