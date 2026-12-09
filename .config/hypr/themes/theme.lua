@@ -70,7 +70,7 @@ hl.config({
     general = {
         gaps_in = 4,
         gaps_out = { top = 4, right = 8, bottom = 8, left = 8 },
-        border_size = 1,
+        border_size = 2, -- focus must be visible now that inactive windows aren't faded
         resize_on_border = true,
         allow_tearing = false,
     },

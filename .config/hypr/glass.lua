@@ -1,12 +1,10 @@
--- Frosted glass: blur, shadows, rounding
--- Tuned for readability: compositor opacity dims text too, so keep it high and let
--- a stronger, darker blur (3 passes, brightness 0.78) carry the glass look instead.
+-- Blur, shadows, rounding.
+-- Windows are solid (opacity 1, the default): full-contrast text, and no blur pass
+-- behind every window on the UHD 620. Glass stays where it's cheap and looks best:
+-- kitty's own see-through background, the bar, notifications, launcher and OSD.
 hl.config({
     decoration = {
         rounding = 14,
-        active_opacity = 0.95,
-        inactive_opacity = 0.88,
-        fullscreen_opacity = 1.0,
         blur = {
             enabled = true,
             size = 10,
