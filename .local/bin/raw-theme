@@ -389,7 +389,8 @@ _ff_cfg = {
     {"type":"os","key":" OS","format":"{name} {arch}"},
     {"type":"command","key":" Age","text":"b=$(stat -c %W / 2>/dev/null); [ \"${b:-0}\" -gt 0 ] || b=$(date -d \"$(head -1 /var/log/pacman.log | cut -c2-11)\" +%s); echo \"$(( ($(date +%s) - b) / 86400 )) days\""},
     {"type":"kernel","key":" Kernel","format":"{sysname} {release}"},
-    {"type":"packages","key":"󰏗 Packages"},
+    # nix excluded: counting the nix profile took ~150 ms of every new shell (fish_greeting)
+    {"type":"packages","key":"󰏗 Packages","disabled":["nix"]},
     {"type":"wm","key":" WM","format":"{pretty-name} {version} ({protocol-name})"},
     "break",
   ] + [{"type":"custom","format": f"{_ff_ansi(h('tertiary'))}{l}{_ff_rst}"} for l in _ff_banner]
