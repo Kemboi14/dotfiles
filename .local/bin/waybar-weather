@@ -1,0 +1,28 @@
+#!/bin/sh
+# Waybar weather: Nerd Font icon + temperature, details in the tooltip.
+# The last good reading is cached so a failed fetch doesn't blank the module.
+f=${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather.json
+
+if raw=$(curl -sf --max-time 8 'wttr.in/?format=%t|%C|%h|%w|%f|%l') && [ -n "$raw" ]; then
+  IFS='|' read -r temp cond hum wind feels loc <<EOF
+$raw
+EOF
+  case $(printf %s "$cond" | tr 'A-Z' 'a-z') in
+    *thunder*)                    icon=󰖓 ;;
+    *snow*|*sleet*|*ice*|*blizzard*) icon=󰖘 ;;
+    *rain*|*drizzle*|*shower*)    icon=󰖗 ;;
+    *fog*|*mist*|*haze*)          icon=󰖑 ;;
+    *partly*)                     icon=󰖕 ;;
+    *cloud*|*overcast*)           icon=󰖐 ;;
+    *)                            icon=󰖙 ;;
+  esac
+  temp=${temp#+}; feels=${feels#+}
+  jq -cn --arg t "<span size=\"13pt\">$icon</span> $temp" \
+         --arg tip "<b>$cond</b>  $temp (feels $feels)
+󰖎  $hum   󰖝  $wind
+$loc
+
+Click: forecast · middle: refresh" \
+         '{text:$t, tooltip:$tip}' > "$f.tmp" && mv -f "$f.tmp" "$f"
+fi
+cat "$f" 2>/dev/null

@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 32,
+    "height": 34,
     "margin-top": 4,
     "margin-left": 8,
     "margin-right": 8,
@@ -221,16 +221,16 @@
         }
     },
     "custom/weather": {
-        // Last good reading is cached, so a failed fetch doesn't blank the module.
-        "exec": "f=${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather; curl -sf --max-time 8 'wttr.in/?format=%c%t' | sed 's/+//; s/  */ /g' > \"$f.tmp\" && [ -s \"$f.tmp\" ] && mv -f \"$f.tmp\" \"$f\"; cat \"$f\" 2>/dev/null",
+        "exec": "~/.local/bin/waybar-weather",
+        "return-type": "json",
         "interval": 900,
         "signal": 12,
-        "on-click-middle": "pkill -RTMIN+12 -x waybar",
         "format": "{}",
         "hide-empty-text": true,
-        "tooltip": false,
-        "on-click": "kitty --class floating-weather -e sh -c 'curl -s wttr.in?F; read -r _'"
+        "on-click": "kitty --class floating-weather -e sh -c 'curl -s wttr.in?F; read -r _'",
+        "on-click-middle": "pkill -RTMIN+12 -x waybar"
     },
+
     "image#player-art": {
         "exec": "~/.local/bin/waybar-player art",
         "size": 20,
@@ -339,13 +339,25 @@
             "cpu",
             "memory",
             "temperature",
-            "power-profiles-daemon",
             "network",
             "bluetooth",
             "pulseaudio",
-            "backlight",
-            "idle_inhibitor",
+            "group/extras",
             "battery"
+        ]
+    },
+    // Rarely-touched controls: hover the sleep icon to slide them out.
+    "group/extras": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": false,
+            "click-to-reveal": false
+        },
+        "modules": [
+            "idle_inhibitor",
+            "backlight",
+            "power-profiles-daemon"
         ]
     },
     "power-profiles-daemon": {
@@ -499,8 +511,7 @@
             "privacy",
             "custom/recorder",
             "custom/updates",
-            "custom/notifications",
-            "custom/power"
+            "custom/notifications"
         ]
     },
     "privacy": {
@@ -543,10 +554,5 @@
         "on-click": "~/.local/bin/notif-count open",
         "on-click-middle": "~/.local/bin/notif-count dnd",
         "on-click-right": "~/.local/bin/notif-count read"
-    },
-    "custom/power": {
-        "format": "<span size=\"13pt\">󰐥</span>",
-        "tooltip": false,
-        "on-click": "~/.local/bin/powermenu"
     }
 }

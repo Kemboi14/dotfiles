@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Waybar clipboard button: icon + number of entries in cliphist history.
+# Waybar clipboard button: icon only (tinted when history has entries; count in tooltip).
 # Refreshed every few seconds and on signal 13 (pkill -RTMIN+13 waybar).
 # Also drops history entries older than 24 h (clip-clear --expire).
 "$HOME/.local/bin/clip-clear" --expire
 n=$(cliphist list 2>/dev/null | wc -l)
 tip='Secrets are never saved and clear in 30s · history expires after 24h\nClick: pick · right-click: clear all'
 if [ "$n" -gt 0 ]; then
-  printf '{"text":"<span size=\\"12pt\\">󰅌</span> %s","class":"has","tooltip":"%s in clipboard history\\n%s"}\n' "$n" "$n" "$tip"
+  printf '{"text":"<span size=\\"12pt\\">󰅌</span>","class":"has","tooltip":"%s in clipboard history\\n%s"}\n' "$n" "$tip"
 else
   printf '{"text":"<span size=\\"12pt\\">󰅌</span>","class":"empty","tooltip":"Clipboard history is empty\\n%s"}\n' "$tip"
 fi
